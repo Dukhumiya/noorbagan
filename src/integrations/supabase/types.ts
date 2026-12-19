@@ -64,6 +64,8 @@ export type Database = {
           id: string
           nickname: string
           parent_id: string
+          today_lesson_day: string | null
+          today_lesson_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -73,6 +75,8 @@ export type Database = {
           id?: string
           nickname: string
           parent_id: string
+          today_lesson_day?: string | null
+          today_lesson_id?: string | null
         }
         Update: {
           age_band?: string
@@ -81,6 +85,8 @@ export type Database = {
           id?: string
           nickname?: string
           parent_id?: string
+          today_lesson_day?: string | null
+          today_lesson_id?: string | null
         }
         Relationships: [
           {

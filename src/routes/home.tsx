@@ -82,7 +82,10 @@ function ChildHome() {
   // Until the saved progress has been read, no lesson is offered.
   const today =
     activeChild && allRows
-      ? pickTodaysLesson(allLessons, ACTIVE_GAMES, activeChild.ageBand, rows, new Date())
+      ? pickTodaysLesson(allLessons, ACTIVE_GAMES, activeChild.ageBand, rows, new Date(), {
+          lessonId: activeChild.todayLessonId,
+          day: activeChild.todayLessonDay,
+        })
       : undefined;
   const finishedLessons = rows
     .map((row) => getLesson(row.lessonId))

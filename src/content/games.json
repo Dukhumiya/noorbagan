@@ -1,3 +1,7 @@
 {
-  "active_games": ["sample", "wudu-drop"]
+  "active_games": ["sample", "wudu-drop"],
+  "titles": {
+    "sample": "নমুনা পাঠ",
+    "wudu-drop": "পানির ফোঁটার অজু"
+  }
 }

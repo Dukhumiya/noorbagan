@@ -3,7 +3,7 @@ import { syncMeals } from "./meal-store";
 import { syncMealSetting } from "@/lib/family/meal-settings";
 
 import { supabase } from "@/integrations/supabase/client";
-import { familyStore, loadFamily } from "@/lib/family/family-store";
+import { familyStore, loadFamily, syncLessonPicks } from "@/lib/family/family-store";
 import { getAllRows, getRow, putRows } from "@/lib/local-db";
 
 import {
@@ -123,7 +123,8 @@ export async function syncProgressNow(): Promise<boolean> {
     const mealsOK = await syncMeals(childIds);
     const settingsOK = await syncMealSetting(data.session.user.id);
     const usageOK = await syncUsage(childIds);
-    return mealsOK && settingsOK && usageOK;
+    const picksOK = await syncLessonPicks();
+    return mealsOK && settingsOK && usageOK && picksOK;
   } catch {
     return false;
   } finally {

@@ -9,6 +9,7 @@ import { MealSettings } from "@/components/parent/MealSettings";
 import { ParentIntro } from "@/components/parent/ParentIntro";
 import { ChildrenManager } from "@/components/parent/ChildrenManager";
 import { ProgressPanel } from "@/components/parent/ProgressPanel";
+import { TodayLessonPicker } from "@/components/parent/TodayLessonPicker";
 import { ParentAuth } from "@/components/parent/ParentAuth";
 import { PhoneScreen } from "@/components/PhoneScreen";
 import { Button } from "@/components/ui/button";
@@ -86,6 +87,7 @@ function ParentArea() {
 
       {/* Shown for the children this phone remembers, also without internet. */}
       <ProgressPanel />
+      <TodayLessonPicker />
       <MealSettings />
       <HealthyUseSettings />
 

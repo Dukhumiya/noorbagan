@@ -16,6 +16,12 @@ export interface Child {
   ageBand: AgeBand;
   color: ChildColor;
   createdAt: string;
+  /** A lesson the parent chose, and the day it is for. Not part of what a child enters. */
+  todayLessonId?: string | null;
+  todayLessonDay?: string | null;
+  /** False while the choice has not reached Supabase yet. */
+  pickSynced?: boolean;
+  pickUpdatedAt?: number | undefined;
 }
 
 export interface ChildInput {
@@ -90,6 +96,8 @@ interface ChildRow {
   age_band: string;
   color: string;
   created_at: string;
+  today_lesson_id?: string | null;
+  today_lesson_day?: string | null;
 }
 
 /** Turns a database row into a profile; unknown values fall back to safe ones. */
@@ -100,5 +108,20 @@ export function toChild(row: ChildRow): Child {
     ageBand: isAgeBand(row.age_band) ? row.age_band : "4-5",
     color: isChildColor(row.color) ? row.color : "leaf",
     createdAt: row.created_at,
+    todayLessonId: row.today_lesson_id ?? null,
+    todayLessonDay: row.today_lesson_day ?? null,
+    pickSynced: true,
+  };
+}
+
+/** A lesson choice made on this device and not sent yet wins over the copy from Supabase. */
+export function keepUnsentPick(local: Child | undefined, remote: Child): Child {
+  if (!local || local.pickSynced !== false) return remote;
+  return {
+    ...remote,
+    todayLessonId: local.todayLessonId ?? null,
+    todayLessonDay: local.todayLessonDay ?? null,
+    pickSynced: false,
+    pickUpdatedAt: local.pickUpdatedAt,
   };
 }

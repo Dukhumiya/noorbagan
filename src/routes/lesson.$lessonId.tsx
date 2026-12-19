@@ -20,7 +20,10 @@ export const Route = createFileRoute("/lesson/$lessonId")({
     if (!child) throw redirect({ to: "/profiles" });
 
     const finished = await getChildProgress(childId).catch(() => []);
-    const today = pickTodaysLesson(allLessons, ACTIVE_GAMES, child.ageBand, finished, new Date());
+    const today = pickTodaysLesson(allLessons, ACTIVE_GAMES, child.ageBand, finished, new Date(), {
+      lessonId: child.todayLessonId,
+      day: child.todayLessonDay,
+    });
     if (!getLesson(params.lessonId) || !canPlayLesson(params.lessonId, today, finished)) {
       throw redirect({ to: "/home" });
     }

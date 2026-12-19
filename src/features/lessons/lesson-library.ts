@@ -34,6 +34,11 @@ export const allLessons: readonly Lesson[] = lessons;
 /** Games whose lessons are handed out as "today's lesson", in order of preference. */
 export const ACTIVE_GAMES: readonly string[] = games.active_games;
 
+/** The Bangla name of a game, for the Parent Area. */
+export function gameTitle(game: string): string {
+  return (games.titles as Record<string, string>)[game] ?? game;
+}
+
 export function getLesson(id: string): Lesson | undefined {
   return lessons.find((lesson) => lesson.id === id);
 }
