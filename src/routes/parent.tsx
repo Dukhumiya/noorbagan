@@ -163,7 +163,7 @@ function ParentArea() {
   };
 
   return (
-    <PhoneScreen className="flex flex-col gap-6 overflow-y-auto bg-paper px-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+    <PhoneScreen className="flex flex-col gap-6 overflow-y-auto bg-paper px-5 *:shrink-0 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <header>
         <h1 className="text-heading font-bold">অভিভাবক এলাকা</h1>
         <p className="mt-1 truncate text-body text-muted-foreground">

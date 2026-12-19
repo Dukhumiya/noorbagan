@@ -39,7 +39,7 @@ export function SkyBackdrop({ sky }: { sky: SkyState }) {
       </svg>
       <svg
         viewBox="0 0 60 60"
-        className="absolute top-[13%] left-[12%] size-16"
+        className="absolute top-[17%] left-[8%] size-16"
         style={{ opacity: sky.night }}
         data-testid="moon"
       >

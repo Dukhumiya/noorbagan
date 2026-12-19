@@ -75,9 +75,11 @@ function CameraRig({ view }: { view: GardenSceneProps["view"] }) {
 /** Tells the page once the garden has really been drawn. */
 function ReadySignal({ onReady }: { onReady: () => void }) {
   const frames = useRef(0);
-  useFrame(() => {
+  useFrame((state) => {
     frames.current += 1;
     if (frames.current === 2) onReady();
+    // A still garden draws only on demand, so ask for the second frame.
+    else if (frames.current < 2) state.invalidate();
   });
   return null;
 }

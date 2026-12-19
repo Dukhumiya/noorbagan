@@ -44,3 +44,8 @@ use the editor.
 - Lesson and garden rules (`today.ts`, `step-rules.ts`, `src/game/garden-items.ts`) are plain TypeScript; what a child has earned is always derived from progress rows, never stored separately. Why: one source of truth that syncs, and testable rules.
 
 - Meal sessions use `meal_sessions` plus IndexedDB, separate from lesson progress; settings cache under `src/lib/family` and all queued writes share the progress sync schedule. Why: repeated meals must not consume the daily lesson, and offline taps must not send requests.
+
+- Looks come from tokens in `src/styles.css` (type scale, shadows, `bg-paper`, `press`, spring easing) and the shared `Button`, `Card`, `Sheet`, `Skeleton` and `Toaster` in `src/components/ui`; screens do not restyle one-off buttons or cards, and no animation library is added. Why: one calm look everywhere, and a small bundle for cheap phones.
+- Custom size, shadow and easing token names are registered with tailwind-merge in `src/lib/utils.ts`. Why: otherwise `cn()` treats `text-heading` as a colour and drops it.
+- The garden's hour look is decided in `src/lib/time-of-day.ts` from the device clock only; the sky, moon and stars are a flat layer (`SkyBackdrop`) behind the canvas, and the scene keeps its two lights. Lesson scenes get `DAY_SKY`. Why: no location or prayer-time claim, and no triangles or extra lights spent on the sky.
+- A 3D garden stops its frame loop when hidden or covered and draws on demand under reduce motion (`GardenScene`). Why: battery and heat on low-cost phones.

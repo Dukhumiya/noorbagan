@@ -1,9 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#f8f1df"/>
-  <circle cx="256" cy="214" r="150" fill="#fbe7a6"/>
-  <circle cx="256" cy="214" r="98" fill="#fdf3cd"/>
-  <path d="M0 372 Q256 300 512 372 V400 Q512 512 400 512 H112 Q0 512 0 400 Z" fill="#9ccf7c"/>
-  <rect x="244" y="230" width="24" height="150" rx="12" fill="#4f9a5f"/>
-  <path d="M256 300 C190 300 150 262 144 204 C208 204 250 240 256 300 Z" fill="#5fae6a"/>
-  <path d="M256 262 C322 262 362 224 368 166 C304 166 262 202 256 262 Z" fill="#7cc072"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><clipPath id="r"><rect width="512" height="512" rx="116"/></clipPath><g clip-path="url(#r)">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7ebf6"/><stop offset="0.62" stop-color="#fbf3d9"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff6cf"/><stop offset="0.55" stop-color="#fbe7a6"/><stop offset="1" stop-color="#fbe7a6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d98a"/><stop offset="1" stop-color="#86c46c"/></linearGradient>
+    <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fbd74"/><stop offset="1" stop-color="#4f9a5f"/></linearGradient>
+    <linearGradient id="leafB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93d383"/><stop offset="1" stop-color="#6bb96a"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <g transform="translate(256 256) scale(1) translate(-256 -256)">
+    <circle cx="256" cy="212" r="176" fill="url(#glow)"/>
+    <circle cx="256" cy="212" r="92" fill="#fdf0bd"/>
+  </g>
+  <path d="M-40 392 Q256 300 552 392 V560 H-40 Z" fill="url(#hill)"/>
+  <path d="M-40 430 Q256 372 552 430 V560 H-40 Z" fill="#7dbd66" opacity="0.55"/>
+  <g transform="translate(256 256) scale(1) translate(-256 -256)">
+    <path d="M256 392 C252 330 254 290 256 236" stroke="#438a55" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <path d="M254 312 C186 314 142 274 134 212 C202 210 248 250 254 312 Z" fill="url(#leafA)"/>
+    <path d="M258 270 C326 272 370 232 378 170 C310 168 264 208 258 270 Z" fill="url(#leafB)"/>
+    <ellipse cx="256" cy="396" rx="74" ry="16" fill="#5d9f58" opacity="0.5"/>
+  </g>
+</g></svg>
