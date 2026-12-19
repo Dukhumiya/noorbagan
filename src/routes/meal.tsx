@@ -1,3 +1,4 @@
+import { admitActivity } from "@/lib/healthy-use/coordinator";
 import { createFileRoute, redirect, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { getLesson } from "@/features/lessons/lesson-library";
@@ -14,13 +15,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/meal")({
   ssr: false,
-  beforeLoad: async () => {
+  beforeLoad: async ({ preload }) => {
     const id = getActiveChildId();
     if (!id) throw redirect({ to: "/profiles" });
     await loadFamily();
     const child = familyStore.getState().children.find((c) => c.id === id);
     if (!child) throw redirect({ to: "/profiles" });
     if (!mealEligible(child.ageBand)) throw redirect({ to: "/home" });
+    if (!preload) await admitActivity("/meal");
   },
   head: () => ({
     meta: [

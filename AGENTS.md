@@ -49,3 +49,6 @@ use the editor.
 - Custom size, shadow and easing token names are registered with tailwind-merge in `src/lib/utils.ts`. Why: otherwise `cn()` treats `text-heading` as a colour and drops it.
 - The garden's hour look is decided in `src/lib/time-of-day.ts` from the device clock only; the sky, moon and stars are a flat layer (`SkyBackdrop`) behind the canvas, and the scene keeps its two lights. Lesson scenes get `DAY_SKY`. Why: no location or prayer-time claim, and no triangles or extra lights spent on the sky.
 - A 3D garden stops its frame loop when hidden or covered and draws on demand under reduce motion (`GardenScene`). Why: battery and heat on low-cost phones.
+
+- Healthy-use rules live in `src/lib/healthy-use`; a single root coordinator tracks foreground child time and admits lessons before mounting a player, with usage saved by `src/lib/progress/usage-store.ts` through the shared sync. Why: one clock and admission rule prevent route/replay bypasses and interrupted lessons.
+- Family settings share the IndexedDB cache in `src/lib/family/meal-settings.ts`; patch updates preserve unrelated settings, and daily usage merges cumulative per-device counters. Why: meal and healthy-use controls cannot overwrite each other or lose time on retried uploads.

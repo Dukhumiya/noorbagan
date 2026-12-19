@@ -1,3 +1,6 @@
+import { WeeklySummary } from "./WeeklySummary";
+import { useUsage } from "@/lib/progress/usage-store";
+import { useMeals } from "@/lib/progress/meal-store";
 import { Star } from "lucide-react";
 import { toast } from "sonner";
 
@@ -16,6 +19,8 @@ import { useProgress } from "@/lib/progress/use-progress";
 export function ProgressPanel() {
   const { children } = useFamily();
   const rows = useProgress();
+  const usage = useUsage();
+  const meals = useMeals();
 
   const pending = (rows ?? []).filter((row) => {
     const lesson = getLesson(row.lessonId);
@@ -80,6 +85,8 @@ export function ProgressPanel() {
                 <h3 className="min-w-0 truncate text-xl font-bold">{child.nickname}</h3>
               </div>
 
+              {usage && meals ? <WeeklySummary childId={child.id} usage={usage} meals={meals} /> : <Skeleton className="mt-3 h-32 w-full" />}
+              <p className="mt-3 text-note font-semibold">শেষ করা পাঠ: {toBanglaDigits(finished.length)}</p>
               {finished.length === 0 ? (
                 <p className="mt-2 text-note text-muted-foreground">
                   এখনো কোনো পাঠ শেষ হয়নি। প্রথম পাঠের পর এখানে তারা দেখা যাবে।

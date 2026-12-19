@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      child_daily_usage: {
+        Row: {
+          active_seconds: number
+          child_id: string
+          created_at: string
+          device_id: string
+          extension_minutes: number
+          id: string
+          local_day: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active_seconds?: number
+          child_id: string
+          created_at?: string
+          device_id: string
+          extension_minutes?: number
+          id?: string
+          local_day: string
+          updated_at?: string
+        }
+        Update: {
+          active_seconds?: number
+          child_id?: string
+          created_at?: string
+          device_id?: string
+          extension_minutes?: number
+          id?: string
+          local_day?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "child_daily_usage_child_id_fkey"
+            columns: ["child_id"]
+            isOneToOne: false
+            referencedRelation: "children"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       children: {
         Row: {
           age_band: string

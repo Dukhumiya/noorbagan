@@ -1,16 +1,13 @@
-# Current work: premium polish pass 1
-- [x] 1. Tokens, paper background, Button, Card, Sheet, Toast; screens moved onto them; contrast pass.
-- [x] 2. Motion: screen change, press, stars, progress dots, reduce motion.
-- [x] 3. Time-of-day rule and tests; sky, moon, stars; light tuning.
-- [x] 4. Garden life (sway, birds, ripples), pause when hidden; flat parity.
-- [x] 5. Character breathing, weight shift, look-around.
-- [x] 6. Haptics on correct taps.
-- [x] 7. Parent Area: cards, intro, empty states, sign-in illustration, install hint.
-- [x] 8. States: skeletons, offline banner, not-found and error screens.
-- [x] 9. PWA icons and splash.
-- [x] 10. Checks: tests, walkthroughs, triangle audit, lesson and meal regression.
+# Current work: healthy-use controls
+- [x] Daily-usage migration applied to external Supabase, with grants, ownership policies and monotonic counters.
+- [x] Usage/prayer/admission rules and tests.
+- [x] Offline tracking, family settings preservation and shared sync.
+- [x] Child break/prayer screens; no interruption of admitted lessons or meals; rest/background time excluded.
+- [x] Parent settings and rolling seven-day dashboard.
+- [x] Browser checks at phone/desktop sizes, 3D/flat/reduced motion, offline re-evaluation, parent gate, prayer windows, meal rest and mocked-account dashboard/sync.
+- [x] Regression tests and build checks.
 
 # Waiting
-- [ ] Waiting on a real parent session: live account sync end-to-end check; signed-in Parent Area cards (child editor sheet, meal rules) seen with a real account.
-- [ ] Waiting on user: reviewed voice recordings and scholar verification.
-- [ ] Waiting on a deployed app and real phone: offline launch/install, installed icon and splash, vibration, story timing, low-cost-phone smoothness.
+- [ ] User: human recording of the new break line and scholar review of Islamic content.
+- [ ] Real parent accounts/devices: live multi-device sync and two-parent RLS verification (mocked-account checks are not live verification).
+- [ ] Deployed PWA and low-cost phone: offline cold launch/install, real audio and performance verification.

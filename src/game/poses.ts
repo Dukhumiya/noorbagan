@@ -4,7 +4,7 @@
  * Characters have no face, so every feeling is told through these body poses.
  */
 
-export const POSE_NAMES = ["idle", "wave", "happy", "thinking", "encouraging"] as const;
+export const POSE_NAMES = ["idle", "wave", "happy", "thinking", "encouraging", "stretch"] as const;
 export type PoseName = (typeof POSE_NAMES)[number];
 export type CharacterVariant = "noor" | "amina";
 
@@ -76,6 +76,8 @@ export function poseTargets(pose: PoseName, t: number): Joints {
         headTurn: turn,
         weight,
       };
+    case "stretch":
+      return {...REST, armLRaise:2.8, armRRaise:2.8, elbowL:0.2, elbowR:0.2, sway:Math.sin(t*0.6)*0.04, breath};
     case "wave":
       return {
         ...REST,

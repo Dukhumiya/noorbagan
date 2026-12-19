@@ -1,0 +1,9 @@
+{
+  "verified": false,
+  "break_bn": "আজ অনেক শিখেছি! এখন চোখকে বিশ্রাম দিই।",
+  "break_voice": "healthy-use-break",
+  "parent_bn": "অভিভাবক",
+  "extend_bn": "আরও ১০ মিনিট দিন",
+  "prayer_bn": "এখন {prayer} এর সময়। চলো সালাতের জন্য তৈরি হই।",
+  "prayers": { "fajr": "ফজর", "dhuhr": "যোহর", "asr": "আসর", "maghrib": "মাগরিব", "isha": "ইশা" }
+}

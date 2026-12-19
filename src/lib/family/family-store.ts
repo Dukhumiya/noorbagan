@@ -76,6 +76,8 @@ export async function refreshFamily(): Promise<void> {
   const { refreshMealSetting } = await import("./meal-settings");
   await refreshMeals(new Set(children.map((child) => child.id)));
   await refreshMealSetting(parentId);
+  const { refreshUsage } = await import("@/lib/progress/usage-store");
+  await refreshUsage(new Set(children.map(child => child.id)));
 }
 
 function failure(code: string | undefined, message: string): SaveResult {
@@ -153,6 +155,8 @@ export async function deleteChild(id: string): Promise<SaveResult> {
     "meals",
     meals.filter((row) => row.childId === id).map((row) => row.key),
   );
+  const usage = await getAllRows<{key:string;childId:string}>("usage");
+  await deleteRows("usage", usage.filter(row=>row.childId===id).map(row=>row.key));
   return { ok: true };
 }
 
@@ -164,4 +168,5 @@ export async function clearFamilyFromDevice(): Promise<void> {
   await replaceRows("progress", []).catch(() => {});
   await replaceRows("meals", []).catch(() => {});
   await replaceRows("familySettings", []).catch(() => {});
+  await replaceRows("usage", []).catch(() => {});
 }

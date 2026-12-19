@@ -1,13 +1,15 @@
 /** A small wrapper around IndexedDB: the device's own copy of the family and its progress. */
 const DB_NAME = "noor-bagan";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
-export type StoreName = "children" | "progress" | "meals" | "familySettings";
+export type StoreName = "children" | "progress" | "meals" | "familySettings" | "usage" | "device";
 const KEY_PATHS: Record<StoreName, string> = {
   children: "id",
   progress: "key",
   meals: "key",
   familySettings: "parentId",
+  usage: "key",
+  device: "key",
 };
 
 let opening: Promise<IDBDatabase> | undefined;
@@ -74,5 +76,27 @@ export async function replaceRows(store: StoreName, rows: readonly object[]): Pr
     s.clear();
     for (const row of rows) s.put(row);
     return undefined;
+  });
+}
+
+/** Atomic read/modify/write: multiple open tabs cannot lose each other's usage. */
+export async function mutateRow<T extends object>(
+  store: StoreName,
+  key: string,
+  change: (row: T | undefined) => T,
+): Promise<T> {
+  const db = await open();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, "readwrite");
+    const object = tx.objectStore(store);
+    const request = object.get(key);
+    let result: T;
+    request.onsuccess = () => {
+      result = change(request.result as T | undefined);
+      object.put(result);
+    };
+    tx.oncomplete = () => resolve(result);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
   });
 }

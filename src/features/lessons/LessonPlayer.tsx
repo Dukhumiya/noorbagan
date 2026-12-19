@@ -1,3 +1,4 @@
+import { endActivity, setMealRest } from "@/lib/healthy-use/coordinator";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -73,6 +74,10 @@ export function LessonPlayer({
 
   const step = lesson.steps[index];
   const voice = step ? stepVoice(step, line) : undefined;
+  useEffect(() => {
+    if (meal) setMealRest(step?.type === "rest");
+    return () => { if (meal) setMealRest(false); };
+  }, [meal !== undefined, step?.type]);
 
   useEffect(() => {
     if (voice !== undefined && !finished) void audioManager.playVoice(voiceSrc(voice));
@@ -104,12 +109,15 @@ export function LessonPlayer({
       try {
         if (meal) {
           await meal.onComplete();
+          await endActivity();
           await navigate({ to: "/home" });
           return;
         }
         // Saved on the phone first; it is sent on later, when there is internet.
         await recordProgress({ childId, lessonId: lesson.id, stars: step.stars });
         setFinished(true);
+        const block = await endActivity();
+        if (block) await navigate({ to: "/home" });
       } catch {
         setSaveError(true);
       } finally {

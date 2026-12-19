@@ -2,6 +2,7 @@ import { createElement, lazy, type ComponentType, type LazyExoticComponent } fro
 
 import { MealSceneFlat } from "./scenes/MealSceneFlat";
 
+import { NoorStretchFlat } from "./scenes/NoorStretchFlat";
 import { GardenGreetingFlat } from "./scenes/GardenGreetingFlat";
 
 /** What every lesson scene receives: which narration line is being told (0 is the first). */
@@ -24,6 +25,7 @@ export interface LessonSceneEntry {
  * then add one line here.
  */
 const LESSON_SCENES: Record<string, LessonSceneEntry> = {
+  "noor-stretch": { Scene: lazy(() => import("./scenes/NoorStretchScene")), Flat: NoorStretchFlat },
   "wash-hands": {
     Scene: lazy(() => import("./scenes/WashHandsScene")),
     Flat: (props) => createElement(MealSceneFlat, { kind: "wash-hands", ...props }),

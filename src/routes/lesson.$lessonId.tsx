@@ -1,3 +1,4 @@
+import { admitActivity } from "@/lib/healthy-use/coordinator";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
 import { ACTIVE_GAMES, allLessons, getLesson } from "@/features/lessons/lesson-library";
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/lesson/$lessonId")({
   // Lessons use 3D and the phone's own saved progress, which only the browser has.
   ssr: false,
   // A child may open today's lesson or replay a finished one. Anything else goes back.
-  beforeLoad: async ({ params }) => {
+  beforeLoad: async ({ params, preload }) => {
     const childId = getActiveChildId();
     if (!childId) throw redirect({ to: "/profiles" });
     await loadFamily();
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/lesson/$lessonId")({
     if (!getLesson(params.lessonId) || !canPlayLesson(params.lessonId, today, finished)) {
       throw redirect({ to: "/home" });
     }
+    if (!preload) await admitActivity(`/lesson/${params.lessonId}`);
   },
   head: () => ({
     meta: [

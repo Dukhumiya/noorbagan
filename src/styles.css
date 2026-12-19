@@ -241,6 +241,8 @@
 .c2d-arm-r {
   transform: rotate(-8deg);
 }
+[data-pose="stretch"] .c2d-arm-l { transform: rotate(155deg); }
+[data-pose="stretch"] .c2d-arm-r { transform: rotate(-155deg); }
 [data-pose="wave"] .c2d-arm-r {
   animation: c2d-wave 0.9s ease-in-out infinite alternate;
 }

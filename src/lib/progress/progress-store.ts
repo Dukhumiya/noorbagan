@@ -1,3 +1,4 @@
+import { syncUsage } from "./usage-store";
 import { syncMeals } from "./meal-store";
 import { syncMealSetting } from "@/lib/family/meal-settings";
 
@@ -121,7 +122,8 @@ export async function syncProgressNow(): Promise<boolean> {
     }
     const mealsOK = await syncMeals(childIds);
     const settingsOK = await syncMealSetting(data.session.user.id);
-    return mealsOK && settingsOK;
+    const usageOK = await syncUsage(childIds);
+    return mealsOK && settingsOK && usageOK;
   } catch {
     return false;
   } finally {

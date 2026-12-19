@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { HealthyChildBoundary } from "../components/HealthyChildBoundary";
 import { FriendlyState } from "../components/FriendlyState";
 import { Button } from "../components/ui/button";
 import { Toaster } from "../components/ui/sonner";
@@ -151,7 +152,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <HealthyChildBoundary><Outlet /></HealthyChildBoundary>
       {/* Short confirmations, used in the Parent Area only. */}
       <Toaster />
     </QueryClientProvider>
