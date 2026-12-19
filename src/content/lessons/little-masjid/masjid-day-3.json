@@ -1,0 +1,58 @@
+{
+  "id": "masjid-day-3",
+  "game": "little-masjid",
+  "title_bn": "রুকু থেকে দাঁড়াই",
+  "age_bands": [
+    "4-5",
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 3,
+  "verified": false,
+  "character_choice": true,
+  "character_choice_bn": "কে সালাত দেখাবে?",
+  "steps": [
+    {
+      "type": "watch",
+      "scene": "salah-pose",
+      "posture": "qawmah",
+      "narration": [
+        {
+          "voice": "little-masjid/day-3/watch-1",
+          "subtitle_bn": "রুকু থেকে উঠে আমরা আবার সোজা হয়ে দাঁড়াই।"
+        },
+        {
+          "voice": "little-masjid/day-3/watch-2",
+          "subtitle_bn": "একটু থেমে শান্ত হয়ে দাঁড়াই।"
+        }
+      ]
+    },
+    {
+      "type": "mirror",
+      "posture": "qawmah",
+      "title_bn": "এবার তুমি করো",
+      "note_bn": "সোজা হয়ে দাঁড়াও, একটু থামো।",
+      "voice": "little-masjid/day-3/mirror"
+    },
+    {
+      "type": "watch",
+      "scene": "masjid-build",
+      "narration": [
+        {
+          "voice": "little-masjid/day-3/build",
+          "subtitle_bn": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+        }
+      ]
+    },
+    {
+      "type": "mission",
+      "task_bn": "আজ পরিবারের সাথে এক ওয়াক্ত সালাত পড়ি।",
+      "voice": "little-masjid/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "masjid_piece"
+    }
+  ]
+}

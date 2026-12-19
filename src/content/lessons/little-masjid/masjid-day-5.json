@@ -1,0 +1,58 @@
+{
+  "id": "masjid-day-5",
+  "game": "little-masjid",
+  "title_bn": "সালাতে বসা শিখি",
+  "age_bands": [
+    "4-5",
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 5,
+  "verified": false,
+  "character_choice": true,
+  "character_choice_bn": "কে সালাত দেখাবে?",
+  "steps": [
+    {
+      "type": "watch",
+      "scene": "salah-pose",
+      "posture": "sitting",
+      "narration": [
+        {
+          "voice": "little-masjid/day-5/watch-1",
+          "subtitle_bn": "সিজদার পরে আমরা শান্ত হয়ে বসি।"
+        },
+        {
+          "voice": "little-masjid/day-5/watch-2",
+          "subtitle_bn": "দুই সিজদার মাঝে বসাকে বলে জলসা, আর শেষের বসাকে বলে কা'দা।"
+        }
+      ]
+    },
+    {
+      "type": "mirror",
+      "posture": "sitting",
+      "title_bn": "এবার তুমি করো",
+      "note_bn": "হাঁটু ভাঁজ করে শান্ত হয়ে বসো।",
+      "voice": "little-masjid/day-5/mirror"
+    },
+    {
+      "type": "watch",
+      "scene": "masjid-build",
+      "narration": [
+        {
+          "voice": "little-masjid/day-5/build",
+          "subtitle_bn": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+        }
+      ]
+    },
+    {
+      "type": "mission",
+      "task_bn": "আজ পরিবারের সাথে এক ওয়াক্ত সালাত পড়ি।",
+      "voice": "little-masjid/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "masjid_piece"
+    }
+  ]
+}

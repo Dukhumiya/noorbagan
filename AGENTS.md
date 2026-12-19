@@ -52,3 +52,5 @@ use the editor.
 
 - Healthy-use rules live in `src/lib/healthy-use`; a single root coordinator tracks foreground child time and admits lessons before mounting a player, with usage saved by `src/lib/progress/usage-store.ts` through the shared sync. Why: one clock and admission rule prevent route/replay bypasses and interrupted lessons.
 - Family settings share the IndexedDB cache in `src/lib/family/meal-settings.ts`; patch updates preserve unrelated settings, and daily usage merges cumulative per-device counters. Why: meal and healthy-use controls cannot overwrite each other or lose time on retried uploads.
+
+- Arabic texts shared by lessons live in `src/content/duas.json` (read through `src/features/lessons/duas.ts`), and salah posture names with the boys'/girls' difference flag in `src/content/salah-postures.json`; posture shapes are plain numbers in `src/game/salah-poses.ts` drawn by both the 3D figure and the flat cards, and the masjid is one garden object whose piece count is derived from progress rows. Why: a scholar edits and verifies the words in one place, nothing about gender differences is guessed in code, and the masjid never takes a reward spot.

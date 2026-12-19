@@ -11,9 +11,14 @@ import { recordProgress } from "@/lib/progress/progress-store";
 import { cn } from "@/lib/utils";
 import type { CharacterVariant } from "@/game/poses";
 
-import { voiceSrc } from "./lesson-library";
+import { MASJID_PIECES, masjidPieceCount } from "@/game/garden-items";
+import { useProgress } from "@/lib/progress/use-progress";
+
+import { getDua } from "./duas";
+import { gardenItemOfLesson, voiceSrc } from "./lesson-library";
 import type { Lesson, LessonStep } from "./lesson-schema";
 import { InteractiveSceneStep, RestStep, MealRewardStep } from "./steps/MealSteps";
+import { CardOrderStep, MirrorStep, ReciteStep } from "./steps/SalahSteps";
 import { WuduCharacterChoice, WuduSequenceStep } from "./steps/WuduSteps";
 import { needsAction } from "./step-rules";
 import {
@@ -38,13 +43,19 @@ function stepVoice(step: LessonStep, line: number): string | undefined {
     case "choose":
     case "mission":
     case "interactive_scene":
+    case "mirror":
+    case "card_order":
       return step.voice;
+    case "recite": {
+      const part = step.parts[line];
+      return part?.dua ? getDua(part.dua)?.voice : part?.voice;
+    }
     default:
       return undefined;
   }
 }
 
-const SCENE_STEPS: readonly LessonStep["type"][] = ["intro", "watch", "wudu_sequence"];
+const SCENE_STEPS: readonly LessonStep["type"][] = ["intro", "watch", "wudu_sequence", "recite"];
 
 /**
  * Plays one lesson, one step at a time. There is no timer: the child moves on with
@@ -80,6 +91,16 @@ export function LessonPlayer({
   const { children } = useFamily();
   const childColor = children.find((child) => child.id === childId)?.color ?? "leaf";
   const choosing = lesson.character_choice === true && selectedCharacter === undefined;
+  // The masjid as it stands once this lesson is finished: other lessons' pieces plus this one.
+  const progress = useProgress();
+  const others = (progress ?? []).filter(
+    (row) => row.childId === childId && row.lessonId !== lesson.id,
+  );
+  const pieces = Math.min(
+    MASJID_PIECES.length,
+    masjidPieceCount(others, gardenItemOfLesson) +
+      (gardenItemOfLesson(lesson.id) === "masjid_piece" ? 1 : 0),
+  );
 
   const step = lesson.steps[index];
   const voice = !choosing && step ? stepVoice(step, line) : undefined;
@@ -105,7 +126,11 @@ export function LessonPlayer({
             </Link>
           </Button>
         </header>
-        <WuduCharacterChoice color={childColor} onPick={setSelectedCharacter} />
+        <WuduCharacterChoice
+          color={childColor}
+          onPick={setSelectedCharacter}
+          {...(lesson.character_choice_bn ? { title: lesson.character_choice_bn } : {})}
+        />
       </PhoneScreen>
     );
   }
@@ -121,7 +146,9 @@ export function LessonPlayer({
   };
   const next = async () => {
     audioManager.unlock();
-    if (step.type === "watch" && line < step.narration.length - 1) {
+    const lines =
+      step.type === "watch" ? step.narration.length : step.type === "recite" ? step.parts.length : 1;
+    if (line < lines - 1) {
       setLine(line + 1);
       return;
     }
@@ -212,6 +239,27 @@ export function LessonPlayer({
             line={line}
             {...(selectedCharacter ? { character: selectedCharacter } : {})}
             color={childColor}
+            pieces={pieces}
+          />
+        )}
+        {step.type === "mirror" && (
+          <MirrorStep step={step} character={selectedCharacter ?? "noor"} color={childColor} />
+        )}
+        {step.type === "card_order" && (
+          <CardOrderStep
+            key={index}
+            step={step}
+            character={selectedCharacter ?? "noor"}
+            color={childColor}
+            onReady={() => setReadyIndex(index)}
+          />
+        )}
+        {step.type === "recite" && (
+          <ReciteStep
+            step={step}
+            line={line}
+            character={selectedCharacter ?? "noor"}
+            color={childColor}
           />
         )}
         {step.type === "wudu_sequence" && (
@@ -255,7 +303,7 @@ export function LessonPlayer({
           (meal ? (
             <MealRewardStep text={lesson.meal_content?.reward_bn ?? ""} />
           ) : (
-            <RewardStep step={step} />
+            <RewardStep step={step} pieces={pieces} />
           ))}
       </div>
 

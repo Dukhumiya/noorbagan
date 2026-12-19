@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { GARDEN_ITEM_IDS } from "@/game/garden-items";
 import { POSE_NAMES } from "@/game/poses";
+import { SALAH_POSES } from "@/game/salah-poses";
 import { AGE_BANDS } from "@/lib/family/child-rules";
 
 import { WUDU_GUIDANCE, WUDU_PARTS } from "./wudu-rules";
@@ -27,7 +28,51 @@ const watchStep = z.object({
   type: z.literal("watch"),
   /** Name of a scene in the lesson scene registry. */
   scene: slug,
+  /** The "salah-pose" scene shows this posture. */
+  posture: z.enum(SALAH_POSES).optional(),
   narration: z.array(z.object({ voice: voiceId, subtitle_bn: text })).min(1),
+});
+
+/** Mirror mode: a large still posture card and a voice. The child copies it; no camera. */
+const mirrorStep = z.object({
+  type: z.literal("mirror"),
+  posture: z.enum(SALAH_POSES),
+  title_bn: text,
+  note_bn: text,
+  voice: voiceId,
+});
+
+/** Posture cards the child taps in the right order. Listed in order; shown mixed up. */
+const cardOrderStep = z.object({
+  type: z.literal("card_order"),
+  prompt_bn: text,
+  hint_bn: text,
+  voice: voiceId.optional(),
+  items: z
+    .array(z.object({ id: slug, posture: z.enum(SALAH_POSES), label_bn: text, voice: voiceId }))
+    .min(2)
+    .max(9),
+});
+
+/** A walk through salah: one posture at a time with the words said in it, from duas.json. */
+const reciteStep = z.object({
+  type: z.literal("recite"),
+  scene: z.literal("salah-pose"),
+  title_bn: text,
+  parts: z
+    .array(
+      z.object({
+        posture: z.enum(SALAH_POSES),
+        label_bn: text,
+        /** Id of a text in src/content/duas.json. */
+        dua: slug.optional(),
+        /** Spoken when the part has no dua. */
+        voice: voiceId.optional(),
+        turn: z.enum(["right", "left"]).optional(),
+      }),
+    )
+    .min(1)
+    .max(10),
 });
 
 const tapSequenceStep = z.object({
@@ -133,6 +178,9 @@ export const stepSchema = z.discriminatedUnion("type", [
   tapSequenceStep,
   wuduSequenceStep,
   chooseStep,
+  mirrorStep,
+  cardOrderStep,
+  reciteStep,
   duaStep,
   missionStep,
   rewardStep,
@@ -155,6 +203,8 @@ export const lessonSchema = z
     mode: z.enum(["daily", "meal"]).default("daily"),
     /** Wudu lessons let the child pick নূর or আমিনা for this playthrough only. */
     character_choice: z.boolean().optional(),
+    /** The question on that choice screen; wudu lessons use their own default. */
+    character_choice_bn: text.optional(),
     meal_content: z
       .object({
         story_bn: text,
@@ -186,7 +236,9 @@ export const lessonSchema = z
     }
     lesson.steps.forEach((step, index) => {
       if (
-        (step.type === "tap_sequence" || step.type === "wudu_sequence") &&
+        (step.type === "tap_sequence" ||
+          step.type === "wudu_sequence" ||
+          step.type === "card_order") &&
         hasRepeats(step.items.map((item) => item.id))
       ) {
         context.addIssue({ code: "custom", message: `step ${index}: item ids repeat` });

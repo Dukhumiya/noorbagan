@@ -2,8 +2,9 @@ import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import type { Group } from "three";
 
-import type { GardenItemId, GardenPlacement } from "../garden-items";
+import { MASJID_HEIGHT, type GardenPlacement, type SlotItemId } from "../garden-items";
 import { ITEM_PALETTE, PALETTE } from "../palette";
+import { MasjidModel } from "./Masjid";
 
 function MangoTree() {
   return (
@@ -97,7 +98,7 @@ function Fountain() {
 const BIRD_ANGLES = [0, 2.1, 4.2] as const;
 
 /** Three small birds that circle slowly. Their heads are plain shapes with no faces. */
-function Birds() {
+export function Birds() {
   const flock = useRef<Group>(null);
   useFrame((state) => {
     if (!flock.current) return;
@@ -145,7 +146,7 @@ function Lantern() {
   );
 }
 
-const MODELS: Record<GardenItemId, () => React.JSX.Element> = {
+const MODELS: Record<SlotItemId, () => React.JSX.Element> = {
   mango_tree: MangoTree,
   flower_bed: FlowerBed,
   fountain: Fountain,
@@ -179,6 +180,20 @@ export function GardenItems({ items }: { items: readonly GardenPlacement[] }) {
   return (
     <>
       {items.map((placement) => {
+        if (placement.item === "masjid_piece") {
+          return (
+            <group key={placement.lessonId} position={[placement.x, MASJID_HEIGHT, placement.z]}>
+              <group>
+                <MasjidModel count={placement.pieces ?? 0} />
+              </group>
+              {placement.golden ? (
+                <group scale={2}>
+                  <GoldenGlow />
+                </group>
+              ) : null}
+            </group>
+          );
+        }
         const Model = MODELS[placement.item];
         return (
           <group key={placement.lessonId} position={[placement.x, 0, placement.z]}>

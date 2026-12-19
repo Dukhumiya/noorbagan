@@ -2,8 +2,44 @@
  * Garden rewards: which objects a child has earned and where each one stands.
  * Pure data and maths: no React and no three.js here, so 3D and the flat garden share it.
  */
-export const GARDEN_ITEM_IDS = ["mango_tree", "flower_bed", "fountain", "birds", "lantern"] as const;
+export const GARDEN_ITEM_IDS = [
+  "mango_tree",
+  "flower_bed",
+  "fountain",
+  "birds",
+  "lantern",
+  "masjid_piece",
+] as const;
 export type GardenItemId = (typeof GARDEN_ITEM_IDS)[number];
+/** Items that each take a spot of their own. Masjid pieces all join one masjid instead. */
+export type SlotItemId = Exclude<GardenItemId, "masjid_piece">;
+
+/** The little masjid grows in this order, one piece for each finished masjid lesson. */
+export const MASJID_PIECES = [
+  "floor",
+  "walls",
+  "mihrab",
+  "dome",
+  "minaret",
+  "mats",
+  "lantern",
+  "birds",
+] as const;
+export type MasjidPiece = (typeof MASJID_PIECES)[number];
+export const MASJID_PIECE_NAMES: Record<MasjidPiece, string> = {
+  floor: "মসজিদের মেঝে",
+  walls: "মসজিদের দেয়াল",
+  mihrab: "মিহরাব",
+  dome: "গম্বুজ",
+  minaret: "মিনার",
+  mats: "জায়নামাজ",
+  lantern: "মসজিদের লণ্ঠন",
+  birds: "মসজিদের পাখি",
+};
+/** Where the masjid stands in the garden (x, z): on the far hill past the path, beyond every reward spot. */
+export const MASJID_SPOT: readonly [number, number] = [0, -12];
+/** How high the hill is at that spot. */
+export const MASJID_HEIGHT = 1.95;
 
 export const GARDEN_ITEM_NAMES: Record<GardenItemId, string> = {
   mango_tree: "আম গাছ",
@@ -11,7 +47,25 @@ export const GARDEN_ITEM_NAMES: Record<GardenItemId, string> = {
   fountain: "ছোট ফোয়ারা",
   birds: "পাখি",
   lantern: "লণ্ঠন",
+  masjid_piece: "মসজিদের একটি অংশ",
 };
+
+/** How many masjid pieces these finished lessons have earned (never more than the masjid has). */
+export function masjidPieceCount(
+  rows: readonly { lessonId: string }[],
+  itemOf: (lessonId: string) => GardenItemId | undefined,
+): number {
+  const lessons = new Set(
+    rows.filter((row) => itemOf(row.lessonId) === "masjid_piece").map((row) => row.lessonId),
+  );
+  return Math.min(lessons.size, MASJID_PIECES.length);
+}
+
+/** The name shown for a reward; a masjid piece is named after the piece that was just built. */
+export function rewardName(item: GardenItemId, pieces = 0): string {
+  const piece = item === "masjid_piece" ? MASJID_PIECES[pieces - 1] : undefined;
+  return piece ? MASJID_PIECE_NAMES[piece] : GARDEN_ITEM_NAMES[item];
+}
 
 export function isGardenItemId(value: unknown): value is GardenItemId {
   return GARDEN_ITEM_IDS.some((id) => id === value);
@@ -44,6 +98,8 @@ export interface GardenPlacement {
   z: number;
   /** A parent confirmed this lesson's mission: the item glows gold. */
   golden: boolean;
+  /** Only for the masjid: how many of its pieces are built. */
+  pieces?: number;
 }
 
 /**
@@ -57,7 +113,7 @@ export function gardenPlacements(
   const earned = rows
     .flatMap((row) => {
       const item = itemOf(row.lessonId);
-      if (item === undefined) return [];
+      if (item === undefined || item === "masjid_piece") return [];
       const entries: { row: EarnedRow; item: GardenItemId; bonus: boolean }[] = [
         { row, item, bonus: false },
       ];
@@ -83,6 +139,17 @@ export function gardenPlacements(
       x: slot[0],
       z: slot[1],
       golden: entry.row.missionConfirmed,
+    });
+  }
+  const pieces = masjidPieceCount(rows, itemOf);
+  if (pieces > 0) {
+    placements.push({
+      lessonId: "little-masjid",
+      item: "masjid_piece",
+      x: MASJID_SPOT[0],
+      z: MASJID_SPOT[1],
+      golden: rows.some((row) => row.missionConfirmed && itemOf(row.lessonId) === "masjid_piece"),
+      pieces,
     });
   }
   return placements;

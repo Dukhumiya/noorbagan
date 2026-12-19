@@ -1,0 +1,58 @@
+{
+  "id": "masjid-day-6",
+  "game": "little-masjid",
+  "title_bn": "সালাম ফিরাই",
+  "age_bands": [
+    "4-5",
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 6,
+  "verified": false,
+  "character_choice": true,
+  "character_choice_bn": "কে সালাত দেখাবে?",
+  "steps": [
+    {
+      "type": "watch",
+      "scene": "salah-pose",
+      "posture": "salam",
+      "narration": [
+        {
+          "voice": "little-masjid/day-6/watch-1",
+          "subtitle_bn": "সালাতের শেষে আমরা ডান দিকে মুখ ফিরিয়ে সালাম দিই।"
+        },
+        {
+          "voice": "little-masjid/day-6/watch-2",
+          "subtitle_bn": "তারপর বাম দিকে মুখ ফিরিয়ে সালাম দিই।"
+        }
+      ]
+    },
+    {
+      "type": "mirror",
+      "posture": "salam",
+      "title_bn": "এবার তুমি করো",
+      "note_bn": "আগে ডানে, তারপর বামে মুখ ফেরাও।",
+      "voice": "little-masjid/day-6/mirror"
+    },
+    {
+      "type": "watch",
+      "scene": "masjid-build",
+      "narration": [
+        {
+          "voice": "little-masjid/day-6/build",
+          "subtitle_bn": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+        }
+      ]
+    },
+    {
+      "type": "mission",
+      "task_bn": "আজ পরিবারের সাথে এক ওয়াক্ত সালাত পড়ি।",
+      "voice": "little-masjid/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "masjid_piece"
+    }
+  ]
+}

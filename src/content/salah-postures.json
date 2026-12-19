@@ -1,0 +1,11 @@
+{
+  "verified": false,
+  "postures": [
+    { "id": "qiyam", "name_bn": "কিয়াম", "gender_difference": { "filled": false, "noor_note_bn": "", "amina_note_bn": "" } },
+    { "id": "ruku", "name_bn": "রুকু", "gender_difference": { "filled": false, "noor_note_bn": "", "amina_note_bn": "" } },
+    { "id": "qawmah", "name_bn": "রুকু থেকে দাঁড়ানো", "gender_difference": { "filled": false, "noor_note_bn": "", "amina_note_bn": "" } },
+    { "id": "sujud", "name_bn": "সিজদা", "gender_difference": { "filled": false, "noor_note_bn": "", "amina_note_bn": "" } },
+    { "id": "sitting", "name_bn": "বসা", "gender_difference": { "filled": false, "noor_note_bn": "", "amina_note_bn": "" } },
+    { "id": "salam", "name_bn": "সালাম", "gender_difference": { "filled": false, "noor_note_bn": "", "amina_note_bn": "" } }
+  ]
+}

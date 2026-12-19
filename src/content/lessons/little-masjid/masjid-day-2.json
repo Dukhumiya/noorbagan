@@ -1,0 +1,58 @@
+{
+  "id": "masjid-day-2",
+  "game": "little-masjid",
+  "title_bn": "রুকু শিখি",
+  "age_bands": [
+    "4-5",
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 2,
+  "verified": false,
+  "character_choice": true,
+  "character_choice_bn": "কে সালাত দেখাবে?",
+  "steps": [
+    {
+      "type": "watch",
+      "scene": "salah-pose",
+      "posture": "ruku",
+      "narration": [
+        {
+          "voice": "little-masjid/day-2/watch-1",
+          "subtitle_bn": "কিয়ামের পরে আমরা কোমর ঝুঁকিয়ে রুকু করি।"
+        },
+        {
+          "voice": "little-masjid/day-2/watch-2",
+          "subtitle_bn": "রুকুতে দুই হাত হাঁটুতে রাখি।"
+        }
+      ]
+    },
+    {
+      "type": "mirror",
+      "posture": "ruku",
+      "title_bn": "এবার তুমি করো",
+      "note_bn": "কোমর ঝুঁকাও, হাত রাখো হাঁটুতে।",
+      "voice": "little-masjid/day-2/mirror"
+    },
+    {
+      "type": "watch",
+      "scene": "masjid-build",
+      "narration": [
+        {
+          "voice": "little-masjid/day-2/build",
+          "subtitle_bn": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+        }
+      ]
+    },
+    {
+      "type": "mission",
+      "task_bn": "আজ পরিবারের সাথে এক ওয়াক্ত সালাত পড়ি।",
+      "voice": "little-masjid/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "masjid_piece"
+    }
+  ]
+}

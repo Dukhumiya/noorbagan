@@ -1,7 +1,8 @@
 {
-  "active_games": ["sample", "wudu-drop"],
+  "active_games": ["sample", "wudu-drop", "little-masjid"],
   "titles": {
     "sample": "নমুনা পাঠ",
-    "wudu-drop": "পানির ফোঁটার অজু"
+    "wudu-drop": "পানির ফোঁটার অজু",
+    "little-masjid": "আমার ছোট্ট মসজিদ"
   }
 }

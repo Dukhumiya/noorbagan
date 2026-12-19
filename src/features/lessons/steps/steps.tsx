@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { SceneHost } from "@/components/SceneHost";
 import { GardenItemShape } from "@/game/flat/GardenItems2D";
-import { GARDEN_ITEM_NAMES } from "@/game/garden-items";
+import { rewardName } from "@/game/garden-items";
+import type { SalahPoseId } from "@/game/salah-poses";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { audioManager } from "@/lib/audio/audio-manager";
@@ -38,12 +39,15 @@ export function WatchStep({
   line,
   character,
   color,
+  pieces,
 }: {
   step: StepOf<"watch">;
   line: number;
   character?: CharacterVariant;
   color?: ChildColor;
+  pieces?: number;
 }) {
+  const posture: SalahPoseId | undefined = step.posture;
   return (
     <div className="absolute inset-0">
       <LessonSceneHost
@@ -51,6 +55,8 @@ export function WatchStep({
         line={line}
         {...(character ? { character } : {})}
         {...(color ? { color } : {})}
+        {...(posture ? { posture } : {})}
+        {...(pieces !== undefined ? { pieces } : {})}
       />
       <Subtitle text={step.narration[line]?.subtitle_bn ?? ""} />
     </div>
@@ -258,8 +264,8 @@ export function MissionStep({ step }: { step: StepOf<"mission"> }) {
   );
 }
 
-export function RewardStep({ step }: { step: StepOf<"reward"> }) {
-  const name = GARDEN_ITEM_NAMES[step.garden_item];
+export function RewardStep({ step, pieces = 0 }: { step: StepOf<"reward">; pieces?: number }) {
+  const name = rewardName(step.garden_item, pieces);
   return (
     <div className="flex h-full flex-col items-center justify-center gap-5 px-6 text-center">
       <p
@@ -285,7 +291,7 @@ export function RewardStep({ step }: { step: StepOf<"reward"> }) {
         role="img"
         aria-label={name}
       >
-        <GardenItemShape item={step.garden_item} />
+        <GardenItemShape item={step.garden_item} pieces={Math.max(1, pieces)} />
       </svg>
       <p className="text-2xl font-semibold">তোমার বাগানে এলো: {name}</p>
     </div>

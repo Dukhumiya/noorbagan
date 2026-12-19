@@ -1,0 +1,58 @@
+{
+  "id": "masjid-day-1",
+  "game": "little-masjid",
+  "title_bn": "কিয়াম শিখি",
+  "age_bands": [
+    "4-5",
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 1,
+  "verified": false,
+  "character_choice": true,
+  "character_choice_bn": "কে সালাত দেখাবে?",
+  "steps": [
+    {
+      "type": "watch",
+      "scene": "salah-pose",
+      "posture": "qiyam",
+      "narration": [
+        {
+          "voice": "little-masjid/day-1/watch-1",
+          "subtitle_bn": "সালাতে প্রথমে আমরা কিবলার দিকে সোজা হয়ে দাঁড়াই।"
+        },
+        {
+          "voice": "little-masjid/day-1/watch-2",
+          "subtitle_bn": "এই দাঁড়ানোকে বলে কিয়াম।"
+        }
+      ]
+    },
+    {
+      "type": "mirror",
+      "posture": "qiyam",
+      "title_bn": "এবার তুমি করো",
+      "note_bn": "সোজা হয়ে শান্তভাবে দাঁড়াও।",
+      "voice": "little-masjid/day-1/mirror"
+    },
+    {
+      "type": "watch",
+      "scene": "masjid-build",
+      "narration": [
+        {
+          "voice": "little-masjid/day-1/build",
+          "subtitle_bn": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+        }
+      ]
+    },
+    {
+      "type": "mission",
+      "task_bn": "আজ পরিবারের সাথে এক ওয়াক্ত সালাত পড়ি।",
+      "voice": "little-masjid/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "masjid_piece"
+    }
+  ]
+}

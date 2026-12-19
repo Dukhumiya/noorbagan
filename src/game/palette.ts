@@ -35,3 +35,18 @@ export const ITEM_PALETTE = {
   lanternGlass: "#ffe9a3",
   gold: "#f7c948",
 } as const;
+
+/** Colours of the little village masjid and the prayer mat. */
+export const MASJID_PALETTE = {
+  floor: "#d8d2c6",
+  wall: "#f7f1e3",
+  inside: "#cdbf9e",
+  trim: "#3f8f6b",
+  dome: "#4f9d76",
+  mihrab: "#eadfc4",
+  mats: ["#c9665a", "#4f86a8", "#d9a441"],
+  plot: "#b98a5e",
+  stake: "#a47850",
+  prayerMat: "#4f86a8",
+  prayerMatEdge: "#d9a441",
+} as const;

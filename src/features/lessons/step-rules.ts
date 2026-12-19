@@ -24,7 +24,8 @@ export function needsAction(step: LessonStep): boolean {
     step.type === "choose" ||
     step.type === "dua" ||
     step.type === "interactive_scene" ||
-    step.type === "wudu_sequence"
+    step.type === "wudu_sequence" ||
+    step.type === "card_order"
   );
 }
 

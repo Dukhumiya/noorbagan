@@ -30,7 +30,7 @@ describe("lesson files", () => {
     expect(lessonErrors).toEqual([]);
     for (const entry of allLessons) {
       for (const step of entry.steps) {
-        if (step.type === "watch" || step.type === "wudu_sequence")
+        if (step.type === "watch" || step.type === "wudu_sequence" || step.type === "recite")
           expect(getLessonScene(step.scene)).toBeDefined();
       }
     }

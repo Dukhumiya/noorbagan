@@ -1,6 +1,7 @@
 import games from "@/content/games.json";
 import type { GardenItemId } from "@/game/garden-items";
 
+import { duaErrors, getDua } from "./duas";
 import { lessonSchema, type Lesson, type StepOf } from "./lesson-schema";
 
 /**
@@ -13,7 +14,7 @@ const files = import.meta.glob<unknown>("/src/content/lessons/*/*.json", {
 });
 
 const lessons: Lesson[] = [];
-export const lessonErrors: string[] = [];
+export const lessonErrors: string[] = [...duaErrors];
 
 for (const [path, raw] of Object.entries(files)) {
   const parsed = lessonSchema.safeParse(raw);
@@ -25,6 +26,14 @@ for (const [path, raw] of Object.entries(files)) {
   } else if (lessons.some((lesson) => lesson.id === parsed.data.id)) {
     lessonErrors.push(`${path}: lesson id is used twice`);
   } else {
+    // Words said in a posture must exist in duas.json.
+    for (const step of parsed.data.steps) {
+      if (step.type !== "recite") continue;
+      for (const part of step.parts) {
+        if (part.dua !== undefined && !getDua(part.dua))
+          lessonErrors.push(`${path}: dua "${part.dua}" is not in duas.json`);
+      }
+    }
     lessons.push(parsed.data);
   }
 }

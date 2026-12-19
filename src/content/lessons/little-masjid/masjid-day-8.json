@@ -1,0 +1,137 @@
+{
+  "id": "masjid-day-8",
+  "game": "little-masjid",
+  "title_bn": "দুই রাকাত সালাত",
+  "age_bands": [
+    "4-5",
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 8,
+  "verified": false,
+  "character_choice": true,
+  "character_choice_bn": "কে সালাত দেখাবে?",
+  "steps": [
+    {
+      "type": "recite",
+      "scene": "salah-pose",
+      "title_bn": "প্রথম রাকাত",
+      "parts": [
+        {
+          "posture": "qiyam",
+          "label_bn": "তাকবীর বলে সালাত শুরু করি",
+          "dua": "takbir"
+        },
+        {
+          "posture": "qiyam",
+          "label_bn": "কিয়ামে সানা পড়ি",
+          "dua": "sana"
+        },
+        {
+          "posture": "qiyam",
+          "label_bn": "কিয়ামে সূরা আল-ফাতিহা পড়ি",
+          "dua": "fatihah"
+        },
+        {
+          "posture": "ruku",
+          "label_bn": "রুকুতে তাসবীহ পড়ি",
+          "dua": "ruku-tasbih"
+        },
+        {
+          "posture": "qawmah",
+          "label_bn": "রুকু থেকে সোজা হয়ে দাঁড়াই",
+          "voice": "little-masjid/parts/qawmah"
+        },
+        {
+          "posture": "sujud",
+          "label_bn": "সিজদায় তাসবীহ পড়ি",
+          "dua": "sujud-tasbih"
+        },
+        {
+          "posture": "sitting",
+          "label_bn": "দুই সিজদার মাঝে বসি",
+          "voice": "little-masjid/parts/jalsa"
+        },
+        {
+          "posture": "sujud",
+          "label_bn": "আবার সিজদায় তাসবীহ পড়ি",
+          "dua": "sujud-tasbih"
+        }
+      ]
+    },
+    {
+      "type": "recite",
+      "scene": "salah-pose",
+      "title_bn": "দ্বিতীয় রাকাত",
+      "parts": [
+        {
+          "posture": "qiyam",
+          "label_bn": "কিয়ামে সূরা আল-ফাতিহা পড়ি",
+          "dua": "fatihah"
+        },
+        {
+          "posture": "ruku",
+          "label_bn": "রুকুতে তাসবীহ পড়ি",
+          "dua": "ruku-tasbih"
+        },
+        {
+          "posture": "qawmah",
+          "label_bn": "রুকু থেকে সোজা হয়ে দাঁড়াই",
+          "voice": "little-masjid/parts/qawmah"
+        },
+        {
+          "posture": "sujud",
+          "label_bn": "সিজদায় তাসবীহ পড়ি",
+          "dua": "sujud-tasbih"
+        },
+        {
+          "posture": "sitting",
+          "label_bn": "দুই সিজদার মাঝে বসি",
+          "voice": "little-masjid/parts/jalsa"
+        },
+        {
+          "posture": "sujud",
+          "label_bn": "আবার সিজদায় তাসবীহ পড়ি",
+          "dua": "sujud-tasbih"
+        },
+        {
+          "posture": "sitting",
+          "label_bn": "শেষ বৈঠকে তাশাহহুদ পড়ি",
+          "dua": "tashahhud"
+        },
+        {
+          "posture": "salam",
+          "label_bn": "ডান দিকে সালাম ফিরাই",
+          "voice": "little-masjid/parts/salam-right",
+          "turn": "right"
+        },
+        {
+          "posture": "salam",
+          "label_bn": "বাম দিকে সালাম ফিরাই",
+          "voice": "little-masjid/parts/salam-left",
+          "turn": "left"
+        }
+      ]
+    },
+    {
+      "type": "watch",
+      "scene": "masjid-build",
+      "narration": [
+        {
+          "voice": "little-masjid/day-8/build",
+          "subtitle_bn": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+        }
+      ]
+    },
+    {
+      "type": "mission",
+      "task_bn": "আজ পরিবারের সাথে এক ওয়াক্ত সালাত পড়ি।",
+      "voice": "little-masjid/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "masjid_piece"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "masjid-day-7",
+  "game": "little-masjid",
+  "title_bn": "দুই রাকাত সাজাই",
+  "age_bands": [
+    "4-5",
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 7,
+  "verified": false,
+  "character_choice": true,
+  "character_choice_bn": "কে সালাত দেখাবে?",
+  "steps": [
+    {
+      "type": "watch",
+      "scene": "salah-pose",
+      "posture": "qiyam",
+      "narration": [
+        {
+          "voice": "little-masjid/day-7/intro",
+          "subtitle_bn": "আজ দুই রাকাত সালাতের কাজগুলো ক্রমে সাজাই।"
+        }
+      ]
+    },
+    {
+      "type": "card_order",
+      "prompt_bn": "প্রথম রাকাত: কার্ডগুলো ক্রমে ছুঁয়ে দাও।",
+      "hint_bn": "আগে দাঁড়াই, তারপর রুকু, তারপর সিজদা।",
+      "voice": "little-masjid/day-7/order-1",
+      "items": [
+        {
+          "id": "qiyam",
+          "posture": "qiyam",
+          "label_bn": "কিয়াম",
+          "voice": "little-masjid/cards/qiyam"
+        },
+        {
+          "id": "ruku",
+          "posture": "ruku",
+          "label_bn": "রুকু",
+          "voice": "little-masjid/cards/ruku"
+        },
+        {
+          "id": "qawmah",
+          "posture": "qawmah",
+          "label_bn": "সোজা দাঁড়ানো",
+          "voice": "little-masjid/cards/qawmah"
+        },
+        {
+          "id": "sujud-1",
+          "posture": "sujud",
+          "label_bn": "প্রথম সিজদা",
+          "voice": "little-masjid/cards/sujud"
+        },
+        {
+          "id": "jalsa",
+          "posture": "sitting",
+          "label_bn": "জলসা",
+          "voice": "little-masjid/cards/sitting"
+        },
+        {
+          "id": "sujud-2",
+          "posture": "sujud",
+          "label_bn": "দ্বিতীয় সিজদা",
+          "voice": "little-masjid/cards/sujud"
+        }
+      ]
+    },
+    {
+      "type": "card_order",
+      "prompt_bn": "দ্বিতীয় রাকাত: কার্ডগুলো ক্রমে ছুঁয়ে দাও।",
+      "hint_bn": "দুই সিজদার পরে বসি, সবশেষে সালাম।",
+      "voice": "little-masjid/day-7/order-2",
+      "items": [
+        {
+          "id": "qiyam",
+          "posture": "qiyam",
+          "label_bn": "কিয়াম",
+          "voice": "little-masjid/cards/qiyam"
+        },
+        {
+          "id": "ruku",
+          "posture": "ruku",
+          "label_bn": "রুকু",
+          "voice": "little-masjid/cards/ruku"
+        },
+        {
+          "id": "qawmah",
+          "posture": "qawmah",
+          "label_bn": "সোজা দাঁড়ানো",
+          "voice": "little-masjid/cards/qawmah"
+        },
+        {
+          "id": "sujud-1",
+          "posture": "sujud",
+          "label_bn": "প্রথম সিজদা",
+          "voice": "little-masjid/cards/sujud"
+        },
+        {
+          "id": "jalsa",
+          "posture": "sitting",
+          "label_bn": "জলসা",
+          "voice": "little-masjid/cards/sitting"
+        },
+        {
+          "id": "sujud-2",
+          "posture": "sujud",
+          "label_bn": "দ্বিতীয় সিজদা",
+          "voice": "little-masjid/cards/sujud"
+        },
+        {
+          "id": "qadah",
+          "posture": "sitting",
+          "label_bn": "কা'দা",
+          "voice": "little-masjid/cards/sitting"
+        },
+        {
+          "id": "salam",
+          "posture": "salam",
+          "label_bn": "সালাম",
+          "voice": "little-masjid/cards/salam"
+        }
+      ]
+    },
+    {
+      "type": "watch",
+      "scene": "masjid-build",
+      "narration": [
+        {
+          "voice": "little-masjid/day-7/build",
+          "subtitle_bn": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+        }
+      ]
+    },
+    {
+      "type": "mission",
+      "task_bn": "আজ পরিবারের সাথে এক ওয়াক্ত সালাত পড়ি।",
+      "voice": "little-masjid/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "masjid_piece"
+    }
+  ]
+}

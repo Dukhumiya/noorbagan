@@ -26,15 +26,18 @@ import { RetryNote } from "./Subtitle";
 export function WuduCharacterChoice({
   color,
   onPick,
+  title = "কে অজু করবে?",
 }: {
   color: ChildColor;
   onPick: (character: CharacterVariant) => void;
+  /** The question a lesson file may set for its own game. */
+  title?: string;
 }) {
   const cloth = childColorVar(color);
   return (
     <div className="flex h-full flex-col justify-center gap-6 px-5 py-6" data-testid="wudu-character-choice">
       <div className="text-center">
-        <h1 className="text-heading font-bold">কে অজু করবে?</h1>
+        <h1 className="text-heading font-bold">{title}</h1>
         <p className="mt-2 text-2xl text-muted-foreground">একজনকে বেছে নাও</p>
       </div>
       <div className="grid grid-cols-2 gap-4">

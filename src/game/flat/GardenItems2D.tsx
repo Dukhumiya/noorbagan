@@ -1,9 +1,12 @@
 import { flatSpot, type GardenItemId, type GardenPlacement } from "../garden-items";
 import { ITEM_PALETTE, PALETTE } from "../palette";
+import { MasjidShape } from "./Masjid2D";
 
 /** Flat drawing of one reward, about 80 units tall, standing on (0, 0). */
-export function GardenItemShape({ item }: { item: GardenItemId }) {
+export function GardenItemShape({ item, pieces = 1 }: { item: GardenItemId; pieces?: number }) {
   switch (item) {
+    case "masjid_piece":
+      return <MasjidShape count={pieces} />;
     case "mango_tree":
       return (
         <>
@@ -71,11 +74,15 @@ export function GardenItems2D({ items }: { items: readonly GardenPlacement[] }) 
       {[...items]
         .sort((a, b) => a.z - b.z)
         .map((placement) => {
-          const spot = flatSpot(placement.x, placement.z);
+          // The masjid stands where the path meets the hills, behind everything else.
+          const spot =
+            placement.item === "masjid_piece"
+              ? { x: 180, y: 302, scale: 0.5 }
+              : flatSpot(placement.x, placement.z);
           return (
             <g
               key={placement.lessonId}
-              transform={`translate(${spot.x} ${spot.y}) scale(${spot.scale})`}
+              transform={`translate(${spot.x} ${spot.y}) scale(${spot.scale * (placement.item === "masjid_piece" ? 1.5 : 1)})`}
               data-garden-item={placement.item}
               data-golden={placement.golden ? "true" : undefined}
             >
@@ -85,7 +92,7 @@ export function GardenItems2D({ items }: { items: readonly GardenPlacement[] }) 
                   <circle cx="0" cy="-40" r="46" fill={ITEM_PALETTE.gold} opacity="0.25" />
                 </>
               ) : null}
-              <GardenItemShape item={placement.item} />
+              <GardenItemShape item={placement.item} {...(placement.pieces ? { pieces: placement.pieces } : {})} />
             </g>
           );
         })}

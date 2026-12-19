@@ -5,9 +5,12 @@ import { MealSceneFlat } from "./scenes/MealSceneFlat";
 import { NoorStretchFlat } from "./scenes/NoorStretchFlat";
 import { GardenGreetingFlat } from "./scenes/GardenGreetingFlat";
 import { WuduGhatFlat } from "./scenes/WuduGhatFlat";
+import { MasjidBuildFlat } from "./scenes/MasjidBuildFlat";
+import { SalahPoseFlat } from "./scenes/SalahPoseFlat";
 
 import type { ChildColor } from "@/lib/family/child-rules";
 import type { CharacterVariant } from "@/game/poses";
+import type { SalahPoseId } from "@/game/salah-poses";
 import type { WuduPart } from "./wudu-rules";
 
 export interface WuduSceneItem {
@@ -35,6 +38,10 @@ export interface LessonSceneProps {
   character?: CharacterVariant;
   color?: ChildColor;
   wudu?: WuduSceneState;
+  /** The "salah-pose" scene: which posture the figure shows. */
+  posture?: SalahPoseId;
+  /** The "masjid-build" scene: how many masjid pieces stand, the newest one just built. */
+  pieces?: number;
 }
 
 export interface LessonSceneEntry {
@@ -66,6 +73,14 @@ const LESSON_SCENES: Record<string, LessonSceneEntry> = {
   "garden-greeting": {
     Scene: lazy(() => import("./scenes/GardenGreetingScene")),
     Flat: GardenGreetingFlat,
+  },
+  "masjid-build": {
+    Scene: lazy(() => import("./scenes/MasjidBuildScene")),
+    Flat: MasjidBuildFlat,
+  },
+  "salah-pose": {
+    Scene: lazy(() => import("./scenes/SalahPoseScene")),
+    Flat: SalahPoseFlat,
   },
   "wudu-ghat": {
     Scene: lazy(() => import("./scenes/WuduGhatScene")),
