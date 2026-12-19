@@ -1,0 +1,80 @@
+/** Rules for saving lesson progress on the device and sending it on later. */
+export const SYNC_INTERVAL_MS = 60_000;
+export const SYNC_BATCH_SIZE = 100;
+
+export interface LocalProgress {
+  /** `${childId}:${lessonId}`: one row per child and lesson. */
+  key: string;
+  childId: string;
+  lessonId: string;
+  completedAt: string;
+  stars: number;
+  missionConfirmed: boolean;
+  synced: boolean;
+  /** Changes on every local write, so a sync never marks a newer write as sent. */
+  updatedAt: number;
+}
+
+export interface ProgressInput {
+  childId: string;
+  lessonId: string;
+  stars: number;
+  missionConfirmed?: boolean;
+}
+
+export function progressKey(childId: string, lessonId: string): string {
+  return `${childId}:${lessonId}`;
+}
+
+/** Stars are always 1, 2 or 3. */
+export function clampStars(stars: number): number {
+  if (!Number.isFinite(stars)) return 1;
+  return Math.min(3, Math.max(1, Math.round(stars)));
+}
+
+/** How long to wait so that Supabase is contacted at most once per minute. */
+export function msUntilNextSync(now: number, lastSyncAt: number): number {
+  return Math.min(SYNC_INTERVAL_MS, Math.max(0, lastSyncAt + SYNC_INTERVAL_MS - now));
+}
+
+/** A repeated lesson keeps its first date, its best stars and a confirmed mission. */
+export function mergeProgress(
+  existing: LocalProgress | undefined,
+  input: ProgressInput,
+  now: number,
+): LocalProgress {
+  return {
+    key: progressKey(input.childId, input.lessonId),
+    childId: input.childId,
+    lessonId: input.lessonId,
+    completedAt: existing?.completedAt ?? new Date(now).toISOString(),
+    stars: Math.max(existing?.stars ?? 1, clampStars(input.stars)),
+    missionConfirmed: (existing?.missionConfirmed ?? false) || (input.missionConfirmed ?? false),
+    synced: false,
+    updatedAt: now,
+  };
+}
+
+export function toRemoteRow(row: LocalProgress) {
+  return {
+    child_id: row.childId,
+    lesson_id: row.lessonId,
+    completed_at: row.completedAt,
+    stars: row.stars,
+    mission_confirmed: row.missionConfirmed,
+  };
+}
+
+/** Rows still to send, only for children this family has, cut into batches. */
+export function pendingBatches(
+  rows: readonly LocalProgress[],
+  childIds: ReadonlySet<string>,
+  batchSize: number = SYNC_BATCH_SIZE,
+): LocalProgress[][] {
+  const pending = rows.filter((row) => !row.synced && childIds.has(row.childId));
+  const batches: LocalProgress[][] = [];
+  for (let start = 0; start < pending.length; start += batchSize) {
+    batches.push(pending.slice(start, start + batchSize));
+  }
+  return batches;
+}

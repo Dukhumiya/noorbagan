@@ -2,9 +2,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Delete } from "lucide-react";
 import { useState } from "react";
 
+import { ChildrenManager } from "@/components/parent/ChildrenManager";
+import { ParentAuth } from "@/components/parent/ParentAuth";
 import { PhoneScreen } from "@/components/PhoneScreen";
 import { Switch } from "@/components/ui/switch";
+import { supabase } from "@/integrations/supabase/client";
 import { audioManager } from "@/lib/audio/audio-manager";
+import { useSession } from "@/lib/auth/use-session";
+import { clearFamilyFromDevice } from "@/lib/family/family-store";
+import { syncProgressNow } from "@/lib/progress/progress-store";
 import { useMuted } from "@/lib/audio/use-muted";
 import { toBanglaDigits } from "@/lib/bangla";
 import {
@@ -64,7 +70,7 @@ function ParentGate({ onUnlock }: { onUnlock: () => void }) {
   return (
     <PhoneScreen className="flex flex-col bg-background px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <Link
-        to="/home"
+        to="/profiles"
         aria-label="ফিরে যাই"
         className="touch-target flex size-16 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
       >
@@ -129,15 +135,35 @@ function ParentGate({ onUnlock }: { onUnlock: () => void }) {
 
 function ParentArea() {
   const muted = useMuted();
+  const { ready, session } = useSession();
+  const [signingOut, setSigningOut] = useState(false);
+
+  const signOut = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    // Unsent lessons go up first, then the family leaves this device.
+    await syncProgressNow();
+    await supabase.auth.signOut();
+    await clearFamilyFromDevice();
+    setSigningOut(false);
+  };
 
   return (
     <PhoneScreen className="flex flex-col gap-6 overflow-y-auto bg-background px-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <header>
         <h1 className="text-3xl font-bold">অভিভাবক এলাকা</h1>
         <p className="mt-2 text-lg text-muted-foreground">
-          Settings ও Dashboard পরে এখানে আসবে।
+          {session ? session.user.email : "Settings ও Dashboard পরে এখানে আসবে।"}
         </p>
       </header>
+
+      {!ready ? (
+        <p className="text-lg text-muted-foreground">একটু অপেক্ষা করুন…</p>
+      ) : session ? (
+        <ChildrenManager />
+      ) : (
+        <ParentAuth />
+      )}
 
       <label className="touch-target flex items-center justify-between gap-4 rounded-3xl bg-card p-5 shadow-soft">
         <span className="min-w-0">
@@ -152,9 +178,25 @@ function ParentArea() {
         />
       </label>
 
+      {session && (
+        <div className="rounded-3xl bg-card p-5 shadow-soft">
+          <button
+            type="button"
+            onClick={() => void signOut()}
+            disabled={signingOut}
+            className="touch-target w-full rounded-full bg-secondary px-6 py-3 text-xl font-bold text-secondary-foreground disabled:opacity-50"
+          >
+            {signingOut ? "একটু অপেক্ষা করুন…" : "Sign out"}
+          </button>
+          <p className="mt-2 text-base text-muted-foreground">
+            Sign out করলে এই device থেকে শিশুদের profile সরে যাবে।
+          </p>
+        </div>
+      )}
+
       <Link
-        to="/home"
-        className="touch-target mt-auto flex items-center justify-center rounded-full bg-primary px-6 py-4 text-2xl font-bold text-primary-foreground"
+        to="/profiles"
+        className="touch-target mt-auto flex shrink-0 items-center justify-center rounded-full bg-primary px-6 py-4 text-2xl font-bold text-primary-foreground"
       >
         শিশুর পর্দায় ফিরুন
       </Link>

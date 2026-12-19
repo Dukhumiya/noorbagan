@@ -1,15 +1,22 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { Lock, Sprout } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { ChildAvatar } from "@/components/ChildAvatar";
 import { PhoneScreen } from "@/components/PhoneScreen";
 import { SceneHost } from "@/components/SceneHost";
 import { useTransientPose } from "@/game/use-transient-pose";
 import { audioManager } from "@/lib/audio/audio-manager";
+import { getActiveChildId } from "@/lib/family/active-child";
+import { useFamily } from "@/lib/family/use-family";
 
 export const Route = createFileRoute("/home")({
   // The garden is 3D, which only the browser can draw.
   ssr: false,
+  // A child picks a profile before the garden opens.
+  beforeLoad: () => {
+    if (!getActiveChildId()) throw redirect({ to: "/profiles" });
+  },
   head: () => ({
     meta: [
       { title: "নূর বাগান — বাগান" },
@@ -30,6 +37,8 @@ function ChildHome() {
   const [aminaPose, playAmina] = useTransientPose("idle");
   const [noteShown, setNoteShown] = useState(false);
   const noteTimer = useRef<number | undefined>(undefined);
+  const { children } = useFamily();
+  const activeChild = children.find((child) => child.id === getActiveChildId());
 
   useEffect(() => () => window.clearTimeout(noteTimer.current), []);
 
@@ -59,6 +68,15 @@ function ChildHome() {
           onTapAmina={() => playAmina("wave")}
         />
       </div>
+
+      <Link
+        to="/profiles"
+        aria-label={activeChild ? `${activeChild.nickname} — অন্য কেউ?` : "তুমি কে?"}
+        className="touch-target absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex items-center gap-2 rounded-full bg-card/70 py-1 pr-4 pl-1"
+      >
+        <ChildAvatar color={activeChild?.color ?? "leaf"} className="size-14" />
+        <span className="max-w-32 truncate text-xl font-bold">{activeChild?.nickname ?? ""}</span>
+      </Link>
 
       <Link
         to="/parent"

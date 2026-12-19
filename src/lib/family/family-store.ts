@@ -1,0 +1,146 @@
+import { supabase } from "@/integrations/supabase/client";
+import { deleteRows, getAllRows, putRows, replaceRows } from "@/lib/local-db";
+
+import { clearActiveChild, getActiveChildId } from "./active-child";
+import {
+  canAddChild,
+  cleanNickname,
+  isNicknameValid,
+  toChild,
+  type Child,
+  type ChildInput,
+} from "./child-rules";
+
+/**
+ * The family this device remembers. Profiles are kept in IndexedDB so children can pick
+ * theirs without a login or internet; only the parent's own actions talk to Supabase.
+ */
+export interface FamilyState {
+  ready: boolean;
+  children: Child[];
+}
+
+export type SaveResult = { ok: true } | { ok: false; reason: "offline" | "signed-out" | "limit" | "invalid" | "failed" };
+
+const CHILD_COLUMNS = "id, nickname, age_band, color, created_at";
+const SERVER_STATE: FamilyState = { ready: false, children: [] };
+
+let state: FamilyState = SERVER_STATE;
+const listeners = new Set<() => void>();
+
+function setChildren(children: Child[]): void {
+  state = { ready: true, children: [...children].sort((a, b) => a.createdAt.localeCompare(b.createdAt)) };
+  for (const listener of listeners) listener();
+}
+
+export const familyStore = {
+  subscribe(listener: () => void): () => void {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  },
+  getState: (): FamilyState => state,
+  getServerState: (): FamilyState => SERVER_STATE,
+};
+
+let loading: Promise<void> | undefined;
+
+/** Reads the saved profiles from the device. Safe to call many times. */
+export function loadFamily(): Promise<void> {
+  loading ??= getAllRows<Child>("children")
+    .then((rows) => setChildren(rows))
+    .catch(() => setChildren(state.children));
+  return loading;
+}
+
+async function signedInParentId(): Promise<string | null> {
+  const { data } = await supabase.auth.getSession();
+  return data.session?.user.id ?? null;
+}
+
+/** Fetches the parent's children once and saves them on the device. */
+export async function refreshFamily(): Promise<void> {
+  await loadFamily();
+  if (!navigator.onLine) return;
+  if (!(await signedInParentId())) return;
+  const { data, error } = await supabase.from("children").select(CHILD_COLUMNS).order("created_at");
+  if (error) return;
+  const children = data.map(toChild);
+  setChildren(children);
+  await replaceRows("children", children).catch(() => {});
+}
+
+function failure(code: string | undefined, message: string): SaveResult {
+  if (code === "23514" && message.includes("children_limit_reached")) return { ok: false, reason: "limit" };
+  return { ok: false, reason: "failed" };
+}
+
+export async function addChild(input: ChildInput): Promise<SaveResult> {
+  if (!isNicknameValid(input.nickname)) return { ok: false, reason: "invalid" };
+  if (!canAddChild(state.children.length)) return { ok: false, reason: "limit" };
+  if (!navigator.onLine) return { ok: false, reason: "offline" };
+  const parentId = await signedInParentId();
+  if (!parentId) return { ok: false, reason: "signed-out" };
+
+  const { data, error } = await supabase
+    .from("children")
+    .insert({
+      parent_id: parentId,
+      nickname: cleanNickname(input.nickname),
+      age_band: input.ageBand,
+      color: input.color,
+    })
+    .select(CHILD_COLUMNS)
+    .single();
+  if (error) return failure(error.code, error.message);
+
+  const child = toChild(data);
+  setChildren([...state.children, child]);
+  await putRows("children", [child]).catch(() => {});
+  return { ok: true };
+}
+
+export async function updateChild(id: string, input: ChildInput): Promise<SaveResult> {
+  if (!isNicknameValid(input.nickname)) return { ok: false, reason: "invalid" };
+  if (!navigator.onLine) return { ok: false, reason: "offline" };
+  if (!(await signedInParentId())) return { ok: false, reason: "signed-out" };
+
+  const { data, error } = await supabase
+    .from("children")
+    .update({ nickname: cleanNickname(input.nickname), age_band: input.ageBand, color: input.color })
+    .eq("id", id)
+    .select(CHILD_COLUMNS)
+    .single();
+  if (error) return failure(error.code, error.message);
+
+  const child = toChild(data);
+  setChildren(state.children.map((existing) => (existing.id === id ? child : existing)));
+  await putRows("children", [child]).catch(() => {});
+  return { ok: true };
+}
+
+export async function deleteChild(id: string): Promise<SaveResult> {
+  if (!navigator.onLine) return { ok: false, reason: "offline" };
+  if (!(await signedInParentId())) return { ok: false, reason: "signed-out" };
+
+  const { error } = await supabase.from("children").delete().eq("id", id);
+  if (error) return failure(error.code, error.message);
+
+  setChildren(state.children.filter((child) => child.id !== id));
+  if (getActiveChildId() === id) clearActiveChild();
+  await deleteRows("children", [id]).catch(() => {});
+  // The child's saved lessons leave the device with the profile.
+  const progress = await getAllRows<{ key: string; childId: string }>("progress").catch(() => []);
+  await deleteRows(
+    "progress",
+    progress.filter((row) => row.childId === id).map((row) => row.key),
+  ).catch(() => {});
+  return { ok: true };
+}
+
+/** Forgets the family on this device, used when the parent signs out. */
+export async function clearFamilyFromDevice(): Promise<void> {
+  clearActiveChild();
+  setChildren([]);
+  await replaceRows("children", []).catch(() => {});
+  await replaceRows("progress", []).catch(() => {});
+}

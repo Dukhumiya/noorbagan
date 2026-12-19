@@ -14,7 +14,133 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      children: {
+        Row: {
+          age_band: string
+          color: string
+          created_at: string
+          id: string
+          nickname: string
+          parent_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          age_band: string
+          color: string
+          created_at?: string
+          id?: string
+          nickname: string
+          parent_id: string
+        }
+        Update: {
+          age_band?: string
+          color?: string
+          created_at?: string
+          id?: string
+          nickname?: string
+          parent_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "children_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      family_settings: {
+        Row: {
+          daily_limit_minutes: number
+          district: string
+          meal_mode_stage: number
+          parent_id: string
+          salah_pause: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          daily_limit_minutes?: number
+          district?: string
+          meal_mode_stage?: number
+          parent_id: string
+          salah_pause?: boolean
+          updated_at?: string
+        }
+        Update: {
+          daily_limit_minutes?: number
+          district?: string
+          meal_mode_stage?: number
+          parent_id?: string
+          salah_pause?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "family_settings_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      progress: {
+        Row: {
+          child_id: string
+          completed_at: string
+          id: string
+          lesson_id: string
+          mission_confirmed: boolean
+          stars: number
+        }
+        ComputedFields: never
+        Insert: {
+          child_id: string
+          completed_at?: string
+          id?: string
+          lesson_id: string
+          mission_confirmed?: boolean
+          stars: number
+        }
+        Update: {
+          child_id?: string
+          completed_at?: string
+          id?: string
+          lesson_id?: string
+          mission_confirmed?: boolean
+          stars?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "progress_child_id_fkey"
+            columns: ["child_id"]
+            isOneToOne: false
+            referencedRelation: "children"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

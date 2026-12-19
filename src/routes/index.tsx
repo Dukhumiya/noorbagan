@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
   // The welcome screen shows the 3D characters, which only the browser can draw.
   ssr: false,
   beforeLoad: () => {
-    if (hasSeenWelcome()) throw redirect({ to: "/home" });
+    if (hasSeenWelcome()) throw redirect({ to: "/profiles" });
   },
   head: () => ({
     meta: [
@@ -32,7 +32,7 @@ function Welcome() {
   const start = () => {
     audioManager.unlock();
     markWelcomeSeen();
-    void navigate({ to: "/home" });
+    void navigate({ to: "/profiles" });
   };
 
   return (

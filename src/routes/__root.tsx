@@ -11,7 +11,10 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { startSession } from "../lib/auth/session-store";
+import { loadFamily, refreshFamily } from "../lib/family/family-store";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { requestProgressSync, startProgressSync } from "../lib/progress/progress-store";
 
 function NotFoundComponent() {
   return (
@@ -127,6 +130,17 @@ function RootComponent() {
   // Offline support: registered from one guarded place, and never in previews.
   useEffect(() => {
     void import("../lib/pwa/register-sw").then((module) => module.registerServiceWorker());
+  }, []);
+
+  // The family and its progress live on the device; Supabase is contacted only when a
+  // parent's session appears and, for progress, at most once per minute.
+  useEffect(() => {
+    void loadFamily();
+    startSession(() => {
+      void refreshFamily();
+      requestProgressSync();
+    });
+    startProgressSync();
   }, []);
 
   return (

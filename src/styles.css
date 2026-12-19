@@ -107,6 +107,13 @@
   --sky-top: oklch(0.87 0.065 225);
   --sky-bottom: oklch(0.965 0.045 95);
   --sun: oklch(0.93 0.1 95);
+  /* Child profile colours. */
+  --child-leaf: oklch(0.7 0.13 148);
+  --child-sky: oklch(0.72 0.1 232);
+  --child-sun: oklch(0.83 0.14 88);
+  --child-rose: oklch(0.74 0.12 12);
+  --child-lilac: oklch(0.72 0.1 300);
+  --child-peach: oklch(0.77 0.12 55);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);

@@ -1,0 +1,111 @@
+import { supabase } from "@/integrations/supabase/client";
+import { familyStore, loadFamily } from "@/lib/family/family-store";
+import { getAllRows, getRow, putRows } from "@/lib/local-db";
+
+import {
+  mergeProgress,
+  msUntilNextSync,
+  pendingBatches,
+  progressKey,
+  toRemoteRow,
+  type LocalProgress,
+  type ProgressInput,
+} from "./progress-rules";
+
+/**
+ * Progress is written to the device first. A sync then sends the unsent rows to Supabase
+ * in batches, at most once per minute, and never from a tap directly.
+ */
+const LAST_SYNC_KEY = "nb:last-progress-sync";
+
+let timer: number | undefined;
+let running = false;
+
+function readLastSync(): number {
+  try {
+    return Number(window.localStorage.getItem(LAST_SYNC_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+function writeLastSync(at: number): void {
+  try {
+    window.localStorage.setItem(LAST_SYNC_KEY, String(at));
+  } catch {
+    // Without storage the limit still holds while the app stays open.
+  }
+}
+
+let lastSyncAt: number | undefined;
+
+/** Saves a finished lesson on the device and asks for a sync later. */
+export async function recordProgress(input: ProgressInput): Promise<void> {
+  const existing = await getRow<LocalProgress>("progress", progressKey(input.childId, input.lessonId));
+  await putRows("progress", [mergeProgress(existing, input, Date.now())]);
+  requestProgressSync();
+}
+
+export async function getChildProgress(childId: string): Promise<LocalProgress[]> {
+  const rows = await getAllRows<LocalProgress>("progress");
+  return rows.filter((row) => row.childId === childId);
+}
+
+/** Sends the unsent rows now. Returns false when nothing could be sent. */
+export async function syncProgressNow(): Promise<boolean> {
+  if (running || !navigator.onLine) return false;
+  running = true;
+  try {
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) return false;
+
+    await loadFamily();
+    const childIds = new Set(familyStore.getState().children.map((child) => child.id));
+    const batches = pendingBatches(await getAllRows<LocalProgress>("progress"), childIds);
+    if (batches.length === 0) return true;
+
+    lastSyncAt = Date.now();
+    writeLastSync(lastSyncAt);
+
+    for (const batch of batches) {
+      const { error } = await supabase
+        .from("progress")
+        .upsert(batch.map(toRemoteRow), { onConflict: "child_id,lesson_id" });
+      if (error) return false;
+
+      const current = await getAllRows<LocalProgress>("progress");
+      const sent = new Map(batch.map((row) => [row.key, row.updatedAt]));
+      await putRows(
+        "progress",
+        current
+          .filter((row) => sent.get(row.key) === row.updatedAt)
+          .map((row) => ({ ...row, synced: true })),
+      );
+    }
+    return true;
+  } catch {
+    return false;
+  } finally {
+    running = false;
+  }
+}
+
+/** Plans one sync for when the one-minute limit allows it. Calling it often is free. */
+export function requestProgressSync(): void {
+  if (typeof window === "undefined" || timer !== undefined) return;
+  lastSyncAt ??= readLastSync();
+  timer = window.setTimeout(() => {
+    timer = undefined;
+    void syncProgressNow();
+  }, msUntilNextSync(Date.now(), lastSyncAt));
+}
+
+let started = false;
+
+/** Syncs when the app opens and whenever the internet comes back. */
+export function startProgressSync(): void {
+  if (started || typeof window === "undefined") return;
+  started = true;
+  window.addEventListener("online", requestProgressSync);
+  requestProgressSync();
+}
