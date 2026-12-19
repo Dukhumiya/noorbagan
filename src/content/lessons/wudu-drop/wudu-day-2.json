@@ -1,0 +1,42 @@
+{
+  "id": "wudu-day-2",
+  "game": "wudu-drop",
+  "title_bn": "ফরজ অজু আবার",
+  "age_bands": ["4-5", "6-8"],
+  "day_order": 2,
+  "verified": false,
+  "character_choice": true,
+  "steps": [
+    {
+      "type": "watch",
+      "scene": "wudu-ghat",
+      "narration": [
+        { "voice": "wudu-drop/day-2/intro", "subtitle_bn": "আজ আবার অজুর ফরজগুলো করি। এবার একটু কম সাহায্য পাবে।" }
+      ]
+    },
+    {
+      "type": "wudu_sequence",
+      "scene": "wudu-ghat",
+      "guidance": "highlight",
+      "prompt_bn": "অজুর ফরজগুলো ঠিক ক্রমে করি।",
+      "hint_bn": "আগে মুখ, তারপর হাত, মাথা, তারপর পা।",
+      "voice": "wudu-drop/day-2/sequence",
+      "items": [
+        { "id": "face", "part": "face", "label_bn": "মুখ ধোয়া", "voice": "wudu-drop/parts/face", "pours": 3, "water": true },
+        { "id": "arms", "part": "arms", "label_bn": "দুই হাত কনুইসহ ধোয়া", "voice": "wudu-drop/parts/arms", "pours": 3, "water": true },
+        { "id": "head-quarter", "part": "head", "label_bn": "মাথার এক-চতুর্থাংশ মাসেহ", "voice": "wudu-drop/parts/head-quarter", "pours": 1, "water": false },
+        { "id": "feet", "part": "feet", "label_bn": "দুই পা গোড়ালিসহ ধোয়া", "voice": "wudu-drop/parts/feet", "pours": 3, "water": true }
+      ]
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন আব্বু বা আম্মুর সাথে সত্যি অজু করো।",
+      "voice": "wudu-drop/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "flower_bed"
+    }
+  ]
+}

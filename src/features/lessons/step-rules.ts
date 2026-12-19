@@ -23,7 +23,8 @@ export function needsAction(step: LessonStep): boolean {
     step.type === "tap_sequence" ||
     step.type === "choose" ||
     step.type === "dua" ||
-    step.type === "interactive_scene"
+    step.type === "interactive_scene" ||
+    step.type === "wudu_sequence"
   );
 }
 

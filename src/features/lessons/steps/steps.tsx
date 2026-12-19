@@ -10,6 +10,8 @@ import { audioManager } from "@/lib/audio/audio-manager";
 import { toBanglaDigits } from "@/lib/bangla";
 import { tapCorrect } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
+import type { ChildColor } from "@/lib/family/child-rules";
+import type { CharacterVariant } from "@/game/poses";
 
 import { voiceSrc } from "../lesson-library";
 import type { StepOf } from "../lesson-schema";
@@ -31,10 +33,25 @@ export function IntroStep({ step }: { step: StepOf<"intro"> }) {
   );
 }
 
-export function WatchStep({ step, line }: { step: StepOf<"watch">; line: number }) {
+export function WatchStep({
+  step,
+  line,
+  character,
+  color,
+}: {
+  step: StepOf<"watch">;
+  line: number;
+  character?: CharacterVariant;
+  color?: ChildColor;
+}) {
   return (
     <div className="absolute inset-0">
-      <LessonSceneHost name={step.scene} line={line} />
+      <LessonSceneHost
+        name={step.scene}
+        line={line}
+        {...(character ? { character } : {})}
+        {...(color ? { color } : {})}
+      />
       <Subtitle text={step.narration[line]?.subtitle_bn ?? ""} />
     </div>
   );

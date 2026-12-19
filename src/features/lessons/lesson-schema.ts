@@ -4,6 +4,8 @@ import { GARDEN_ITEM_IDS } from "@/game/garden-items";
 import { POSE_NAMES } from "@/game/poses";
 import { AGE_BANDS } from "@/lib/family/child-rules";
 
+import { WUDU_GUIDANCE, WUDU_PARTS } from "./wudu-rules";
+
 /**
  * The shape of a lesson file in src/content/lessons/<game>/<lesson-id>.json.
  * Lessons are data: text, steps and duas are edited there, never in components.
@@ -38,6 +40,29 @@ const tapSequenceStep = z.object({
     .array(z.object({ id: slug, label_bn: text, voice: voiceId }))
     .min(2)
     .max(5),
+});
+
+const wuduSequenceStep = z.object({
+  type: z.literal("wudu_sequence"),
+  scene: z.literal("wudu-ghat"),
+  /** How much order help this day gives: full, highlight only, hint after a miss, or none. */
+  guidance: z.enum(WUDU_GUIDANCE),
+  prompt_bn: text,
+  hint_bn: text,
+  voice: voiceId,
+  items: z
+    .array(
+      z.object({
+        id: slug,
+        part: z.enum(WUDU_PARTS),
+        label_bn: text,
+        voice: voiceId,
+        pours: z.number().int().min(1).max(3),
+        water: z.boolean(),
+      }),
+    )
+    .min(2)
+    .max(12),
 });
 
 const chooseStep = z.object({
@@ -106,6 +131,7 @@ export const stepSchema = z.discriminatedUnion("type", [
   introStep,
   watchStep,
   tapSequenceStep,
+  wuduSequenceStep,
   chooseStep,
   duaStep,
   missionStep,
@@ -127,6 +153,8 @@ export const lessonSchema = z
     day_order: z.number().int().min(1),
     verified: z.boolean(),
     mode: z.enum(["daily", "meal"]).default("daily"),
+    /** Wudu lessons let the child pick নূর or আমিনা for this playthrough only. */
+    character_choice: z.boolean().optional(),
     meal_content: z
       .object({
         story_bn: text,
@@ -157,7 +185,10 @@ export const lessonSchema = z
       context.addIssue({ code: "custom", message: "a lesson ends with exactly one reward step" });
     }
     lesson.steps.forEach((step, index) => {
-      if (step.type === "tap_sequence" && hasRepeats(step.items.map((item) => item.id))) {
+      if (
+        (step.type === "tap_sequence" || step.type === "wudu_sequence") &&
+        hasRepeats(step.items.map((item) => item.id))
+      ) {
         context.addIssue({ code: "custom", message: `step ${index}: item ids repeat` });
       }
       if (step.type === "choose") {

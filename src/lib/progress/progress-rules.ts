@@ -10,6 +10,8 @@ export interface LocalProgress {
   completedAt: string;
   stars: number;
   missionConfirmed: boolean;
+  /** A wudu lesson finished with water left earns a bonus flower. */
+  waterSaved: boolean;
   synced: boolean;
   /** Changes on every local write, so a sync never marks a newer write as sent. */
   updatedAt: number;
@@ -20,6 +22,7 @@ export interface ProgressInput {
   lessonId: string;
   stars: number;
   missionConfirmed?: boolean;
+  waterSaved?: boolean;
 }
 
 export function progressKey(childId: string, lessonId: string): string {
@@ -50,6 +53,7 @@ export function mergeProgress(
     completedAt: existing?.completedAt ?? new Date(now).toISOString(),
     stars: Math.max(existing?.stars ?? 1, clampStars(input.stars)),
     missionConfirmed: (existing?.missionConfirmed ?? false) || (input.missionConfirmed ?? false),
+    waterSaved: (existing?.waterSaved ?? false) || (input.waterSaved ?? false),
     synced: false,
     updatedAt: now,
   };
@@ -62,6 +66,7 @@ export function toRemoteRow(row: LocalProgress) {
     completed_at: row.completedAt,
     stars: row.stars,
     mission_confirmed: row.missionConfirmed,
+    water_saved: row.waterSaved,
   };
 }
 

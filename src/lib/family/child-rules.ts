@@ -65,6 +65,20 @@ export function childColorVar(color: ChildColor): string {
   return `var(--child-${color})`;
 }
 
+/** three.js needs a plain colour value; these match the profile colour tokens. */
+const CHILD_COLOR_HEX: Record<ChildColor, string> = {
+  leaf: "#79bd65",
+  sky: "#62b4d4",
+  sun: "#e8b54c",
+  rose: "#db8c91",
+  lilac: "#b79bd4",
+  peach: "#e7a07c",
+};
+
+export function childColorHex(color: ChildColor): string {
+  return CHILD_COLOR_HEX[color];
+}
+
 /** The first colour no sibling uses yet, so new profiles are easy to tell apart. */
 export function suggestColor(children: readonly Child[]): ChildColor {
   return CHILD_COLORS.find((color) => !children.some((child) => child.color === color)) ?? "leaf";

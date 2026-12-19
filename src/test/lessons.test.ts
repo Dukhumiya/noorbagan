@@ -29,7 +29,8 @@ describe("lesson files", () => {
     expect(lessonErrors).toEqual([]);
     for (const entry of allLessons) {
       for (const step of entry.steps) {
-        if (step.type === "watch") expect(getLessonScene(step.scene)).toBeDefined();
+        if (step.type === "watch" || step.type === "wudu_sequence")
+          expect(getLessonScene(step.scene)).toBeDefined();
       }
     }
   });
@@ -118,6 +119,17 @@ describe("garden rewards", () => {
     expect(gardenPlacements([row], itemOf)).toMatchObject([{ item: "flower_bed", golden: false }]);
     expect(gardenPlacements([confirmMissionRow(row, 2)], itemOf)).toMatchObject([{ golden: true }]);
     expect(confirmMissionRow({ ...row, synced: true }, 2).synced).toBe(false);
+  });
+
+  it("adds one bonus flower when a wudu lesson saved water", () => {
+    const row = mergeProgress(
+      undefined,
+      { childId: "c", lessonId: "wudu-day-1", stars: 3, waterSaved: true },
+      1,
+    );
+    const placed = gardenPlacements([row], () => "fountain");
+    expect(placed.map((entry) => entry.item)).toEqual(["fountain", "flower_bed"]);
+    expect(placed[1]?.lessonId).toBe("wudu-day-1:water-flower");
   });
 
   it("keeps every item on its own spot", () => {

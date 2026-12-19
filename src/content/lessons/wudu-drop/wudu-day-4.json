@@ -1,0 +1,58 @@
+{
+  "id": "wudu-day-4",
+  "game": "wudu-drop",
+  "title_bn": "অজুর ক্রম মনে রাখি",
+  "age_bands": ["4-5", "6-8"],
+  "day_order": 4,
+  "verified": false,
+  "character_choice": true,
+  "steps": [
+    {
+      "type": "watch",
+      "scene": "wudu-ghat",
+      "narration": [
+        { "voice": "wudu-drop/day-4/intro", "subtitle_bn": "আজ অজুর ক্রমটা নিজে মনে করি।" },
+        { "voice": "wudu-drop/day-4/niyyah", "subtitle_bn": "আগে মনে মনে অজুর নিয়ত করি।" }
+      ]
+    },
+    {
+      "type": "dua",
+      "arabic": "بِسْمِ اللَّهِ",
+      "pronunciation_bn": "বিসমিল্লাহ",
+      "meaning_bn": "আল্লাহর নামে।",
+      "voice": "wudu-drop/bismillah",
+      "verified": false
+    },
+    {
+      "type": "wudu_sequence",
+      "scene": "wudu-ghat",
+      "guidance": "hint",
+      "prompt_bn": "সুন্নতসহ অজুর ক্রমে করি।",
+      "hint_bn": "একটু ভুলে গেলে ঠিক আছে। ইঙ্গিতটি দেখে আবার চেষ্টা করি।",
+      "voice": "wudu-drop/day-4/sequence",
+      "items": [
+        { "id": "hands", "part": "hands", "label_bn": "কবজিসহ দুই হাত ধোয়া", "voice": "wudu-drop/parts/hands", "pours": 3, "water": true },
+        { "id": "miswak", "part": "miswak", "label_bn": "মিসওয়াক করা", "voice": "wudu-drop/parts/miswak", "pours": 1, "water": false },
+        { "id": "mouth", "part": "face", "label_bn": "মুখে পানি দিয়ে কুলি করা", "voice": "wudu-drop/parts/mouth", "pours": 3, "water": true },
+        { "id": "nose", "part": "face", "label_bn": "নাকে পানি দেওয়া", "voice": "wudu-drop/parts/nose", "pours": 3, "water": true },
+        { "id": "face", "part": "face", "label_bn": "মুখ ধোয়া", "voice": "wudu-drop/parts/face", "pours": 3, "water": true },
+        { "id": "right-arm", "part": "right-arm", "label_bn": "ডান হাত কনুইসহ ধোয়া", "voice": "wudu-drop/parts/right-arm", "pours": 3, "water": true },
+        { "id": "left-arm", "part": "left-arm", "label_bn": "বাম হাত কনুইসহ ধোয়া", "voice": "wudu-drop/parts/left-arm", "pours": 3, "water": true },
+        { "id": "head", "part": "head", "label_bn": "পুরো মাথা একবার মাসেহ", "voice": "wudu-drop/parts/head", "pours": 1, "water": false },
+        { "id": "ears", "part": "head", "label_bn": "দুই কান মাসেহ", "voice": "wudu-drop/parts/ears", "pours": 1, "water": false },
+        { "id": "right-foot", "part": "right-foot", "label_bn": "ডান পা গোড়ালিসহ ধোয়া", "voice": "wudu-drop/parts/right-foot", "pours": 3, "water": true },
+        { "id": "left-foot", "part": "left-foot", "label_bn": "বাম পা গোড়ালিসহ ধোয়া", "voice": "wudu-drop/parts/left-foot", "pours": 3, "water": true }
+      ]
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন আব্বু বা আম্মুর সাথে সত্যি অজু করো।",
+      "voice": "wudu-drop/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "flower_bed"
+    }
+  ]
+}

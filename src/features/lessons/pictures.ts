@@ -1,8 +1,10 @@
-import { BookOpen, Droplet, Hand, Heart, Moon, Sun, type LucideIcon } from "lucide-react";
+import { BookOpen, Droplet, Ear, Footprints, Hand, Heart, Moon, Sun, type LucideIcon } from "lucide-react";
 
 /** Simple pictures an answer can show, by the name used in a lesson file. */
 const PICTURES: Record<string, LucideIcon> = {
   hand: Hand,
+  foot: Footprints,
+  ear: Ear,
   moon: Moon,
   sun: Sun,
   droplet: Droplet,

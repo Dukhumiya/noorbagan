@@ -197,6 +197,7 @@ export type Database = {
           lesson_id: string
           mission_confirmed: boolean
           stars: number
+          water_saved: boolean
         }
         ComputedFields: never
         Insert: {
@@ -206,6 +207,7 @@ export type Database = {
           lesson_id: string
           mission_confirmed?: boolean
           stars: number
+          water_saved?: boolean
         }
         Update: {
           child_id?: string
@@ -214,6 +216,7 @@ export type Database = {
           lesson_id?: string
           mission_confirmed?: boolean
           stars?: number
+          water_saved?: boolean
         }
         Relationships: [
           {

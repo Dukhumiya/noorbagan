@@ -33,6 +33,8 @@ export interface EarnedRow {
   lessonId: string;
   completedAt: string;
   missionConfirmed: boolean;
+  /** Wudu lessons can earn one extra flower bed by saving water. */
+  waterSaved?: boolean;
 }
 
 export interface GardenPlacement {
@@ -53,11 +55,20 @@ export function gardenPlacements(
   itemOf: (lessonId: string) => GardenItemId | undefined,
 ): GardenPlacement[] {
   const earned = rows
-    .map((row) => ({ row, item: itemOf(row.lessonId) }))
-    .filter((entry): entry is { row: EarnedRow; item: GardenItemId } => entry.item !== undefined)
+    .flatMap((row) => {
+      const item = itemOf(row.lessonId);
+      if (item === undefined) return [];
+      const entries: { row: EarnedRow; item: GardenItemId; bonus: boolean }[] = [
+        { row, item, bonus: false },
+      ];
+      if (row.waterSaved) entries.push({ row, item: "flower_bed", bonus: true });
+      return entries;
+    })
     .sort(
       (a, b) =>
-        a.row.completedAt.localeCompare(b.row.completedAt) || a.row.lessonId.localeCompare(b.row.lessonId),
+        a.row.completedAt.localeCompare(b.row.completedAt) ||
+        a.row.lessonId.localeCompare(b.row.lessonId) ||
+        Number(a.bonus) - Number(b.bonus),
     );
 
   const placements: GardenPlacement[] = [];
@@ -67,7 +78,7 @@ export function gardenPlacements(
     const slot = GARDEN_SLOTS[index % GARDEN_SLOTS.length];
     if (!entry || !slot) continue;
     placements.push({
-      lessonId: entry.row.lessonId,
+      lessonId: entry.bonus ? `${entry.row.lessonId}:water-flower` : entry.row.lessonId,
       item: entry.item,
       x: slot[0],
       z: slot[1],

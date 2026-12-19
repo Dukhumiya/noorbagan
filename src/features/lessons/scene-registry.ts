@@ -4,12 +4,37 @@ import { MealSceneFlat } from "./scenes/MealSceneFlat";
 
 import { NoorStretchFlat } from "./scenes/NoorStretchFlat";
 import { GardenGreetingFlat } from "./scenes/GardenGreetingFlat";
+import { WuduGhatFlat } from "./scenes/WuduGhatFlat";
+
+import type { ChildColor } from "@/lib/family/child-rules";
+import type { CharacterVariant } from "@/game/poses";
+import type { WuduPart } from "./wudu-rules";
+
+export interface WuduSceneItem {
+  id: string;
+  part: WuduPart;
+  label_bn: string;
+}
+
+export interface WuduSceneState {
+  items: readonly WuduSceneItem[];
+  highlightedPart: WuduPart | null;
+  water: number;
+  waterCapacity: number;
+  pourKey: number;
+  pouringPart: WuduPart | null;
+  onPartTap: (part: WuduPart) => void;
+}
 
 /** What every lesson scene receives: which narration line is being told (0 is the first). */
 export interface LessonSceneProps {
   line: number;
   count?: number;
   solved?: boolean;
+  /** Wudu lessons pass the per-playthrough character and the profile colour. */
+  character?: CharacterVariant;
+  color?: ChildColor;
+  wudu?: WuduSceneState;
 }
 
 export interface LessonSceneEntry {
@@ -41,6 +66,10 @@ const LESSON_SCENES: Record<string, LessonSceneEntry> = {
   "garden-greeting": {
     Scene: lazy(() => import("./scenes/GardenGreetingScene")),
     Flat: GardenGreetingFlat,
+  },
+  "wudu-ghat": {
+    Scene: lazy(() => import("./scenes/WuduGhatScene")),
+    Flat: WuduGhatFlat,
   },
 };
 

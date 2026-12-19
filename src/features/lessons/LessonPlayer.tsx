@@ -6,12 +6,15 @@ import { useEffect, useRef, useState } from "react";
 import { PhoneScreen } from "@/components/PhoneScreen";
 import { Button } from "@/components/ui/button";
 import { audioManager } from "@/lib/audio/audio-manager";
+import { useFamily } from "@/lib/family/use-family";
 import { recordProgress } from "@/lib/progress/progress-store";
 import { cn } from "@/lib/utils";
+import type { CharacterVariant } from "@/game/poses";
 
 import { voiceSrc } from "./lesson-library";
 import type { Lesson, LessonStep } from "./lesson-schema";
 import { InteractiveSceneStep, RestStep, MealRewardStep } from "./steps/MealSteps";
+import { WuduCharacterChoice, WuduSequenceStep } from "./steps/WuduSteps";
 import { needsAction } from "./step-rules";
 import {
   ChooseStep,
@@ -31,6 +34,7 @@ function stepVoice(step: LessonStep, line: number): string | undefined {
     case "watch":
       return step.narration[line]?.voice;
     case "tap_sequence":
+    case "wudu_sequence":
     case "choose":
     case "mission":
     case "interactive_scene":
@@ -40,7 +44,7 @@ function stepVoice(step: LessonStep, line: number): string | undefined {
   }
 }
 
-const SCENE_STEPS: readonly LessonStep["type"][] = ["intro", "watch"];
+const SCENE_STEPS: readonly LessonStep["type"][] = ["intro", "watch", "wudu_sequence"];
 
 /**
  * Plays one lesson, one step at a time. There is no timer: the child moves on with
@@ -71,9 +75,14 @@ export function LessonPlayer({
   const [readyIndex, setReadyIndex] = useState(-1);
   const [saving, setSaving] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [selectedCharacter, setSelectedCharacter] = useState<CharacterVariant | undefined>(undefined);
+  const [waterSaved, setWaterSaved] = useState(false);
+  const { children } = useFamily();
+  const childColor = children.find((child) => child.id === childId)?.color ?? "leaf";
+  const choosing = lesson.character_choice === true && selectedCharacter === undefined;
 
   const step = lesson.steps[index];
-  const voice = step ? stepVoice(step, line) : undefined;
+  const voice = !choosing && step ? stepVoice(step, line) : undefined;
   useEffect(() => {
     if (meal) setMealRest(step?.type === "rest");
     return () => { if (meal) setMealRest(false); };
@@ -85,6 +94,21 @@ export function LessonPlayer({
   }, [voice, index, line, finished]);
 
   if (!step) return null;
+
+  if (choosing) {
+    return (
+      <PhoneScreen className="bg-sky">
+        <header className="relative z-10 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
+          <Button asChild variant="soft" size="round" className="bg-card/90 text-muted-foreground">
+            <Link to="/home" aria-label="বাগানে ফিরি">
+              <X aria-hidden="true" />
+            </Link>
+          </Button>
+        </header>
+        <WuduCharacterChoice color={childColor} onPick={setSelectedCharacter} />
+      </PhoneScreen>
+    );
+  }
 
   const ready = !needsAction(step) || readyIndex === index;
   const dim = step.type === "mission" && !finished;
@@ -114,7 +138,7 @@ export function LessonPlayer({
           return;
         }
         // Saved on the phone first; it is sent on later, when there is internet.
-        await recordProgress({ childId, lessonId: lesson.id, stars: step.stars });
+        await recordProgress({ childId, lessonId: lesson.id, stars: step.stars, waterSaved });
         setFinished(true);
         const block = await endActivity();
         if (block) await navigate({ to: "/home" });
@@ -182,7 +206,24 @@ export function LessonPlayer({
         data-step-type={step.type}
       >
         {step.type === "intro" && <IntroStep step={step} />}
-        {step.type === "watch" && <WatchStep step={step} line={line} />}
+        {step.type === "watch" && (
+          <WatchStep
+            step={step}
+            line={line}
+            {...(selectedCharacter ? { character: selectedCharacter } : {})}
+            color={childColor}
+          />
+        )}
+        {step.type === "wudu_sequence" && (
+          <WuduSequenceStep
+            key={index}
+            step={step}
+            character={selectedCharacter ?? "noor"}
+            color={childColor}
+            onReady={() => setReadyIndex(index)}
+            onWaterSaved={setWaterSaved}
+          />
+        )}
         {step.type === "tap_sequence" && (
           <TapSequenceStep key={index} step={step} onReady={() => setReadyIndex(index)} />
         )}

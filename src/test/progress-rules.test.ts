@@ -16,6 +16,7 @@ const row = (over: Partial<LocalProgress>): LocalProgress => ({
   completedAt: "2026-01-01T00:00:00.000Z",
   stars: 2,
   missionConfirmed: false,
+  waterSaved: false,
   synced: false,
   updatedAt: 1,
   ...over,
@@ -62,6 +63,17 @@ describe("progress sync", () => {
       completed_at: "2026-01-01T00:00:00.000Z",
       stars: 2,
       mission_confirmed: false,
+      water_saved: false,
     });
+  });
+
+  it("keeps a water-saved bonus on replay", () => {
+    const saved = mergeProgress(
+      row({ waterSaved: true }),
+      { childId: "c1", lessonId: "l1", stars: 1, waterSaved: false },
+      500,
+    );
+    expect(saved.waterSaved).toBe(true);
+    expect(toRemoteRow(saved).water_saved).toBe(true);
   });
 });
