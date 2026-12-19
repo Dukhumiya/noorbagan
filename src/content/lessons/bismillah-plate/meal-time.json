@@ -3,10 +3,7 @@
   "game": "bismillah-plate",
   "mode": "meal",
   "title_bn": "খাওয়ার সময়",
-  "age_bands": [
-    "1-3",
-    "4-5"
-  ],
+  "age_bands": ["1-3", "4-5"],
   "day_order": 1,
   "verified": false,
   "meal_content": {
@@ -34,7 +31,8 @@
         "label_bn": "Stage 3",
         "explanation_bn": "কোনো শব্দ নয়; পর্দা পুরো অন্ধকার।"
       }
-    ]
+    ],
+    "garden_count_bn": "খাবারের আম গাছ:"
   },
   "steps": [
     {
@@ -112,7 +110,8 @@
           "id": "right",
           "label_bn": "ডান হাত"
         }
-      ]
+      ],
+      "day_four_voice": "bismillah-plate/front-food"
     },
     {
       "type": "rest",
@@ -128,9 +127,7 @@
       "meaning_bn": "সব প্রশংসা আল্লাহর।",
       "voice": "bismillah-plate/alhamdulillah",
       "verified": false,
-      "age_bands": [
-        "1-3"
-      ]
+      "age_bands": ["1-3"]
     },
     {
       "type": "dua",
@@ -139,9 +136,7 @@
       "meaning_bn": "সব প্রশংসা আল্লাহর, যিনি আমাকে এই খাবার খাইয়েছেন এবং আমার কোনো সামর্থ্য বা শক্তি ছাড়াই তা দিয়েছেন।",
       "voice": "bismillah-plate/after-eating",
       "verified": false,
-      "age_bands": [
-        "4-5"
-      ]
+      "age_bands": ["4-5"]
     },
     {
       "type": "reward",

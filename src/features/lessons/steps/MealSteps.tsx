@@ -1,50 +1,200 @@
-import { useEffect, useRef, useState } from 'react';
-import type { StepOf } from '../lesson-schema';
-import { LessonSceneHost } from '../LessonSceneHost';
-import { voiceSrc } from '../lesson-library';
-import { audioManager } from '@/lib/audio/audio-manager';
-import { heldLongEnough, restVoice, rightHand, washTap } from '@/lib/progress/meal-rules';
-import { HandDrawing, PlateDrawing } from '../scenes/MealSceneFlat';
-import { RetryNote } from './Subtitle';
-import { toBanglaDigits } from '@/lib/bangla';
+import { useEffect, useRef, useState } from "react";
+import type { StepOf } from "../lesson-schema";
+import { LessonSceneHost } from "../LessonSceneHost";
+import { voiceSrc } from "../lesson-library";
+import { audioManager } from "@/lib/audio/audio-manager";
+import { heldLongEnough, restVoice, rightHand, washTap } from "@/lib/progress/meal-rules";
+import { HandDrawing, PlateDrawing } from "../scenes/MealSceneFlat";
+import { RetryNote } from "./Subtitle";
+import { toBanglaDigits } from "@/lib/bangla";
 
-export function InteractiveSceneStep({step,playDay,onReady}:{step:StepOf<'interactive_scene'>;playDay:number;onReady:()=>void}) {
-  const [count,setCount]=useState(0); const [solved,setSolved]=useState(false); const [retry,setRetry]=useState(false);
-  const countRef=useRef(0);
-  function tap(id:string) {
+export function InteractiveSceneStep({
+  step,
+  playDay,
+  onReady,
+}: {
+  step: StepOf<"interactive_scene">;
+  playDay: number;
+  onReady: () => void;
+}) {
+  const [count, setCount] = useState(0);
+  const [solved, setSolved] = useState(false);
+  const [retry, setRetry] = useState(false);
+  const countRef = useRef(0);
+  function tap(id: string) {
     audioManager.unlock();
-    if(step.interaction==='wash') {
-      if(countRef.current>=3) return;
-      const next=washTap(countRef.current); countRef.current=next; setCount(next);
-      const voice=step.items[next-1]?.voice; if(voice) void audioManager.playVoice(voiceSrc(voice));
-      if(next===3) {setSolved(true);onReady();}
-    } else if(!solved) { const right=rightHand(id); setRetry(!right); if(right) {setSolved(true);onReady();} }
+    if (step.interaction === "wash") {
+      if (countRef.current >= 3) return;
+      const next = washTap(countRef.current);
+      countRef.current = next;
+      setCount(next);
+      const voice = step.items[next - 1]?.voice;
+      if (voice) void audioManager.playVoice(voiceSrc(voice));
+      if (next === 3) {
+        setSolved(true);
+        onReady();
+      }
+    } else if (!solved) {
+      const right = rightHand(id);
+      setRetry(!right);
+      if (right) {
+        setSolved(true);
+        onReady();
+        if (playDay >= 4 && step.day_four_voice)
+          void audioManager.playVoice(voiceSrc(step.day_four_voice));
+      }
+    }
   }
-  return <div className="flex h-full flex-col gap-3 px-5 py-4">
-    <h1 className="text-center text-3xl font-bold">{step.prompt_bn}</h1>
-    {step.day_four_bn && playDay>=4 && <p className="text-center text-2xl font-semibold">{step.day_four_bn}</p>}
-    <div className="min-h-0 flex-1"><LessonSceneHost name={step.scene} line={0} count={count} solved={solved}/></div>
-    {step.interaction==='wash' ? <button type="button" disabled={solved} onClick={() => tap('drop')} className="touch-target mx-auto flex min-h-24 min-w-32 flex-col items-center justify-center rounded-full bg-secondary px-8 text-2xl font-bold text-secondary-foreground disabled:opacity-60"><svg viewBox="0 0 50 60" className="size-12" aria-hidden="true"><path d="M25 2 Q3 30 8 43 Q25 66 42 43 Q47 30 25 2" fill="currentColor"/></svg>{step.items[0]?.label_bn}<span aria-live="polite">{toBanglaDigits(count)} / ৩</span></button> : <div className="grid grid-cols-2 gap-4">{step.items.map(item => <button type="button" key={item.id} disabled={solved} aria-pressed={solved&&item.id==='right'} onClick={() => tap(item.id)} className="touch-target flex flex-col items-center rounded-3xl border-4 border-transparent bg-card p-3 text-2xl font-bold shadow-soft aria-pressed:border-primary"><HandDrawing right={item.id==='right'}/>{item.label_bn}</button>)}</div>}
-    <RetryNote hint={retry?step.hint_bn:null}/>
-  </div>;
-}
-export function RestStep({step,stage,audioStarted,onAudioStarted,onEnd}:{step:StepOf<'rest'>;stage:number;audioStarted:boolean;onAudioStarted:()=>Promise<void>;onEnd:()=>void}) {
-  const started=useRef(audioStarted); const timer=useRef<ReturnType<typeof setTimeout> | undefined>(undefined); const heldAt=useRef<number | undefined>(undefined);
-  const end=useRef(onEnd); end.current=onEnd;
-  const mark=useRef(onAudioStarted); mark.current=onAudioStarted;
-  useEffect(() => {
-    let alive=true; audioManager.stopAll();
-    if(!started.current) { started.current=true; void mark.current().then(() => { const voice=restVoice(stage,step.story_voice,step.opening_voice); if(alive && voice) void audioManager.playVoice(voiceSrc(voice)); }); }
-    return () => {alive=false; audioManager.stopAll(); if(timer.current) clearTimeout(timer.current);};
-  },[stage,step.story_voice,step.opening_voice]);
-  function cancel() { if(timer.current) clearTimeout(timer.current); timer.current=undefined; heldAt.current=undefined; }
-  function begin() { if(heldAt.current!==undefined) return; heldAt.current=performance.now(); timer.current=setTimeout(() => { if(heldAt.current!==undefined && heldLongEnough(heldAt.current,performance.now())) {cancel(); end.current();} },2000); }
-  return <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-meal-night text-background" data-testid="meal-rest" data-stage={stage}>
-    <div className={stage===3?'meal-darken pointer-events-none flex flex-col items-center gap-6 px-6':'pointer-events-none flex flex-col items-center gap-6 px-6 opacity-15'}>
-      <h1 className="text-center text-3xl font-semibold">{step.prompt_bn}</h1>
-      <svg viewBox="0 0 360 360" className="w-64" aria-hidden="true"><path d="M260 25 Q215 80 281 88 Q218 108 211 61 Q213 36 260 25" fill="currentColor"/><PlateDrawing/></svg>
+  return (
+    <div className="flex h-full flex-col gap-3 px-5 py-4">
+      <h1 className="text-center text-3xl font-bold">{step.prompt_bn}</h1>
+      {step.day_four_bn && playDay >= 4 && (
+        <p className="text-center text-2xl font-semibold">{step.day_four_bn}</p>
+      )}
+      <div className="min-h-0 flex-1">
+        <LessonSceneHost name={step.scene} line={0} count={count} solved={solved} />
+      </div>
+      {step.interaction === "wash" ? (
+        <button
+          type="button"
+          disabled={solved}
+          onClick={() => tap("drop")}
+          className="touch-target mx-auto flex min-h-24 min-w-32 flex-col items-center justify-center rounded-full bg-secondary px-8 text-2xl font-bold text-secondary-foreground disabled:opacity-60"
+        >
+          <svg viewBox="0 0 50 60" className="size-12" aria-hidden="true">
+            <path d="M25 2 Q3 30 8 43 Q25 66 42 43 Q47 30 25 2" fill="currentColor" />
+          </svg>
+          {step.items[0]?.label_bn}
+          <span aria-live="polite">{toBanglaDigits(count)} / ৩</span>
+        </button>
+      ) : (
+        <div className="grid grid-cols-2 gap-4">
+          {step.items.map((item) => (
+            <button
+              type="button"
+              key={item.id}
+              disabled={solved}
+              aria-pressed={solved && item.id === "right"}
+              onClick={() => tap(item.id)}
+              className="touch-target flex flex-col items-center rounded-3xl border-4 border-transparent bg-card p-3 text-2xl font-bold shadow-soft aria-pressed:border-primary"
+            >
+              <HandDrawing right={item.id === "right"} />
+              {item.label_bn}
+            </button>
+          ))}
+        </div>
+      )}
+      <RetryNote hint={retry ? step.hint_bn : null} />
     </div>
-    <button type="button" className="touch-target absolute right-4 bottom-5 max-w-48 touch-none rounded-full px-3 text-sm opacity-25 select-none" onPointerDown={e => {e.preventDefault();begin();}} onPointerUp={cancel} onPointerCancel={cancel} onPointerLeave={cancel} onKeyDown={e => {if(e.key===' '||e.key==='Enter') {e.preventDefault();if(!e.repeat) begin();}}} onKeyUp={cancel} onBlur={cancel} onContextMenu={e => e.preventDefault()}>{step.parent_label_bn}</button>
-  </div>;
+  );
 }
-export function MealRewardStep({text}:{text:string}) {return <div className="flex h-full flex-col items-center justify-center gap-5 px-6 text-center"><svg viewBox="0 0 360 360" className="w-72" role="img" aria-label="প্লেটে একটি তারা"><PlateDrawing glow/><path d="M180 193 L190 221 L220 221 L196 239 L205 267 L180 250 L155 267 L164 239 L140 221 L170 221 Z" className="fill-star"/></svg><h1 className="text-3xl font-bold">{text}</h1></div>;}
+export function RestStep({
+  step,
+  stage,
+  audioStarted,
+  onAudioStarted,
+  onEnd,
+}: {
+  step: StepOf<"rest">;
+  stage: number;
+  audioStarted: boolean;
+  onAudioStarted: () => Promise<void>;
+  onEnd: () => void;
+}) {
+  const alive = useRef(false);
+  const started = useRef(audioStarted);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const heldAt = useRef<number | undefined>(undefined);
+  const end = useRef(onEnd);
+  end.current = onEnd;
+  const mark = useRef(onAudioStarted);
+  mark.current = onAudioStarted;
+  useEffect(() => {
+    alive.current = true;
+    audioManager.stopAll();
+    if (!started.current) {
+      started.current = true;
+      void mark.current().then(() => {
+        const voice = restVoice(stage, step.story_voice, step.opening_voice);
+        if (alive.current && voice) void audioManager.playVoice(voiceSrc(voice));
+      });
+    }
+    return () => {
+      alive.current = false;
+      audioManager.stopAll();
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, [stage, step.story_voice, step.opening_voice]);
+  function cancel() {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = undefined;
+    heldAt.current = undefined;
+  }
+  function begin() {
+    if (heldAt.current !== undefined) return;
+    heldAt.current = performance.now();
+    timer.current = setTimeout(() => {
+      if (heldAt.current !== undefined && heldLongEnough(heldAt.current, performance.now())) {
+        cancel();
+        end.current();
+      }
+    }, 2000);
+  }
+  return (
+    <div
+      className="meal-rest-enter absolute inset-0 z-30 flex flex-col items-center justify-center bg-meal-night text-background"
+      data-testid="meal-rest"
+      data-stage={stage}
+    >
+      <div
+        className={
+          stage === 3
+            ? "meal-darken pointer-events-none flex flex-col items-center gap-6 px-6"
+            : "pointer-events-none flex flex-col items-center gap-6 px-6 opacity-15"
+        }
+      >
+        <h1 className="text-center text-3xl font-semibold">{step.prompt_bn}</h1>
+        <svg viewBox="0 0 360 360" className="w-64" aria-hidden="true">
+          <path d="M260 25 Q215 80 281 88 Q218 108 211 61 Q213 36 260 25" fill="currentColor" />
+          <PlateDrawing />
+        </svg>
+      </div>
+      <button
+        type="button"
+        className="touch-target absolute right-4 bottom-5 max-w-48 touch-none rounded-full px-3 text-sm opacity-25 select-none"
+        onPointerDown={(e) => {
+          e.preventDefault();
+          begin();
+        }}
+        onPointerUp={cancel}
+        onPointerCancel={cancel}
+        onPointerLeave={cancel}
+        onKeyDown={(e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            if (!e.repeat) begin();
+          }
+        }}
+        onKeyUp={cancel}
+        onBlur={cancel}
+        onContextMenu={(e) => e.preventDefault()}
+      >
+        {step.parent_label_bn}
+      </button>
+    </div>
+  );
+}
+export function MealRewardStep({ text }: { text: string }) {
+  return (
+    <div className="flex h-full flex-col items-center justify-center gap-5 px-6 text-center">
+      <svg viewBox="0 0 360 360" className="w-72" role="img" aria-label="প্লেটে একটি তারা">
+        <PlateDrawing glow />
+        <path
+          d="M180 193 L190 221 L220 221 L196 239 L205 267 L180 250 L155 267 L164 239 L140 221 L170 221 Z"
+          className="fill-star"
+        />
+      </svg>
+      <h1 className="text-3xl font-bold">{text}</h1>
+    </div>
+  );
+}

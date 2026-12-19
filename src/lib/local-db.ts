@@ -3,7 +3,12 @@ const DB_NAME = "noor-bagan";
 const DB_VERSION = 2;
 
 export type StoreName = "children" | "progress" | "meals" | "familySettings";
-const KEY_PATHS: Record<StoreName, string> = { children: "id", progress: "key", meals: "key", familySettings: "parentId" };
+const KEY_PATHS: Record<StoreName, string> = {
+  children: "id",
+  progress: "key",
+  meals: "key",
+  familySettings: "parentId",
+};
 
 let opening: Promise<IDBDatabase> | undefined;
 
@@ -13,7 +18,8 @@ function open(): Promise<IDBDatabase> {
     request.onupgradeneeded = () => {
       const db = request.result;
       for (const name of Object.keys(KEY_PATHS) as StoreName[]) {
-        if (!db.objectStoreNames.contains(name)) db.createObjectStore(name, { keyPath: KEY_PATHS[name] });
+        if (!db.objectStoreNames.contains(name))
+          db.createObjectStore(name, { keyPath: KEY_PATHS[name] });
       }
     };
     request.onsuccess = () => resolve(request.result);

@@ -44,11 +44,16 @@ describe("lesson files", () => {
     const base = lesson("a", "g", 1, ["4-5"]);
     expect(lessonSchema.safeParse(base).success).toBe(true);
     expect(
-      lessonSchema.safeParse({ ...base, steps: [{ type: "reward", stars: 0, garden_item: "lantern" }] })
-        .success,
+      lessonSchema.safeParse({
+        ...base,
+        steps: [{ type: "reward", stars: 0, garden_item: "lantern" }],
+      }).success,
     ).toBe(false);
     expect(
-      lessonSchema.safeParse({ ...base, steps: [...base.steps, { type: "mission", task_bn: "কাজ" }] }).success,
+      lessonSchema.safeParse({
+        ...base,
+        steps: [...base.steps, { type: "mission", task_bn: "কাজ" }],
+      }).success,
     ).toBe(false);
   });
 });
@@ -64,10 +69,16 @@ describe("today's lesson", () => {
   const games = ["a", "b"];
 
   it("is the next unfinished day_order for the child's age band across active games", () => {
-    expect(pickTodaysLesson(lessons, games, "4-5", [], NOW)).toMatchObject({ lesson: { id: "a1" } });
+    expect(pickTodaysLesson(lessons, games, "4-5", [], NOW)).toMatchObject({
+      lesson: { id: "a1" },
+    });
     const finished = [{ lessonId: "a1", completedAt: YESTERDAY }];
-    expect(pickTodaysLesson(lessons, games, "4-5", finished, NOW)).toMatchObject({ lesson: { id: "b1" } });
-    expect(pickTodaysLesson(lessons, games, "9-12", [], NOW)).toMatchObject({ lesson: { id: "big1" } });
+    expect(pickTodaysLesson(lessons, games, "4-5", finished, NOW)).toMatchObject({
+      lesson: { id: "b1" },
+    });
+    expect(pickTodaysLesson(lessons, games, "9-12", [], NOW)).toMatchObject({
+      lesson: { id: "big1" },
+    });
     expect(pickTodaysLesson(lessons, games, "1-3", [], NOW)).toEqual({ kind: "none" });
   });
 

@@ -40,7 +40,13 @@ export function WatchStep({ step, line }: { step: StepOf<"watch">; line: number 
 const optionClass =
   "touch-target flex w-full items-center gap-4 rounded-3xl border-4 bg-card p-4 text-left text-2xl font-bold text-card-foreground shadow-soft transition-transform active:scale-[0.98]";
 
-export function TapSequenceStep({ step, onReady }: { step: StepOf<"tap_sequence">; onReady: () => void }) {
+export function TapSequenceStep({
+  step,
+  onReady,
+}: {
+  step: StepOf<"tap_sequence">;
+  onReady: () => void;
+}) {
   const [done, setDone] = useState(0);
   const [hint, setHint] = useState(false);
   const shown = displayOrder(step.items);
@@ -70,7 +76,10 @@ export function TapSequenceStep({ step, onReady }: { step: StepOf<"tap_sequence"
                 type="button"
                 disabled={tapped}
                 onClick={() => tap(item.id, item.voice)}
-                className={cn(optionClass, tapped ? "border-primary bg-accent" : "border-transparent")}
+                className={cn(
+                  optionClass,
+                  tapped ? "border-primary bg-accent" : "border-transparent",
+                )}
               >
                 <span
                   className={cn(
@@ -116,13 +125,20 @@ export function ChooseStep({ step, onReady }: { step: StepOf<"choose">; onReady:
                 disabled={solved}
                 aria-pressed={right}
                 onClick={() => pick(option.id)}
-                className={cn(optionClass, right ? "border-primary bg-accent" : "border-transparent")}
+                className={cn(
+                  optionClass,
+                  right ? "border-primary bg-accent" : "border-transparent",
+                )}
               >
                 <span
                   className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground"
                   aria-hidden="true"
                 >
-                  {right ? <Check className="size-9" /> : Picture ? <Picture className="size-9" /> : null}
+                  {right ? (
+                    <Check className="size-9" />
+                  ) : Picture ? (
+                    <Picture className="size-9" />
+                  ) : null}
                 </span>
                 <span className="min-w-0">{option.label_bn}</span>
               </button>
@@ -153,7 +169,9 @@ export function DuaStep({ step, onReady }: { step: StepOf<"dua">; onReady: () =>
     setPlaying(true);
     for (let round = 0; round < DUA_REPEATS; round += 1) {
       if (!alive.current) return;
-      await audioManager.playVoice(voiceSrc(reminder && step.reminder ? step.reminder.voice : step.voice));
+      await audioManager.playVoice(
+        voiceSrc(reminder && step.reminder ? step.reminder.voice : step.voice),
+      );
     }
     if (!alive.current) return;
     setPlaying(false);
@@ -164,13 +182,31 @@ export function DuaStep({ step, onReady }: { step: StepOf<"dua">; onReady: () =>
   return (
     <div className="flex h-full flex-col justify-center gap-5 overflow-y-auto px-5 py-4 text-center">
       <div className="rounded-[2rem] bg-card p-6 shadow-soft">
-        <p lang="ar" dir="rtl" className={step.age_bands || step.reminder ? "text-3xl leading-[1.8] font-bold" : "text-5xl leading-[1.8] font-bold"}>
+        <p
+          lang="ar"
+          dir="rtl"
+          className={
+            step.age_bands || step.reminder
+              ? "text-3xl leading-[1.8] font-bold"
+              : "text-5xl leading-[1.8] font-bold"
+          }
+        >
           {content.arabic}
         </p>
         <p className="mt-3 text-3xl font-bold">{content.pronunciation_bn}</p>
         <p className="mt-2 text-xl text-muted-foreground">{content.meaning_bn}</p>
       </div>
-      {step.reminder && <button type="button" disabled={playing} onClick={() => setReminder(!reminder)} aria-pressed={reminder} className="touch-target rounded-full bg-secondary px-5 text-xl font-bold text-secondary-foreground">{step.reminder.label_bn}</button>}
+      {step.reminder && (
+        <button
+          type="button"
+          disabled={playing}
+          onClick={() => setReminder(!reminder)}
+          aria-pressed={reminder}
+          className="touch-target rounded-full bg-secondary px-5 text-xl font-bold text-secondary-foreground"
+        >
+          {step.reminder.label_bn}
+        </button>
+      )}
       <button
         type="button"
         onClick={() => void sayTogether()}
@@ -206,11 +242,20 @@ export function RewardStep({ step }: { step: StepOf<"reward"> }) {
         data-stars={step.stars}
       >
         {Array.from({ length: step.stars }, (_, index) => (
-          <Star key={index} className="size-20 fill-current stroke-accent-foreground/40" aria-hidden="true" />
+          <Star
+            key={index}
+            className="size-20 fill-current stroke-accent-foreground/40"
+            aria-hidden="true"
+          />
         ))}
       </p>
       <h1 className="text-4xl font-bold">খুব ভালো!</h1>
-      <svg viewBox="-50 -95 100 105" className="h-40 w-40 rounded-[2rem] bg-accent" role="img" aria-label={name}>
+      <svg
+        viewBox="-50 -95 100 105"
+        className="h-40 w-40 rounded-[2rem] bg-accent"
+        role="img"
+        aria-label={name}
+      >
         <GardenItemShape item={step.garden_item} />
       </svg>
       <p className="text-2xl font-semibold">তোমার বাগানে এলো: {name}</p>

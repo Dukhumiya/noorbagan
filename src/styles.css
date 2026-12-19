@@ -238,6 +238,37 @@
   }
 }
 
-.meal-darken { animation: meal-darken 1.5s ease-out forwards; }
-@keyframes meal-darken { from { opacity: 0.15; } to { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .meal-darken { animation: none; opacity: 0; } }
+.meal-darken {
+  animation: meal-darken 1.5s ease-out forwards;
+}
+@keyframes meal-darken {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meal-darken {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.meal-rest-enter {
+  animation: meal-rest-enter 0.8s ease-out both;
+}
+@keyframes meal-rest-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meal-rest-enter {
+    animation: none;
+  }
+}

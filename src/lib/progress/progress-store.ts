@@ -57,7 +57,10 @@ function progressChanged(): void {
 
 /** Saves a finished lesson on the device and asks for a sync later. */
 export async function recordProgress(input: ProgressInput): Promise<void> {
-  const existing = await getRow<LocalProgress>("progress", progressKey(input.childId, input.lessonId));
+  const existing = await getRow<LocalProgress>(
+    "progress",
+    progressKey(input.childId, input.lessonId),
+  );
   await putRows("progress", [mergeProgress(existing, input, Date.now())]);
   progressChanged();
   requestProgressSync();
@@ -85,7 +88,10 @@ export async function getChildProgress(childId: string): Promise<LocalProgress[]
 export async function syncProgressNow(): Promise<boolean> {
   if (running || !navigator.onLine) return false;
   lastSyncAt ??= readLastSync();
-  if (msUntilNextSync(Date.now(), lastSyncAt) > 0) { requestProgressSync(); return false; }
+  if (msUntilNextSync(Date.now(), lastSyncAt) > 0) {
+    requestProgressSync();
+    return false;
+  }
   running = true;
   try {
     const { data } = await supabase.auth.getSession();
@@ -127,10 +133,13 @@ export async function syncProgressNow(): Promise<boolean> {
 export function requestProgressSync(): void {
   if (typeof window === "undefined" || timer !== undefined) return;
   lastSyncAt ??= readLastSync();
-  timer = window.setTimeout(() => {
-    timer = undefined;
-    void syncProgressNow();
-  }, msUntilNextSync(Date.now(), lastSyncAt));
+  timer = window.setTimeout(
+    () => {
+      timer = undefined;
+      void syncProgressNow();
+    },
+    msUntilNextSync(Date.now(), lastSyncAt),
+  );
 }
 
 let started = false;

@@ -35,14 +35,20 @@ export function pickTodaysLesson(
   now: Date,
 ): Today {
   const today = localDay(now);
-  finished = finished.filter(row => lessons.some(lesson => lesson.id === row.lessonId && lesson.mode !== "meal"));
-  if (finished.some((row) => localDay(new Date(row.completedAt)) === today)) return { kind: "done" };
+  finished = finished.filter((row) =>
+    lessons.some((lesson) => lesson.id === row.lessonId && lesson.mode !== "meal"),
+  );
+  if (finished.some((row) => localDay(new Date(row.completedAt)) === today))
+    return { kind: "done" };
 
   const done = new Set(finished.map((row) => row.lessonId));
   const next = lessons
     .filter(
       (lesson) =>
-        lesson.mode !== "meal" && activeGames.includes(lesson.game) && lesson.age_bands.includes(ageBand) && !done.has(lesson.id),
+        lesson.mode !== "meal" &&
+        activeGames.includes(lesson.game) &&
+        lesson.age_bands.includes(ageBand) &&
+        !done.has(lesson.id),
     )
     .sort(
       (a, b) =>
@@ -55,7 +61,11 @@ export function pickTodaysLesson(
 }
 
 /** A child may open today's lesson, or replay one already finished. Nothing else. */
-export function canPlayLesson(lessonId: string, today: Today, finished: readonly FinishedRow[]): boolean {
+export function canPlayLesson(
+  lessonId: string,
+  today: Today,
+  finished: readonly FinishedRow[],
+): boolean {
   if (finished.some((row) => row.lessonId === lessonId)) return true;
   return today.kind === "lesson" && today.lesson.id === lessonId;
 }

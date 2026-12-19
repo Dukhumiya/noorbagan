@@ -19,7 +19,12 @@ export function isNextInSequence(
 
 /** Steps the child must do something in before "পরেরটি" opens. */
 export function needsAction(step: LessonStep): boolean {
-  return step.type === "tap_sequence" || step.type === "choose" || step.type === "dua" || step.type === "interactive_scene";
+  return (
+    step.type === "tap_sequence" ||
+    step.type === "choose" ||
+    step.type === "dua" ||
+    step.type === "interactive_scene"
+  );
 }
 
 /** The dua is heard this many times in a row. */

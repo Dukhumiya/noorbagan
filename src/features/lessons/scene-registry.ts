@@ -24,9 +24,18 @@ export interface LessonSceneEntry {
  * then add one line here.
  */
 const LESSON_SCENES: Record<string, LessonSceneEntry> = {
-  "wash-hands": { Scene: lazy(() => import("./scenes/WashHandsScene")), Flat: (props) => createElement(MealSceneFlat, {kind:"wash-hands", ...props}) },
-  "dining-mat": { Scene: lazy(() => import("./scenes/DiningMatScene")), Flat: (props) => createElement(MealSceneFlat, {kind:"dining-mat", ...props}) },
-  "right-hand": { Scene: lazy(() => import("./scenes/RightHandScene")), Flat: (props) => createElement(MealSceneFlat, {kind:"right-hand", ...props}) },
+  "wash-hands": {
+    Scene: lazy(() => import("./scenes/WashHandsScene")),
+    Flat: (props) => createElement(MealSceneFlat, { kind: "wash-hands", ...props }),
+  },
+  "dining-mat": {
+    Scene: lazy(() => import("./scenes/DiningMatScene")),
+    Flat: (props) => createElement(MealSceneFlat, { kind: "dining-mat", ...props }),
+  },
+  "right-hand": {
+    Scene: lazy(() => import("./scenes/RightHandScene")),
+    Flat: (props) => createElement(MealSceneFlat, { kind: "right-hand", ...props }),
+  },
   "garden-greeting": {
     Scene: lazy(() => import("./scenes/GardenGreetingScene")),
     Flat: GardenGreetingFlat,

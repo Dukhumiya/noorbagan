@@ -45,15 +45,26 @@ const SCENE_STEPS: readonly LessonStep["type"][] = ["intro", "watch"];
  * "পরেরটি". The lesson ends on the "শেষ" curtain, which only leads back to the garden.
  */
 export interface MealRuntime {
-  initialIndex: number; stage: number; playDay: number; audioStarted: boolean;
+  initialIndex: number;
+  stage: number;
+  playDay: number;
+  audioStarted: boolean;
   onStep: (index: number, audioStarted?: boolean) => Promise<void>;
   onComplete: () => Promise<void>;
 }
-export function LessonPlayer({ lesson, childId, meal }: { lesson: Lesson; childId: string; meal?: MealRuntime }) {
+export function LessonPlayer({
+  lesson,
+  childId,
+  meal,
+}: {
+  lesson: Lesson;
+  childId: string;
+  meal?: MealRuntime;
+}) {
   const [index, setIndex] = useState(meal?.initialIndex ?? 0);
   const navigate = useNavigate();
   const saveLock = useRef(false);
-  const [saveError,setSaveError] = useState(false);
+  const [saveError, setSaveError] = useState(false);
   const [line, setLine] = useState(0);
   const [readyIndex, setReadyIndex] = useState(-1);
   const [saving, setSaving] = useState(false);
@@ -73,9 +84,10 @@ export function LessonPlayer({ lesson, childId, meal }: { lesson: Lesson; childI
   const dim = step.type === "mission" && !finished;
 
   const advance = async () => {
-    const nextIndex=index+1;
-    if(meal) await meal.onStep(nextIndex);
-    setLine(0); setIndex(nextIndex);
+    const nextIndex = index + 1;
+    if (meal) await meal.onStep(nextIndex);
+    setLine(0);
+    setIndex(nextIndex);
   };
   const next = async () => {
     audioManager.unlock();
@@ -84,14 +96,25 @@ export function LessonPlayer({ lesson, childId, meal }: { lesson: Lesson; childI
       return;
     }
     if (step.type === "reward") {
-      if(saveLock.current) return;
-      saveLock.current=true; setSaving(true); setSaveError(false);
+      if (saveLock.current) return;
+      saveLock.current = true;
+      setSaving(true);
+      setSaveError(false);
       try {
-      if(meal) { await meal.onComplete(); await navigate({to:"/home"}); return; }
-      // Saved on the phone first; it is sent on later, when there is internet.
-      await recordProgress({ childId, lessonId: lesson.id, stars: step.stars });
-      setFinished(true);
-      } catch {setSaveError(true);} finally {saveLock.current=false;setSaving(false);}
+        if (meal) {
+          await meal.onComplete();
+          await navigate({ to: "/home" });
+          return;
+        }
+        // Saved on the phone first; it is sent on later, when there is internet.
+        await recordProgress({ childId, lessonId: lesson.id, stars: step.stars });
+        setFinished(true);
+      } catch {
+        setSaveError(true);
+      } finally {
+        saveLock.current = false;
+        setSaving(false);
+      }
       return;
     }
     await advance();
@@ -101,40 +124,46 @@ export function LessonPlayer({ lesson, childId, meal }: { lesson: Lesson; childI
     <PhoneScreen
       className={cn(
         "flex flex-col transition-colors",
-        dim ? "bg-foreground duration-700" : SCENE_STEPS.includes(step.type) ? "bg-sky" : "bg-background",
+        dim
+          ? "bg-foreground duration-700"
+          : SCENE_STEPS.includes(step.type)
+            ? "bg-sky"
+            : "bg-background",
       )}
     >
-      {step.type !== "rest" && <header className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
-        <Link
-          to="/home"
-          aria-label="বাগানে ফিরি"
-          className={cn(
-            "touch-target flex size-16 items-center justify-center rounded-full bg-card/70 text-muted-foreground",
-            dim && "opacity-40",
-          )}
-        >
-          <X className="size-7" aria-hidden="true" />
-        </Link>
-        <ol
-          aria-label="পাঠের ধাপ"
-          data-testid="progress-dots"
-          className={cn("flex items-center justify-center gap-2", dim && "opacity-40")}
-        >
-          {lesson.steps.map((_, dot) => (
-            <li
-              key={dot}
-              {...(dot === index ? { "aria-current": "step" as const } : {})}
-              className={cn(
-                "rounded-full transition-all",
-                dot === index ? "size-5 bg-primary" : "size-3",
-                dot < index && "bg-primary/60",
-                dot > index && "bg-card ring-2 ring-border",
-              )}
-            />
-          ))}
-        </ol>
-        <span className="size-16" aria-hidden="true" />
-      </header>}
+      {step.type !== "rest" && (
+        <header className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
+          <Link
+            to="/home"
+            aria-label="বাগানে ফিরি"
+            className={cn(
+              "touch-target flex size-16 items-center justify-center rounded-full bg-card/70 text-muted-foreground",
+              dim && "opacity-40",
+            )}
+          >
+            <X className="size-7" aria-hidden="true" />
+          </Link>
+          <ol
+            aria-label="পাঠের ধাপ"
+            data-testid="progress-dots"
+            className={cn("flex items-center justify-center gap-2", dim && "opacity-40")}
+          >
+            {lesson.steps.map((_, dot) => (
+              <li
+                key={dot}
+                {...(dot === index ? { "aria-current": "step" as const } : {})}
+                className={cn(
+                  "rounded-full transition-all",
+                  dot === index ? "size-5 bg-primary" : "size-3",
+                  dot < index && "bg-primary/60",
+                  dot > index && "bg-card ring-2 ring-border",
+                )}
+              />
+            ))}
+          </ol>
+          <span className="size-16" aria-hidden="true" />
+        </header>
+      )}
 
       <div className="relative min-h-0 flex-1" data-testid="lesson-step" data-step-type={step.type}>
         {step.type === "intro" && <IntroStep step={step} />}
@@ -142,25 +171,55 @@ export function LessonPlayer({ lesson, childId, meal }: { lesson: Lesson; childI
         {step.type === "tap_sequence" && (
           <TapSequenceStep key={index} step={step} onReady={() => setReadyIndex(index)} />
         )}
-        {step.type === "choose" && <ChooseStep key={index} step={step} onReady={() => setReadyIndex(index)} />}
-        {step.type === "dua" && <DuaStep key={index} step={step} onReady={() => setReadyIndex(index)} />}
+        {step.type === "choose" && (
+          <ChooseStep key={index} step={step} onReady={() => setReadyIndex(index)} />
+        )}
+        {step.type === "dua" && (
+          <DuaStep key={index} step={step} onReady={() => setReadyIndex(index)} />
+        )}
         {step.type === "mission" && <MissionStep step={step} />}
-        {step.type === "interactive_scene" && <InteractiveSceneStep key={index} step={step} playDay={meal?.playDay ?? 1} onReady={() => setReadyIndex(index)} />}
-        {step.type === "rest" && meal && <RestStep step={step} stage={meal.stage} audioStarted={meal.audioStarted} onAudioStarted={() => meal.onStep(index,true)} onEnd={() => void advance().catch(() => setSaveError(true))} />}
-        {step.type === "reward" && (meal ? <MealRewardStep text={lesson.meal_content?.reward_bn ?? ""}/> : <RewardStep step={step} />)}
+        {step.type === "interactive_scene" && (
+          <InteractiveSceneStep
+            key={index}
+            step={step}
+            playDay={meal?.playDay ?? 1}
+            onReady={() => setReadyIndex(index)}
+          />
+        )}
+        {step.type === "rest" && meal && (
+          <RestStep
+            step={step}
+            stage={meal.stage}
+            audioStarted={meal.audioStarted}
+            onAudioStarted={() => meal.onStep(index, true)}
+            onEnd={() => void advance().catch(() => setSaveError(true))}
+          />
+        )}
+        {step.type === "reward" &&
+          (meal ? (
+            <MealRewardStep text={lesson.meal_content?.reward_bn ?? ""} />
+          ) : (
+            <RewardStep step={step} />
+          ))}
       </div>
 
-      {step.type !== "rest" && <footer className="relative z-10 px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-        <button
-          type="button"
-          onClick={() => void next().catch(() => setSaveError(true))}
-          disabled={!ready || saving}
-          className="touch-target w-full rounded-full bg-primary px-6 py-4 text-3xl font-bold text-primary-foreground shadow-soft transition-transform active:scale-[0.98] disabled:opacity-40"
-        >
-          {meal && step.type === "reward" ? lesson.meal_content?.back_bn : "পরেরটি"}
-        </button>
-        {saveError && <p role="alert" className="mt-2 text-center text-lg">আবার চেষ্টা করি</p>}
-      </footer>}
+      {step.type !== "rest" && (
+        <footer className="relative z-10 px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <button
+            type="button"
+            onClick={() => void next().catch(() => setSaveError(true))}
+            disabled={!ready || saving}
+            className="touch-target w-full rounded-full bg-primary px-6 py-4 text-3xl font-bold text-primary-foreground shadow-soft transition-transform active:scale-[0.98] disabled:opacity-40"
+          >
+            {meal && step.type === "reward" ? lesson.meal_content?.back_bn : "পরেরটি"}
+          </button>
+          {saveError && (
+            <p role="alert" className="mt-2 text-center text-lg">
+              আবার চেষ্টা করি
+            </p>
+          )}
+        </footer>
+      )}
 
       {finished && (
         <div

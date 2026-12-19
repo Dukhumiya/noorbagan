@@ -34,7 +34,10 @@ const tapSequenceStep = z.object({
   voice: voiceId.optional(),
   hint_bn: text,
   /** Listed in the right order; the player shows them mixed up. */
-  items: z.array(z.object({ id: slug, label_bn: text, voice: voiceId })).min(2).max(5),
+  items: z
+    .array(z.object({ id: slug, label_bn: text, voice: voiceId }))
+    .min(2)
+    .max(5),
 });
 
 const chooseStep = z.object({
@@ -50,7 +53,11 @@ const chooseStep = z.object({
 });
 
 const duaText = z.object({
-  arabic: text, pronunciation_bn: text, meaning_bn: text, voice: voiceId, verified: z.boolean(),
+  arabic: text,
+  pronunciation_bn: text,
+  meaning_bn: text,
+  voice: voiceId,
+  verified: z.boolean(),
 });
 const duaStep = z.object({
   type: z.literal("dua"),
@@ -78,12 +85,23 @@ const rewardStep = z.object({
 });
 
 const interactiveStep = z.object({
-  type: z.literal("interactive_scene"), scene: slug, interaction: z.enum(["wash", "right-hand"]),
-  prompt_bn: text, hint_bn: text, voice: voiceId,
+  type: z.literal("interactive_scene"),
+  scene: slug,
+  interaction: z.enum(["wash", "right-hand"]),
+  prompt_bn: text,
+  hint_bn: text,
+  voice: voiceId,
   items: z.array(z.object({ id: slug, label_bn: text, voice: voiceId.optional() })).min(1),
   day_four_bn: text.optional(),
+  day_four_voice: voiceId.optional(),
 });
-const restStep = z.object({ type: z.literal("rest"), prompt_bn: text, parent_label_bn: text, story_voice: voiceId, opening_voice: voiceId });
+const restStep = z.object({
+  type: z.literal("rest"),
+  prompt_bn: text,
+  parent_label_bn: text,
+  story_voice: voiceId,
+  opening_voice: voiceId,
+});
 export const stepSchema = z.discriminatedUnion("type", [
   introStep,
   watchStep,
@@ -109,12 +127,28 @@ export const lessonSchema = z
     day_order: z.number().int().min(1),
     verified: z.boolean(),
     mode: z.enum(["daily", "meal"]).default("daily"),
-    meal_content: z.object({
-      story_bn: text, story_verified: z.boolean(),
-      entry_bn: text, limit_bn: text, reward_bn: text, back_bn: text,
-      settings_title_bn: text, settings_tip_bn: text,
-      stages: z.array(z.object({stage:z.number().int().min(1).max(3), label_bn:text, explanation_bn:text})).length(3),
-    }).optional(),
+    meal_content: z
+      .object({
+        story_bn: text,
+        story_verified: z.boolean(),
+        entry_bn: text,
+        limit_bn: text,
+        reward_bn: text,
+        back_bn: text,
+        garden_count_bn: text,
+        settings_title_bn: text,
+        settings_tip_bn: text,
+        stages: z
+          .array(
+            z.object({
+              stage: z.number().int().min(1).max(3),
+              label_bn: text,
+              explanation_bn: text,
+            }),
+          )
+          .length(3),
+      })
+      .optional(),
     steps: z.array(stepSchema).min(1),
   })
   .superRefine((lesson, context) => {
@@ -129,7 +163,10 @@ export const lessonSchema = z
       if (step.type === "choose") {
         const ids = step.options.map((option) => option.id);
         if (hasRepeats(ids) || !ids.includes(step.answer)) {
-          context.addIssue({ code: "custom", message: `step ${index}: answer must be one unique option` });
+          context.addIssue({
+            code: "custom",
+            message: `step ${index}: answer must be one unique option`,
+          });
         }
       }
     });

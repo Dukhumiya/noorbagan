@@ -20,7 +20,8 @@ export interface FamilyState {
   children: Child[];
 }
 
-export type SaveResult = { ok: true } | { ok: false; reason: "offline" | "signed-out" | "limit" | "invalid" | "failed" };
+export type SaveResult =
+  { ok: true } | { ok: false; reason: "offline" | "signed-out" | "limit" | "invalid" | "failed" };
 
 const CHILD_COLUMNS = "id, nickname, age_band, color, created_at";
 const SERVER_STATE: FamilyState = { ready: false, children: [] };
@@ -29,7 +30,10 @@ let state: FamilyState = SERVER_STATE;
 const listeners = new Set<() => void>();
 
 function setChildren(children: Child[]): void {
-  state = { ready: true, children: [...children].sort((a, b) => a.createdAt.localeCompare(b.createdAt)) };
+  state = {
+    ready: true,
+    children: [...children].sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
+  };
   for (const listener of listeners) listener();
 }
 
@@ -70,12 +74,13 @@ export async function refreshFamily(): Promise<void> {
   await replaceRows("children", children).catch(() => {});
   const { refreshMeals } = await import("@/lib/progress/meal-store");
   const { refreshMealSetting } = await import("./meal-settings");
-  await refreshMeals(new Set(children.map(child => child.id)));
+  await refreshMeals(new Set(children.map((child) => child.id)));
   await refreshMealSetting(parentId);
 }
 
 function failure(code: string | undefined, message: string): SaveResult {
-  if (code === "23514" && message.includes("children_limit_reached")) return { ok: false, reason: "limit" };
+  if (code === "23514" && message.includes("children_limit_reached"))
+    return { ok: false, reason: "limit" };
   return { ok: false, reason: "failed" };
 }
 
@@ -111,7 +116,11 @@ export async function updateChild(id: string, input: ChildInput): Promise<SaveRe
 
   const { data, error } = await supabase
     .from("children")
-    .update({ nickname: cleanNickname(input.nickname), age_band: input.ageBand, color: input.color })
+    .update({
+      nickname: cleanNickname(input.nickname),
+      age_band: input.ageBand,
+      color: input.color,
+    })
     .eq("id", id)
     .select(CHILD_COLUMNS)
     .single();
@@ -139,8 +148,11 @@ export async function deleteChild(id: string): Promise<SaveResult> {
     "progress",
     progress.filter((row) => row.childId === id).map((row) => row.key),
   ).catch(() => {});
-  const meals = await getAllRows<{key: string; childId: string}>("meals");
-  await deleteRows("meals", meals.filter(row => row.childId === id).map(row => row.key));
+  const meals = await getAllRows<{ key: string; childId: string }>("meals");
+  await deleteRows(
+    "meals",
+    meals.filter((row) => row.childId === id).map((row) => row.key),
+  );
   return { ok: true };
 }
 

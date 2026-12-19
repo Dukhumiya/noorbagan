@@ -32,7 +32,12 @@ export default defineConfig({
         navigateFallback: null,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
-          { urlPattern: ({url,sameOrigin}) => sameOrigin && url.pathname.startsWith("/audio/voice/"), handler: "CacheFirst", options: {cacheName:"nb-voice"} },
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && url.pathname.startsWith("/audio/voice/"),
+            handler: "CacheFirst",
+            options: { cacheName: "nb-voice" },
+          },
           {
             // Pages: fresh from the network when online, the saved copy when offline.
             urlPattern: ({ request, url }) =>
