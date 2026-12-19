@@ -111,6 +111,7 @@ export function RestStep({
   const started = useRef(audioStarted);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const heldAt = useRef<number | undefined>(undefined);
+  const [holding, setHolding] = useState(false);
   const end = useRef(onEnd);
   end.current = onEnd;
   const mark = useRef(onAudioStarted);
@@ -135,10 +136,12 @@ export function RestStep({
     if (timer.current) clearTimeout(timer.current);
     timer.current = undefined;
     heldAt.current = undefined;
+    setHolding(false);
   }
   function begin() {
     if (heldAt.current !== undefined) return;
     heldAt.current = performance.now();
+    setHolding(true);
     timer.current = setTimeout(() => {
       if (heldAt.current !== undefined && heldLongEnough(heldAt.current, performance.now())) {
         cancel();
@@ -167,8 +170,10 @@ export function RestStep({
       </div>
       <button
         type="button"
-        className="touch-target absolute right-4 bottom-5 max-w-48 touch-none rounded-full px-3 text-sm opacity-25 select-none"
+        className="touch-target absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] flex max-w-[calc(100%-2rem)] touch-none items-center gap-2 rounded-full border border-background/25 bg-background/10 px-4 py-2 text-base font-medium text-background/90 select-none focus-visible:ring-2 focus-visible:ring-background/60 focus-visible:outline-hidden"
+        data-holding={holding}
         onPointerDown={(e) => {
+          if (e.isPrimary === false || e.button > 0) return;
           e.preventDefault();
           begin();
         }}
@@ -185,7 +190,24 @@ export function RestStep({
         onBlur={cancel}
         onContextMenu={(e) => e.preventDefault()}
       >
-        {step.parent_label_bn}
+        <span>{step.parent_label_bn}</span>
+        {holding && (
+          <svg viewBox="0 0 24 24" className="size-6 shrink-0 -rotate-90" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.25" />
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              pathLength="1"
+              strokeDasharray="1"
+              strokeDashoffset="1"
+              className="meal-parent-hold-ring"
+            />
+          </svg>
+        )}
       </button>
     </div>
   );

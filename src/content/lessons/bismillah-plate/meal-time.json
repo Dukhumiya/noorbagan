@@ -116,7 +116,7 @@
     {
       "type": "rest",
       "prompt_bn": "এখন ফোন রাখি, খাবার খাই",
-      "parent_label_bn": "অভিভাবক — ২ সেকেন্ড ধরে রাখুন",
+      "parent_label_bn": "অভিভাবক: খাওয়া শেষ? ২ সেকেন্ড ধরে রাখুন",
       "story_voice": "bismillah-plate/story",
       "opening_voice": "bismillah-plate/rest-opening"
     },

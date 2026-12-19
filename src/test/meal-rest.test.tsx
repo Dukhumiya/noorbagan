@@ -12,7 +12,7 @@ vi.mock("@/lib/audio/audio-manager", () => ({ audioManager: audio }));
 const step: StepOf<"rest"> = {
   type: "rest",
   prompt_bn: "এখন ফোন রাখি, খাবার খাই",
-  parent_label_bn: "অভিভাবক — ২ সেকেন্ড ধরে রাখুন",
+  parent_label_bn: "অভিভাবক: খাওয়া শেষ? ২ সেকেন্ড ধরে রাখুন",
   story_voice: "bismillah-plate/story",
   opening_voice: "bismillah-plate/rest-opening",
 };
@@ -92,14 +92,34 @@ describe("rest behaviour", () => {
       />,
     );
     const button = screen.getByRole("button", { name: step.parent_label_bn });
-    fireEvent.pointerDown(button);
+    fireEvent.pointerDown(button, { isPrimary: true, button: 0 });
+    expect(button).toHaveAttribute("data-holding", "true");
     fireEvent.pointerLeave(button);
+    expect(button).toHaveAttribute("data-holding", "false");
     act(() => vi.advanceTimersByTime(2100));
     expect(end).not.toHaveBeenCalled();
-    fireEvent.pointerDown(button);
+    fireEvent.pointerDown(button, { isPrimary: true, button: 0 });
     act(() => vi.advanceTimersByTime(1999));
     expect(end).not.toHaveBeenCalled();
     act(() => vi.advanceTimersByTime(1));
     expect(end).toHaveBeenCalledTimes(1);
+  });
+  it("resets an early release so the next hold must last a fresh two seconds", () => {
+    vi.useFakeTimers();
+    const end = vi.fn();
+    render(<RestStep step={step} stage={3} audioStarted={true} onAudioStarted={async () => {}} onEnd={end} />);
+    const button = screen.getByRole("button", { name: step.parent_label_bn });
+    fireEvent.pointerDown(button, { isPrimary: true, button: 0 });
+    act(() => vi.advanceTimersByTime(1000));
+    fireEvent.pointerUp(button);
+    expect(button).toHaveAttribute("data-holding", "false");
+    act(() => vi.advanceTimersByTime(2000));
+    expect(end).not.toHaveBeenCalled();
+    fireEvent.pointerDown(button, { isPrimary: true, button: 0 });
+    act(() => vi.advanceTimersByTime(1999));
+    expect(end).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(1));
+    expect(end).toHaveBeenCalledTimes(1);
+    expect(audio.playVoice).not.toHaveBeenCalled();
   });
 });
