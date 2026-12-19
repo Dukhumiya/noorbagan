@@ -1,14 +1,24 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
-import { Lock, Sprout } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Lock, RotateCcw, Sprout, X } from "lucide-react";
+import { useMemo, useState } from "react";
 
 import { ChildAvatar } from "@/components/ChildAvatar";
 import { PhoneScreen } from "@/components/PhoneScreen";
 import { SceneHost } from "@/components/SceneHost";
+import {
+  ACTIVE_GAMES,
+  allLessons,
+  gardenItemOfLesson,
+  getLesson,
+} from "@/features/lessons/lesson-library";
+import type { Lesson } from "@/features/lessons/lesson-schema";
+import { pickTodaysLesson } from "@/features/lessons/today";
+import { gardenPlacements } from "@/game/garden-items";
 import { useTransientPose } from "@/game/use-transient-pose";
 import { audioManager } from "@/lib/audio/audio-manager";
 import { getActiveChildId } from "@/lib/family/active-child";
 import { useFamily } from "@/lib/family/use-family";
+import { useProgress } from "@/lib/progress/use-progress";
 
 export const Route = createFileRoute("/home")({
   // The garden is 3D, which only the browser can draw.
@@ -30,27 +40,41 @@ export const Route = createFileRoute("/home")({
   component: ChildHome,
 });
 
-const NOTE_MILLISECONDS = 2600;
-
 function ChildHome() {
   const [noorPose, playNoor] = useTransientPose("idle");
   const [aminaPose, playAmina] = useTransientPose("idle");
-  const [noteShown, setNoteShown] = useState(false);
-  const noteTimer = useRef<number | undefined>(undefined);
+  const [replayOpen, setReplayOpen] = useState(false);
   const { children } = useFamily();
   const activeChild = children.find((child) => child.id === getActiveChildId());
+  const allRows = useProgress();
 
-  useEffect(() => () => window.clearTimeout(noteTimer.current), []);
+  const rows = useMemo(
+    () => (allRows ?? []).filter((row) => row.childId === activeChild?.id),
+    [allRows, activeChild?.id],
+  );
+  const items = useMemo(() => gardenPlacements(rows, gardenItemOfLesson), [rows]);
+  // Until the saved progress has been read, no lesson is offered.
+  const today =
+    activeChild && allRows
+      ? pickTodaysLesson(allLessons, ACTIVE_GAMES, activeChild.ageBand, rows, new Date())
+      : undefined;
+  const finishedLessons = rows
+    .map((row) => getLesson(row.lessonId))
+    .filter((lesson): lesson is Lesson => lesson !== undefined);
 
-  const openTodaysLesson = () => {
-    audioManager.unlock();
-    // No lessons exist yet: the children cheer and a gentle note appears.
-    playNoor("happy", NOTE_MILLISECONDS);
-    playAmina("happy", NOTE_MILLISECONDS);
-    setNoteShown(true);
-    window.clearTimeout(noteTimer.current);
-    noteTimer.current = window.setTimeout(() => setNoteShown(false), NOTE_MILLISECONDS);
-  };
+  const cardClass =
+    "touch-target flex w-full items-center gap-4 rounded-[2rem] bg-card p-4 text-left text-card-foreground shadow-soft";
+  const cardBody = (title: string, note: string) => (
+    <>
+      <span className="flex size-20 shrink-0 items-center justify-center rounded-3xl bg-accent text-accent-foreground">
+        <Sprout className="size-10" aria-hidden="true" />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-3xl leading-tight font-bold">{title}</span>
+        <span className="block min-h-7 text-xl text-muted-foreground">{note}</span>
+      </span>
+    </>
+  );
 
   return (
     <PhoneScreen className="bg-sky">
@@ -64,6 +88,7 @@ function ChildHome() {
           view="home"
           noorPose={noorPose}
           aminaPose={aminaPose}
+          items={items}
           onTapNoor={() => playNoor("wave")}
           onTapAmina={() => playAmina("wave")}
         />
@@ -86,23 +111,73 @@ function ChildHome() {
         <Lock className="size-6" aria-hidden="true" />
       </Link>
 
-      <div className="absolute inset-x-0 bottom-0 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-        <button
-          type="button"
-          onClick={openTodaysLesson}
-          className="touch-target flex w-full items-center gap-4 rounded-[2rem] bg-card p-4 text-left text-card-foreground shadow-soft transition-transform active:scale-[0.98]"
-        >
-          <span className="flex size-20 shrink-0 items-center justify-center rounded-3xl bg-accent text-accent-foreground">
-            <Sprout className="size-10" aria-hidden="true" />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-3xl leading-tight font-bold">আজকের পাঠ</span>
-            <span className="block min-h-7 text-xl text-muted-foreground" aria-live="polite">
-              {noteShown ? "শীঘ্রই আসছে" : ""}
-            </span>
-          </span>
-        </button>
+      <div className="absolute inset-x-0 bottom-0 flex flex-col items-end gap-3 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        {finishedLessons.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setReplayOpen(true)}
+            className="touch-target flex items-center gap-2 rounded-full bg-card/85 px-5 text-xl font-bold text-card-foreground shadow-soft"
+          >
+            <RotateCcw className="size-6" aria-hidden="true" />
+            আগের পাঠ
+          </button>
+        )}
+
+        {today?.kind === "lesson" ? (
+          <Link
+            to="/lesson/$lessonId"
+            params={{ lessonId: today.lesson.id }}
+            onClick={() => audioManager.unlock()}
+            data-testid="today-card"
+            className={`${cardClass} transition-transform active:scale-[0.98]`}
+          >
+            {cardBody("আজকের পাঠ", `আজ চলো আমরা ${today.lesson.title_bn}`)}
+          </Link>
+        ) : (
+          <div data-testid="today-card" className={cardClass}>
+            {today?.kind === "done"
+              ? cardBody("আজকের পাঠ শেষ", "আবার কাল দেখা হবে, ইনশাআল্লাহ।")
+              : cardBody("আজকের পাঠ", today?.kind === "none" ? "নতুন পাঠ শীঘ্রই আসছে" : "")}
+          </div>
+        )}
       </div>
+
+      {replayOpen && (
+        <div
+          role="dialog"
+          aria-labelledby="replay-title"
+          className="absolute inset-0 z-20 flex flex-col gap-4 overflow-y-auto bg-background px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+        >
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+            <h1 id="replay-title" className="min-w-0 text-4xl font-bold">
+              আগের পাঠ
+            </h1>
+            <button
+              type="button"
+              aria-label="বন্ধ করি"
+              onClick={() => setReplayOpen(false)}
+              className="touch-target flex size-16 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
+            >
+              <X className="size-7" aria-hidden="true" />
+            </button>
+          </div>
+          <ul className="flex flex-col gap-3">
+            {finishedLessons.map((lesson) => (
+              <li key={lesson.id}>
+                <Link
+                  to="/lesson/$lessonId"
+                  params={{ lessonId: lesson.id }}
+                  onClick={() => audioManager.unlock()}
+                  className="touch-target flex items-center gap-3 rounded-3xl bg-card p-4 text-2xl font-bold text-card-foreground shadow-soft"
+                >
+                  <RotateCcw className="size-7 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <span className="min-w-0">{lesson.title_bn}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </PhoneScreen>
   );
 }

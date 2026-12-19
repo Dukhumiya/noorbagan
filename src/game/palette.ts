@@ -21,3 +21,17 @@ export const PALETTE = {
   cloud: "#ffffff",
   flowers: ["#f6a6b8", "#f9d46b", "#ffffff", "#f3a26d", "#c9a7ec"],
 } as const;
+
+/** Colours of the garden rewards. */
+export const ITEM_PALETTE = {
+  mango: "#f6b23c",
+  mangoLeaf: "#4f9d55",
+  soil: "#b98a5e",
+  stone: "#d8d2c6",
+  water: "#8fd0e6",
+  bird: "#f3ead7",
+  birdWing: "#c98f5a",
+  lanternPost: "#7a6650",
+  lanternGlass: "#ffe9a3",
+  gold: "#f7c948",
+} as const;

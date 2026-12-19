@@ -1,0 +1,130 @@
+import { z } from "zod";
+
+import { GARDEN_ITEM_IDS } from "@/game/garden-items";
+import { POSE_NAMES } from "@/game/poses";
+import { AGE_BANDS } from "@/lib/family/child-rules";
+
+/**
+ * The shape of a lesson file in src/content/lessons/<game>/<lesson-id>.json.
+ * Lessons are data: text, steps and duas are edited there, never in components.
+ */
+const text = z.string().trim().min(1);
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+/** A voice id names a recording: public/audio/voice/<id>.mp3. */
+const voiceId = z.string().regex(/^[a-z0-9]+(?:[/_-][a-z0-9]+)*$/);
+
+const introStep = z.object({
+  type: z.literal("intro"),
+  character: z.enum(["noor", "amina"]),
+  pose: z.enum(POSE_NAMES),
+  voice: voiceId,
+  subtitle_bn: text,
+});
+
+const watchStep = z.object({
+  type: z.literal("watch"),
+  /** Name of a scene in the lesson scene registry. */
+  scene: slug,
+  narration: z.array(z.object({ voice: voiceId, subtitle_bn: text })).min(1),
+});
+
+const tapSequenceStep = z.object({
+  type: z.literal("tap_sequence"),
+  prompt_bn: text,
+  voice: voiceId.optional(),
+  hint_bn: text,
+  /** Listed in the right order; the player shows them mixed up. */
+  items: z.array(z.object({ id: slug, label_bn: text, voice: voiceId })).min(2).max(5),
+});
+
+const chooseStep = z.object({
+  type: z.literal("choose"),
+  prompt_bn: text,
+  voice: voiceId.optional(),
+  hint_bn: text,
+  options: z
+    .array(z.object({ id: slug, label_bn: text, picture: slug.optional() }))
+    .min(2)
+    .max(3),
+  answer: slug,
+});
+
+const duaStep = z.object({
+  type: z.literal("dua"),
+  arabic: text,
+  pronunciation_bn: text,
+  meaning_bn: text,
+  voice: voiceId,
+  /** Stays false until a scholar has checked this text. */
+  verified: z.boolean(),
+});
+
+const missionStep = z.object({
+  type: z.literal("mission"),
+  task_bn: text,
+  voice: voiceId.optional(),
+});
+
+const rewardStep = z.object({
+  type: z.literal("reward"),
+  /** Always 1, 2 or 3: a finished lesson never gives 0 stars. */
+  stars: z.number().int().min(1).max(3),
+  garden_item: z.enum(GARDEN_ITEM_IDS),
+});
+
+export const stepSchema = z.discriminatedUnion("type", [
+  introStep,
+  watchStep,
+  tapSequenceStep,
+  chooseStep,
+  duaStep,
+  missionStep,
+  rewardStep,
+]);
+
+function hasRepeats(ids: readonly string[]): boolean {
+  return new Set(ids).size !== ids.length;
+}
+
+export const lessonSchema = z
+  .object({
+    id: slug,
+    game: slug,
+    title_bn: text,
+    age_bands: z.array(z.enum(AGE_BANDS)).min(1),
+    day_order: z.number().int().min(1),
+    verified: z.boolean(),
+    steps: z.array(stepSchema).min(1),
+  })
+  .superRefine((lesson, context) => {
+    const rewards = lesson.steps.filter((step) => step.type === "reward").length;
+    if (rewards !== 1 || lesson.steps.at(-1)?.type !== "reward") {
+      context.addIssue({ code: "custom", message: "a lesson ends with exactly one reward step" });
+    }
+    lesson.steps.forEach((step, index) => {
+      if (step.type === "tap_sequence" && hasRepeats(step.items.map((item) => item.id))) {
+        context.addIssue({ code: "custom", message: `step ${index}: item ids repeat` });
+      }
+      if (step.type === "choose") {
+        const ids = step.options.map((option) => option.id);
+        if (hasRepeats(ids) || !ids.includes(step.answer)) {
+          context.addIssue({ code: "custom", message: `step ${index}: answer must be one unique option` });
+        }
+      }
+    });
+  });
+
+export type Lesson = z.infer<typeof lessonSchema>;
+export type LessonStep = z.infer<typeof stepSchema>;
+export type StepType = LessonStep["type"];
+export type StepOf<T extends StepType> = Extract<LessonStep, { type: T }>;
+
+export const STEP_TYPES = [
+  "intro",
+  "watch",
+  "tap_sequence",
+  "choose",
+  "dua",
+  "mission",
+  "reward",
+] as const satisfies readonly StepType[];

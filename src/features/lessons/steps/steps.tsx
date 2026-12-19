@@ -1,0 +1,216 @@
+import { Check, Star, Volume2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+import { SceneHost } from "@/components/SceneHost";
+import { GardenItemShape } from "@/game/flat/GardenItems2D";
+import { GARDEN_ITEM_NAMES } from "@/game/garden-items";
+import { audioManager } from "@/lib/audio/audio-manager";
+import { toBanglaDigits } from "@/lib/bangla";
+import { cn } from "@/lib/utils";
+
+import { voiceSrc } from "../lesson-library";
+import type { StepOf } from "../lesson-schema";
+import { LessonSceneHost } from "../LessonSceneHost";
+import { getPicture } from "../pictures";
+import { displayOrder, DUA_REPEATS, isNextInSequence } from "../step-rules";
+import { RetryNote, Subtitle } from "./Subtitle";
+
+export function IntroStep({ step }: { step: StepOf<"intro"> }) {
+  return (
+    <div className="absolute inset-0">
+      <SceneHost
+        view="welcome"
+        noorPose={step.character === "noor" ? step.pose : "idle"}
+        aminaPose={step.character === "amina" ? step.pose : "idle"}
+      />
+      <Subtitle text={step.subtitle_bn} />
+    </div>
+  );
+}
+
+export function WatchStep({ step, line }: { step: StepOf<"watch">; line: number }) {
+  return (
+    <div className="absolute inset-0">
+      <LessonSceneHost name={step.scene} line={line} />
+      <Subtitle text={step.narration[line]?.subtitle_bn ?? ""} />
+    </div>
+  );
+}
+
+const optionClass =
+  "touch-target flex w-full items-center gap-4 rounded-3xl border-4 bg-card p-4 text-left text-2xl font-bold text-card-foreground shadow-soft transition-transform active:scale-[0.98]";
+
+export function TapSequenceStep({ step, onReady }: { step: StepOf<"tap_sequence">; onReady: () => void }) {
+  const [done, setDone] = useState(0);
+  const [hint, setHint] = useState(false);
+  const shown = displayOrder(step.items);
+
+  const tap = (id: string, voice: string) => {
+    audioManager.unlock();
+    void audioManager.playVoice(voiceSrc(voice));
+    if (!isNextInSequence(step.items, done, id)) {
+      setHint(true);
+      return;
+    }
+    setHint(false);
+    setDone(done + 1);
+    if (done + 1 === step.items.length) onReady();
+  };
+
+  return (
+    <div className="flex h-full flex-col justify-center gap-4 px-5">
+      <h1 className="text-center text-3xl leading-snug font-bold">{step.prompt_bn}</h1>
+      <ul className="flex flex-col gap-3">
+        {shown.map((item) => {
+          const place = step.items.findIndex((entry) => entry.id === item.id);
+          const tapped = place < done;
+          return (
+            <li key={item.id}>
+              <button
+                type="button"
+                disabled={tapped}
+                onClick={() => tap(item.id, item.voice)}
+                className={cn(optionClass, tapped ? "border-primary bg-accent" : "border-transparent")}
+              >
+                <span
+                  className={cn(
+                    "flex size-12 shrink-0 items-center justify-center rounded-full text-2xl",
+                    tapped ? "bg-primary text-primary-foreground" : "bg-secondary",
+                  )}
+                  aria-hidden="true"
+                >
+                  {tapped ? toBanglaDigits(place + 1) : ""}
+                </span>
+                <span className="min-w-0">{item.label_bn}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <RetryNote hint={hint ? step.hint_bn : null} />
+    </div>
+  );
+}
+
+export function ChooseStep({ step, onReady }: { step: StepOf<"choose">; onReady: () => void }) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const solved = picked === step.answer;
+
+  const pick = (id: string) => {
+    audioManager.unlock();
+    setPicked(id);
+    if (id === step.answer) onReady();
+  };
+
+  return (
+    <div className="flex h-full flex-col justify-center gap-4 px-5">
+      <h1 className="text-center text-3xl leading-snug font-bold">{step.prompt_bn}</h1>
+      <ul className="flex flex-col gap-3">
+        {step.options.map((option) => {
+          const Picture = getPicture(option.picture);
+          const right = solved && option.id === step.answer;
+          return (
+            <li key={option.id}>
+              <button
+                type="button"
+                disabled={solved}
+                aria-pressed={right}
+                onClick={() => pick(option.id)}
+                className={cn(optionClass, right ? "border-primary bg-accent" : "border-transparent")}
+              >
+                <span
+                  className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground"
+                  aria-hidden="true"
+                >
+                  {right ? <Check className="size-9" /> : Picture ? <Picture className="size-9" /> : null}
+                </span>
+                <span className="min-w-0">{option.label_bn}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <RetryNote hint={picked !== null && !solved ? step.hint_bn : null} />
+    </div>
+  );
+}
+
+export function DuaStep({ step, onReady }: { step: StepOf<"dua">; onReady: () => void }) {
+  const [playing, setPlaying] = useState(false);
+  const alive = useRef(true);
+
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+
+  const sayTogether = async () => {
+    if (playing) return;
+    audioManager.unlock();
+    setPlaying(true);
+    for (let round = 0; round < DUA_REPEATS; round += 1) {
+      if (!alive.current) return;
+      await audioManager.playVoice(voiceSrc(step.voice));
+    }
+    if (!alive.current) return;
+    setPlaying(false);
+    onReady();
+  };
+
+  return (
+    <div className="flex h-full flex-col justify-center gap-5 px-5 text-center">
+      <div className="rounded-[2rem] bg-card p-6 shadow-soft">
+        <p lang="ar" dir="rtl" className="text-5xl leading-[1.8] font-bold">
+          {step.arabic}
+        </p>
+        <p className="mt-3 text-3xl font-bold">{step.pronunciation_bn}</p>
+        <p className="mt-2 text-xl text-muted-foreground">{step.meaning_bn}</p>
+      </div>
+      <button
+        type="button"
+        onClick={() => void sayTogether()}
+        disabled={playing}
+        className="touch-target mx-auto flex items-center justify-center gap-3 rounded-full bg-accent px-8 py-4 text-2xl font-bold text-accent-foreground shadow-soft disabled:opacity-60"
+      >
+        <Volume2 className="size-8" aria-hidden="true" />
+        একসাথে বলি
+      </button>
+    </div>
+  );
+}
+
+/** A real-world task. The screen goes dim and calm so the phone is easy to put down. */
+export function MissionStep({ step }: { step: StepOf<"mission"> }) {
+  return (
+    <div className="flex h-full flex-col items-center justify-center gap-5 px-6 text-center">
+      <p className="text-4xl leading-snug font-bold text-background">{step.task_bn}</p>
+      <p className="text-xl text-background/70">পরে আব্বু বা আম্মু দেখে নেবেন।</p>
+    </div>
+  );
+}
+
+export function RewardStep({ step }: { step: StepOf<"reward"> }) {
+  const name = GARDEN_ITEM_NAMES[step.garden_item];
+  return (
+    <div className="flex h-full flex-col items-center justify-center gap-5 px-6 text-center">
+      <p
+        className="flex gap-2 text-star"
+        role="img"
+        aria-label={`${toBanglaDigits(step.stars)}টি তারা`}
+        data-testid="reward-stars"
+        data-stars={step.stars}
+      >
+        {Array.from({ length: step.stars }, (_, index) => (
+          <Star key={index} className="size-20 fill-current stroke-accent-foreground/40" aria-hidden="true" />
+        ))}
+      </p>
+      <h1 className="text-4xl font-bold">খুব ভালো!</h1>
+      <svg viewBox="-50 -95 100 105" className="h-40 w-40 rounded-[2rem] bg-accent" role="img" aria-label={name}>
+        <GardenItemShape item={step.garden_item} />
+      </svg>
+      <p className="text-2xl font-semibold">তোমার বাগানে এলো: {name}</p>
+    </div>
+  );
+}

@@ -3,6 +3,7 @@ import { ArrowLeft, Delete } from "lucide-react";
 import { useState } from "react";
 
 import { ChildrenManager } from "@/components/parent/ChildrenManager";
+import { ProgressPanel } from "@/components/parent/ProgressPanel";
 import { ParentAuth } from "@/components/parent/ParentAuth";
 import { PhoneScreen } from "@/components/PhoneScreen";
 import { Switch } from "@/components/ui/switch";
@@ -164,6 +165,9 @@ function ParentArea() {
       ) : (
         <ParentAuth />
       )}
+
+      {/* Shown for the children this phone remembers, also without internet. */}
+      <ProgressPanel />
 
       <label className="touch-target flex items-center justify-between gap-4 rounded-3xl bg-card p-5 shadow-soft">
         <span className="min-w-0">

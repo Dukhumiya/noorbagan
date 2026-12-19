@@ -78,3 +78,8 @@ export function pendingBatches(
   }
   return batches;
 }
+
+/** A parent confirms a mission: the row changes on the device and is sent on later. */
+export function confirmMissionRow(existing: LocalProgress, now: number): LocalProgress {
+  return { ...existing, missionConfirmed: true, synced: false, updatedAt: now };
+}

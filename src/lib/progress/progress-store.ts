@@ -3,6 +3,7 @@ import { familyStore, loadFamily } from "@/lib/family/family-store";
 import { getAllRows, getRow, putRows } from "@/lib/local-db";
 
 import {
+  confirmMissionRow,
   mergeProgress,
   msUntilNextSync,
   pendingBatches,
@@ -39,11 +40,37 @@ function writeLastSync(at: number): void {
 
 let lastSyncAt: number | undefined;
 
+const listeners = new Set<() => void>();
+
+/** Screens that show progress listen here and read it again after a local change. */
+export function subscribeProgress(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function progressChanged(): void {
+  for (const listener of listeners) listener();
+}
+
 /** Saves a finished lesson on the device and asks for a sync later. */
 export async function recordProgress(input: ProgressInput): Promise<void> {
   const existing = await getRow<LocalProgress>("progress", progressKey(input.childId, input.lessonId));
   await putRows("progress", [mergeProgress(existing, input, Date.now())]);
+  progressChanged();
   requestProgressSync();
+}
+
+/** Marks a lesson's real-world mission as done. Only the Parent Area calls this. */
+export async function confirmMission(childId: string, lessonId: string): Promise<void> {
+  const existing = await getRow<LocalProgress>("progress", progressKey(childId, lessonId));
+  if (!existing || existing.missionConfirmed) return;
+  await putRows("progress", [confirmMissionRow(existing, Date.now())]);
+  progressChanged();
+  requestProgressSync();
+}
+
+export function getAllProgress(): Promise<LocalProgress[]> {
+  return getAllRows<LocalProgress>("progress");
 }
 
 export async function getChildProgress(childId: string): Promise<LocalProgress[]> {

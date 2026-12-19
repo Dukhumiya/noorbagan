@@ -14,6 +14,7 @@ import { Route as HomeRouteImport } from './routes/home'
 import { Route as ParentRouteImport } from './routes/parent'
 import { Route as ProfilesRouteImport } from './routes/profiles'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as LessonLessonIdRouteImport } from './routes/lesson.$lessonId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LessonLessonIdRoute = LessonLessonIdRouteImport.update({
+  id: '/lesson/$lessonId',
+  path: '/lesson/$lessonId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/parent': typeof ParentRoute
   '/profiles': typeof ProfilesRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/lesson/$lessonId': typeof LessonLessonIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/parent': typeof ParentRoute
   '/profiles': typeof ProfilesRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/lesson/$lessonId': typeof LessonLessonIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,33 @@ export interface FileRoutesById {
   '/parent': typeof ParentRoute
   '/profiles': typeof ProfilesRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/lesson/$lessonId': typeof LessonLessonIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/home' | '/parent' | '/profiles' | '/reset-password'
+  fullPaths:
+    | '/'
+    | '/home'
+    | '/parent'
+    | '/profiles'
+    | '/reset-password'
+    | '/lesson/$lessonId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/home' | '/parent' | '/profiles' | '/reset-password'
-  id: '__root__' | '/' | '/home' | '/parent' | '/profiles' | '/reset-password'
+  to:
+    | '/'
+    | '/home'
+    | '/parent'
+    | '/profiles'
+    | '/reset-password'
+    | '/lesson/$lessonId'
+  id:
+    | '__root__'
+    | '/'
+    | '/home'
+    | '/parent'
+    | '/profiles'
+    | '/reset-password'
+    | '/lesson/$lessonId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +105,7 @@ export interface RootRouteChildren {
   ParentRoute: typeof ParentRoute
   ProfilesRoute: typeof ProfilesRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  LessonLessonIdRoute: typeof LessonLessonIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lesson/$lessonId': {
+      id: '/lesson/$lessonId'
+      path: '/lesson/$lessonId'
+      fullPath: '/lesson/$lessonId'
+      preLoaderRoute: typeof LessonLessonIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +161,7 @@ const rootRouteChildren: RootRouteChildren = {
   ParentRoute: ParentRoute,
   ProfilesRoute: ProfilesRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  LessonLessonIdRoute: LessonLessonIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

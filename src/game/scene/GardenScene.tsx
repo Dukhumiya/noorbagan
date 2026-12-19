@@ -1,9 +1,11 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 
+import type { GardenPlacement } from "../garden-items";
 import type { PoseName } from "../poses";
 import { Character } from "./Character";
 import { Garden } from "./Garden";
+import { GardenItems } from "./GardenItems";
 
 export interface GardenSceneProps {
   /** "welcome" frames the two children closely; "home" shows the whole garden. */
@@ -12,6 +14,8 @@ export interface GardenSceneProps {
   aminaPose: PoseName;
   onTapNoor?: () => void;
   onTapAmina?: () => void;
+  /** Rewards the child has earned; they stand in the garden for good. */
+  items?: readonly GardenPlacement[];
 }
 
 const VIEWS = {
@@ -55,6 +59,7 @@ export default function GardenScene({
   aminaPose,
   onTapNoor,
   onTapAmina,
+  items,
 }: GardenSceneProps) {
   const [ready, setReady] = useState(false);
 
@@ -70,6 +75,7 @@ export default function GardenScene({
         <hemisphereLight args={["#ffffff", "#dcebc4", 2.1]} />
         <directionalLight position={[4, 8, 5]} intensity={1.5} color="#fff3d6" />
         <Garden />
+        {items && items.length > 0 ? <GardenItems items={items} /> : null}
         <Character
           variant="noor"
           pose={noorPose}
