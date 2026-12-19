@@ -2,6 +2,7 @@ import type { PoseName } from "../poses";
 import { Character2D } from "./Character2D";
 
 interface Garden2DProps {
+  welcome?: boolean;
   noorPose: PoseName;
   aminaPose: PoseName;
   onTapNoor?: () => void;
@@ -20,11 +21,11 @@ const FLOWERS: [number, number, string][] = [
 ];
 
 /** Flat garden, shown when the phone cannot draw 3D. Same place, same two children. */
-export function Garden2D({ noorPose, aminaPose, onTapNoor, onTapAmina }: Garden2DProps) {
+export function Garden2D({ noorPose, aminaPose, onTapNoor, onTapAmina, welcome = false }: Garden2DProps) {
   return (
     <svg
       viewBox="0 0 360 560"
-      preserveAspectRatio="xMidYMax slice"
+      preserveAspectRatio={welcome ? "xMidYMax meet" : "xMidYMax slice"}
       className="h-full w-full"
       role="img"
       aria-label="বাগানে নূর ও আমিনা"
@@ -65,8 +66,8 @@ export function Garden2D({ noorPose, aminaPose, onTapNoor, onTapAmina }: Garden2
           <circle cx={x} cy={y} r="5" fill={color} />
         </g>
       ))}
-      <Character2D variant="noor" pose={noorPose} x={128} y={352} {...(onTapNoor ? { onTap: onTapNoor } : {})} />
-      <Character2D variant="amina" pose={aminaPose} x={232} y={352} {...(onTapAmina ? { onTap: onTapAmina } : {})} />
+      <Character2D welcome={welcome} variant="noor" pose={noorPose} x={128} y={352} {...(onTapNoor ? { onTap: onTapNoor } : {})} />
+      <Character2D welcome={welcome} variant="amina" pose={aminaPose} x={232} y={352} {...(onTapAmina ? { onTap: onTapAmina } : {})} />
     </svg>
   );
 }

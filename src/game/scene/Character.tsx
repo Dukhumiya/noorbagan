@@ -17,6 +17,8 @@ interface CharacterProps {
   position: [number, number, number];
   /** Turn around the vertical axis; 0 faces the viewer. */
   facing?: number;
+  /** Welcome-only presentation; home keeps its original character. */
+  welcome?: boolean;
   /** Offsets the idle sway so the two children do not move in step. */
   phase?: number;
   onTap?: () => void;
@@ -31,7 +33,7 @@ const FOREARM = 0.22;
  * A faceless child built from simple shapes.
  * The head is one smooth sphere: it never gets eyes, a nose, a mouth or eyebrows.
  */
-export function Character({ variant, pose, position, facing = 0, phase = 0, onTap }: CharacterProps) {
+export function Character({ variant, pose, position, facing = 0, phase = 0, onTap, welcome = false }: CharacterProps) {
   const root = useRef<Group>(null);
   const body = useRef<Group>(null);
   const head = useRef<Group>(null);
@@ -87,7 +89,7 @@ export function Character({ variant, pose, position, facing = 0, phase = 0, onTa
   );
 
   return (
-    <group ref={root} position={position} rotation={[0, facing, 0]} onClick={handleTap}>
+    <group ref={root} position={position} rotation={[0, facing, 0]} scale={welcome ? 0.7 : 1} onClick={handleTap}>
       <group ref={body}>
         {/* Shoes */}
         {([-1, 1] as const).map((side) => (
@@ -131,7 +133,7 @@ export function Character({ variant, pose, position, facing = 0, phase = 0, onTa
 
         <group ref={head} position={[0, 1.02, 0]}>
           {/* The head: smooth and plain, with no facial features */}
-          <mesh position={[0, 0.22, isNoor ? 0 : 0.015]}>
+          <mesh position={welcome && !isNoor ? [0, 0.22, 0.205] : [0, 0.22, isNoor ? 0 : 0.015]} scale={welcome && !isNoor ? [0.8, 0.95, 0.4] : 1}>
             <sphereGeometry args={[0.21, 24, 18]} />
             <meshLambertMaterial color={PALETTE.skin} />
           </mesh>
@@ -144,12 +146,12 @@ export function Character({ variant, pose, position, facing = 0, phase = 0, onTa
           ) : (
             <>
               {/* Hijab: wraps the head and drapes over the shoulders */}
-              <mesh position={[0, 0.235, -0.05]}>
+              <mesh position={[0, 0.235, -0.05]} scale={welcome ? [1, 1.08, 1] : 1}>
                 <sphereGeometry args={[0.25, 24, 18]} />
                 <meshLambertMaterial color={PALETTE.aminaHijab} />
               </mesh>
-              <mesh position={[0, 0.02, -0.01]}>
-                <cylinderGeometry args={[0.2, 0.3, 0.26, 14]} />
+              <mesh position={welcome ? [0, -0.015, 0] : [0, 0.02, -0.01]} scale={welcome ? [1, 1, 0.8] : 1}>
+                <cylinderGeometry args={welcome ? [0.16, 0.34, 0.35, 14] : [0.2, 0.3, 0.26, 14]} />
                 <meshLambertMaterial color={PALETTE.aminaHijab} flatShading />
               </mesh>
             </>

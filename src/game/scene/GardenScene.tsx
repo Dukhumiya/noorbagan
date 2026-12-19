@@ -15,17 +15,22 @@ export interface GardenSceneProps {
 }
 
 const VIEWS = {
-  welcome: { position: [0, 1.25, 5.9], target: [0, 0.85, 0] },
+  welcome: { position: [0, 0.85, 5.9], target: [0, 0.85, 0] },
   home: { position: [0, 2.4, 7.8], target: [0, 0.95, -0.5] },
 } as const;
 
 function CameraRig({ view }: { view: GardenSceneProps["view"] }) {
   const camera = useThree((state) => state.camera);
+  const size = useThree((state) => state.size);
   useEffect(() => {
     const { position, target } = VIEWS[view];
-    camera.position.set(position[0], position[1], position[2]);
+    // Preserve room for both waving children on tall, narrow Welcome screens.
+    const distance = view === "welcome"
+      ? Math.max(position[2], 2.25 / (2 * Math.tan(25 * Math.PI / 180) * (size.width / size.height)))
+      : position[2];
+    camera.position.set(position[0], position[1], distance);
     camera.lookAt(target[0], target[1], target[2]);
-  }, [camera, view]);
+  }, [camera, view, size.width, size.height]);
   return null;
 }
 
@@ -69,14 +74,16 @@ export default function GardenScene({
           variant="noor"
           pose={noorPose}
           position={[-0.55, 0, 0]}
-          facing={0.22}
+          facing={view === "welcome" ? 0 : 0.22}
+          welcome={view === "welcome"}
           {...(onTapNoor ? { onTap: onTapNoor } : {})}
         />
         <Character
           variant="amina"
           pose={aminaPose}
           position={[0.55, 0, 0]}
-          facing={-0.22}
+          facing={view === "welcome" ? 0 : -0.22}
+          welcome={view === "welcome"}
           phase={1.7}
           {...(onTapAmina ? { onTap: onTapAmina } : {})}
         />

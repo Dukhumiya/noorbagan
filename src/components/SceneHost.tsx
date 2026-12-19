@@ -37,6 +37,7 @@ export function SceneHost(props: GardenSceneProps) {
 
   const flat = (
     <Garden2D
+      welcome={props.view === "welcome"}
       noorPose={props.noorPose}
       aminaPose={props.aminaPose}
       {...(props.onTapNoor ? { onTapNoor: props.onTapNoor } : {})}
