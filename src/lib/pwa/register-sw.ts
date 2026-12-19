@@ -5,7 +5,7 @@
  */
 
 const SW_PATH = "/sw.js";
-const SHELL_PAGES = ["/", "/profiles", "/home", "/parent"];
+const SHELL_PAGES = ["/", "/profiles", "/home", "/parent", "/meal"];
 const PREVIEW_LABEL = /^(?:id-preview|preview)(?:-[a-z0-9]+)?--.+$/;
 const PREVIEW_DOMAINS = [".lovable.app", ".gpt-eng.com", ".gptengineer.run"];
 

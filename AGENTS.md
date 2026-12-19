@@ -42,3 +42,5 @@ use the editor.
 - One auth listener exists, in `src/lib/auth/session-store.ts`, started from `__root.tsx`; screens read it with `useSession`. Why: extra listeners refetch on every token refresh.
 - Lessons are data: one JSON file per lesson in `src/content/lessons/<game>/<id>.json`, checked by `src/features/lessons/lesson-schema.ts`; a new step type or scene is added to the schema, the player and the scene registry, never hard-coded in a screen. Why: content is edited and verified by a scholar without code changes.
 - Lesson and garden rules (`today.ts`, `step-rules.ts`, `src/game/garden-items.ts`) are plain TypeScript; what a child has earned is always derived from progress rows, never stored separately. Why: one source of truth that syncs, and testable rules.
+
+- Meal sessions use `meal_sessions` plus IndexedDB, separate from lesson progress; settings cache under `src/lib/family` and all queued writes share the progress sync schedule. Why: repeated meals must not consume the daily lesson, and offline taps must not send requests.

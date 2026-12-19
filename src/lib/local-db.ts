@@ -1,9 +1,9 @@
 /** A small wrapper around IndexedDB: the device's own copy of the family and its progress. */
 const DB_NAME = "noor-bagan";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
-export type StoreName = "children" | "progress";
-const KEY_PATHS: Record<StoreName, string> = { children: "id", progress: "key" };
+export type StoreName = "children" | "progress" | "meals" | "familySettings";
+const KEY_PATHS: Record<StoreName, string> = { children: "id", progress: "key", meals: "key", familySettings: "parentId" };
 
 let opening: Promise<IDBDatabase> | undefined;
 

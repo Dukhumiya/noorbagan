@@ -1,3 +1,6 @@
+import { syncMeals } from "./meal-store";
+import { syncMealSetting } from "@/lib/family/meal-settings";
+
 import { supabase } from "@/integrations/supabase/client";
 import { familyStore, loadFamily } from "@/lib/family/family-store";
 import { getAllRows, getRow, putRows } from "@/lib/local-db";
@@ -81,6 +84,8 @@ export async function getChildProgress(childId: string): Promise<LocalProgress[]
 /** Sends the unsent rows now. Returns false when nothing could be sent. */
 export async function syncProgressNow(): Promise<boolean> {
   if (running || !navigator.onLine) return false;
+  lastSyncAt ??= readLastSync();
+  if (msUntilNextSync(Date.now(), lastSyncAt) > 0) { requestProgressSync(); return false; }
   running = true;
   try {
     const { data } = await supabase.auth.getSession();
@@ -89,7 +94,6 @@ export async function syncProgressNow(): Promise<boolean> {
     await loadFamily();
     const childIds = new Set(familyStore.getState().children.map((child) => child.id));
     const batches = pendingBatches(await getAllRows<LocalProgress>("progress"), childIds);
-    if (batches.length === 0) return true;
 
     lastSyncAt = Date.now();
     writeLastSync(lastSyncAt);
@@ -109,7 +113,9 @@ export async function syncProgressNow(): Promise<boolean> {
           .map((row) => ({ ...row, synced: true })),
       );
     }
-    return true;
+    const mealsOK = await syncMeals(childIds);
+    const settingsOK = await syncMealSetting(data.session.user.id);
+    return mealsOK && settingsOK;
   } catch {
     return false;
   } finally {

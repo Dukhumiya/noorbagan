@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Delete } from "lucide-react";
 import { useState } from "react";
 
+import { MealSettings } from "@/components/parent/MealSettings";
 import { ChildrenManager } from "@/components/parent/ChildrenManager";
 import { ProgressPanel } from "@/components/parent/ProgressPanel";
 import { ParentAuth } from "@/components/parent/ParentAuth";
@@ -168,6 +169,7 @@ function ParentArea() {
 
       {/* Shown for the children this phone remembers, also without internet. */}
       <ProgressPanel />
+      <MealSettings />
 
       <label className="touch-target flex items-center justify-between gap-4 rounded-3xl bg-card p-5 shadow-soft">
         <span className="min-w-0">

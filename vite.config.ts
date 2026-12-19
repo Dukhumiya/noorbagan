@@ -28,10 +28,11 @@ export default defineConfig({
       manifest: false,
       devOptions: { enabled: false },
       workbox: {
-        globPatterns: ["**/*.{js,css,woff2,woff,png,svg,ico,webmanifest}"],
+        globPatterns: ["**/*.{js,css,woff2,woff,png,svg,ico,webmanifest,mp3,ogg,wav}"],
         navigateFallback: null,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
+          { urlPattern: ({url,sameOrigin}) => sameOrigin && url.pathname.startsWith("/audio/voice/"), handler: "CacheFirst", options: {cacheName:"nb-voice"} },
           {
             // Pages: fresh from the network when online, the saved copy when offline.
             urlPattern: ({ request, url }) =>

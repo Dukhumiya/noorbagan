@@ -35,13 +35,14 @@ export function pickTodaysLesson(
   now: Date,
 ): Today {
   const today = localDay(now);
+  finished = finished.filter(row => lessons.some(lesson => lesson.id === row.lessonId && lesson.mode !== "meal"));
   if (finished.some((row) => localDay(new Date(row.completedAt)) === today)) return { kind: "done" };
 
   const done = new Set(finished.map((row) => row.lessonId));
   const next = lessons
     .filter(
       (lesson) =>
-        activeGames.includes(lesson.game) && lesson.age_bands.includes(ageBand) && !done.has(lesson.id),
+        lesson.mode !== "meal" && activeGames.includes(lesson.game) && lesson.age_bands.includes(ageBand) && !done.has(lesson.id),
     )
     .sort(
       (a, b) =>

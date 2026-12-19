@@ -86,6 +86,48 @@ export type Database = {
           },
         ]
       }
+      meal_sessions: {
+        Row: {
+          child_id: string
+          completed_at: string | null
+          created_at: string
+          daily_slot: number
+          id: string
+          local_day: string
+          started_at: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          child_id: string
+          completed_at?: string | null
+          created_at?: string
+          daily_slot: number
+          id?: string
+          local_day: string
+          started_at?: string
+          updated_at?: string
+        }
+        Update: {
+          child_id?: string
+          completed_at?: string | null
+          created_at?: string
+          daily_slot?: number
+          id?: string
+          local_day?: string
+          started_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "meal_sessions_child_id_fkey"
+            columns: ["child_id"]
+            isOneToOne: false
+            referencedRelation: "children"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string

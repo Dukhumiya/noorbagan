@@ -61,12 +61,17 @@ async function signedInParentId(): Promise<string | null> {
 export async function refreshFamily(): Promise<void> {
   await loadFamily();
   if (!navigator.onLine) return;
-  if (!(await signedInParentId())) return;
+  const parentId = await signedInParentId();
+  if (!parentId) return;
   const { data, error } = await supabase.from("children").select(CHILD_COLUMNS).order("created_at");
   if (error) return;
   const children = data.map(toChild);
   setChildren(children);
   await replaceRows("children", children).catch(() => {});
+  const { refreshMeals } = await import("@/lib/progress/meal-store");
+  const { refreshMealSetting } = await import("./meal-settings");
+  await refreshMeals(new Set(children.map(child => child.id)));
+  await refreshMealSetting(parentId);
 }
 
 function failure(code: string | undefined, message: string): SaveResult {
@@ -134,6 +139,8 @@ export async function deleteChild(id: string): Promise<SaveResult> {
     "progress",
     progress.filter((row) => row.childId === id).map((row) => row.key),
   ).catch(() => {});
+  const meals = await getAllRows<{key: string; childId: string}>("meals");
+  await deleteRows("meals", meals.filter(row => row.childId === id).map(row => row.key));
   return { ok: true };
 }
 
@@ -143,4 +150,6 @@ export async function clearFamilyFromDevice(): Promise<void> {
   setChildren([]);
   await replaceRows("children", []).catch(() => {});
   await replaceRows("progress", []).catch(() => {});
+  await replaceRows("meals", []).catch(() => {});
+  await replaceRows("familySettings", []).catch(() => {});
 }

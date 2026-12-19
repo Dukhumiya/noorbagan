@@ -1,5 +1,5 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
-import { Lock, RotateCcw, Sprout, X } from "lucide-react";
+import { Lock, RotateCcw, Sprout, X, Utensils } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { ChildAvatar } from "@/components/ChildAvatar";
@@ -18,6 +18,8 @@ import { useTransientPose } from "@/game/use-transient-pose";
 import { audioManager } from "@/lib/audio/audio-manager";
 import { getActiveChildId } from "@/lib/family/active-child";
 import { useFamily } from "@/lib/family/use-family";
+import { useMeals } from "@/lib/progress/meal-store";
+import { mealEntry, mealEligible, mealStars, mealTrees } from "@/lib/progress/meal-rules";
 import { useProgress } from "@/lib/progress/use-progress";
 
 export const Route = createFileRoute("/home")({
@@ -47,12 +49,20 @@ function ChildHome() {
   const { children } = useFamily();
   const activeChild = children.find((child) => child.id === getActiveChildId());
   const allRows = useProgress();
+  const meals = useMeals();
+  const mealContent=getLesson("meal-time")?.meal_content;
+  const entry=activeChild && meals ? mealEntry(meals,activeChild.id,new Date()) : undefined;
+  const treeCount=activeChild ? mealTrees(mealStars(meals ?? [],activeChild.id)) : 0;
 
   const rows = useMemo(
     () => (allRows ?? []).filter((row) => row.childId === activeChild?.id),
     [allRows, activeChild?.id],
   );
-  const items = useMemo(() => gardenPlacements(rows, gardenItemOfLesson), [rows]);
+  const items = useMemo(() => {
+    const ordinary=gardenPlacements(rows,gardenItemOfLesson);
+    if(treeCount>0) ordinary.push({lessonId:"meal-mango-grove",item:"mango_tree",x:2.1,z:-2,golden:false});
+    return ordinary;
+  }, [rows,treeCount]);
   // Until the saved progress has been read, no lesson is offered.
   const today =
     activeChild && allRows
@@ -78,6 +88,7 @@ function ChildHome() {
 
   return (
     <PhoneScreen className="bg-sky">
+      {treeCount>0 && <p className="absolute top-24 right-4 z-10 rounded-full bg-card/80 px-4 py-2 text-lg font-bold" data-testid="meal-trees">খাবারের আম গাছ: {new Intl.NumberFormat("bn").format(treeCount)}</p>}
       <div
         className="absolute inset-0"
         data-testid="garden"
@@ -123,6 +134,9 @@ function ChildHome() {
           </button>
         )}
 
+        {activeChild && mealEligible(activeChild.ageBand) && (entry?.kind === "limit" ?
+          <div className={cardClass} data-testid="meal-entry"><Utensils className="size-12 shrink-0 text-primary" aria-hidden="true"/><span className="text-2xl font-bold">{mealContent?.limit_bn}</span></div> :
+          <Link to="/meal" onClick={() => audioManager.unlock()} data-testid="meal-entry" className={`${cardClass} transition-transform active:scale-[0.98]`}><span className="flex size-20 shrink-0 items-center justify-center rounded-full bg-accent"><Utensils className="size-10 text-accent-foreground" aria-hidden="true"/></span><span className="text-3xl font-bold">{mealContent?.entry_bn}</span></Link>)}
         {today?.kind === "lesson" ? (
           <Link
             to="/lesson/$lessonId"

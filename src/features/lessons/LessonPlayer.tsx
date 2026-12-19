@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { PhoneScreen } from "@/components/PhoneScreen";
 import { audioManager } from "@/lib/audio/audio-manager";
@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 
 import { voiceSrc } from "./lesson-library";
 import type { Lesson, LessonStep } from "./lesson-schema";
+import { InteractiveSceneStep, RestStep, MealRewardStep } from "./steps/MealSteps";
 import { needsAction } from "./step-rules";
 import {
   ChooseStep,
@@ -30,6 +31,7 @@ function stepVoice(step: LessonStep, line: number): string | undefined {
     case "tap_sequence":
     case "choose":
     case "mission":
+    case "interactive_scene":
       return step.voice;
     default:
       return undefined;
@@ -42,8 +44,16 @@ const SCENE_STEPS: readonly LessonStep["type"][] = ["intro", "watch"];
  * Plays one lesson, one step at a time. There is no timer: the child moves on with
  * "পরেরটি". The lesson ends on the "শেষ" curtain, which only leads back to the garden.
  */
-export function LessonPlayer({ lesson, childId }: { lesson: Lesson; childId: string }) {
-  const [index, setIndex] = useState(0);
+export interface MealRuntime {
+  initialIndex: number; stage: number; playDay: number; audioStarted: boolean;
+  onStep: (index: number, audioStarted?: boolean) => Promise<void>;
+  onComplete: () => Promise<void>;
+}
+export function LessonPlayer({ lesson, childId, meal }: { lesson: Lesson; childId: string; meal?: MealRuntime }) {
+  const [index, setIndex] = useState(meal?.initialIndex ?? 0);
+  const navigate = useNavigate();
+  const saveLock = useRef(false);
+  const [saveError,setSaveError] = useState(false);
   const [line, setLine] = useState(0);
   const [readyIndex, setReadyIndex] = useState(-1);
   const [saving, setSaving] = useState(false);
@@ -62,6 +72,11 @@ export function LessonPlayer({ lesson, childId }: { lesson: Lesson; childId: str
   const ready = !needsAction(step) || readyIndex === index;
   const dim = step.type === "mission" && !finished;
 
+  const advance = async () => {
+    const nextIndex=index+1;
+    if(meal) await meal.onStep(nextIndex);
+    setLine(0); setIndex(nextIndex);
+  };
   const next = async () => {
     audioManager.unlock();
     if (step.type === "watch" && line < step.narration.length - 1) {
@@ -69,14 +84,17 @@ export function LessonPlayer({ lesson, childId }: { lesson: Lesson; childId: str
       return;
     }
     if (step.type === "reward") {
-      setSaving(true);
+      if(saveLock.current) return;
+      saveLock.current=true; setSaving(true); setSaveError(false);
+      try {
+      if(meal) { await meal.onComplete(); await navigate({to:"/home"}); return; }
       // Saved on the phone first; it is sent on later, when there is internet.
-      await recordProgress({ childId, lessonId: lesson.id, stars: step.stars }).catch(() => {});
+      await recordProgress({ childId, lessonId: lesson.id, stars: step.stars });
       setFinished(true);
+      } catch {setSaveError(true);} finally {saveLock.current=false;setSaving(false);}
       return;
     }
-    setLine(0);
-    setIndex(index + 1);
+    await advance();
   };
 
   return (
@@ -86,7 +104,7 @@ export function LessonPlayer({ lesson, childId }: { lesson: Lesson; childId: str
         dim ? "bg-foreground duration-700" : SCENE_STEPS.includes(step.type) ? "bg-sky" : "bg-background",
       )}
     >
-      <header className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
+      {step.type !== "rest" && <header className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <Link
           to="/home"
           aria-label="বাগানে ফিরি"
@@ -116,7 +134,7 @@ export function LessonPlayer({ lesson, childId }: { lesson: Lesson; childId: str
           ))}
         </ol>
         <span className="size-16" aria-hidden="true" />
-      </header>
+      </header>}
 
       <div className="relative min-h-0 flex-1" data-testid="lesson-step" data-step-type={step.type}>
         {step.type === "intro" && <IntroStep step={step} />}
@@ -127,19 +145,22 @@ export function LessonPlayer({ lesson, childId }: { lesson: Lesson; childId: str
         {step.type === "choose" && <ChooseStep key={index} step={step} onReady={() => setReadyIndex(index)} />}
         {step.type === "dua" && <DuaStep key={index} step={step} onReady={() => setReadyIndex(index)} />}
         {step.type === "mission" && <MissionStep step={step} />}
-        {step.type === "reward" && <RewardStep step={step} />}
+        {step.type === "interactive_scene" && <InteractiveSceneStep key={index} step={step} playDay={meal?.playDay ?? 1} onReady={() => setReadyIndex(index)} />}
+        {step.type === "rest" && meal && <RestStep step={step} stage={meal.stage} audioStarted={meal.audioStarted} onAudioStarted={() => meal.onStep(index,true)} onEnd={() => void advance().catch(() => setSaveError(true))} />}
+        {step.type === "reward" && (meal ? <MealRewardStep text={lesson.meal_content?.reward_bn ?? ""}/> : <RewardStep step={step} />)}
       </div>
 
-      <footer className="relative z-10 px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      {step.type !== "rest" && <footer className="relative z-10 px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <button
           type="button"
-          onClick={() => void next()}
+          onClick={() => void next().catch(() => setSaveError(true))}
           disabled={!ready || saving}
           className="touch-target w-full rounded-full bg-primary px-6 py-4 text-3xl font-bold text-primary-foreground shadow-soft transition-transform active:scale-[0.98] disabled:opacity-40"
         >
-          পরেরটি
+          {meal && step.type === "reward" ? lesson.meal_content?.back_bn : "পরেরটি"}
         </button>
-      </footer>
+        {saveError && <p role="alert" className="mt-2 text-center text-lg">আবার চেষ্টা করি</p>}
+      </footer>}
 
       {finished && (
         <div

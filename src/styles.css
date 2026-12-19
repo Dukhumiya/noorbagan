@@ -35,6 +35,7 @@
  */
 
 @theme inline {
+  --color-meal-night: #000000;
   --font-sans: "Hind Siliguri", system-ui, sans-serif;
   --color-sky-top: var(--sky-top);
   --color-sky-bottom: var(--sky-bottom);
@@ -236,3 +237,7 @@
     animation: none;
   }
 }
+
+.meal-darken { animation: meal-darken 1.5s ease-out forwards; }
+@keyframes meal-darken { from { opacity: 0.15; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .meal-darken { animation: none; opacity: 0; } }

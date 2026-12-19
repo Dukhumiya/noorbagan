@@ -16,6 +16,7 @@ function lesson(id: string, game: string, dayOrder: number, ageBands: Lesson["ag
     age_bands: ageBands,
     day_order: dayOrder,
     verified: false,
+    mode: "daily",
     steps: [{ type: "reward", stars: 1, garden_item: "lantern" }],
   };
 }

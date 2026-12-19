@@ -49,8 +49,13 @@ const chooseStep = z.object({
   answer: slug,
 });
 
+const duaText = z.object({
+  arabic: text, pronunciation_bn: text, meaning_bn: text, voice: voiceId, verified: z.boolean(),
+});
 const duaStep = z.object({
   type: z.literal("dua"),
+  age_bands: z.array(z.enum(AGE_BANDS)).optional(),
+  reminder: duaText.extend({ label_bn: text }).optional(),
   arabic: text,
   pronunciation_bn: text,
   meaning_bn: text,
@@ -72,6 +77,13 @@ const rewardStep = z.object({
   garden_item: z.enum(GARDEN_ITEM_IDS),
 });
 
+const interactiveStep = z.object({
+  type: z.literal("interactive_scene"), scene: slug, interaction: z.enum(["wash", "right-hand"]),
+  prompt_bn: text, hint_bn: text, voice: voiceId,
+  items: z.array(z.object({ id: slug, label_bn: text, voice: voiceId.optional() })).min(1),
+  day_four_bn: text.optional(),
+});
+const restStep = z.object({ type: z.literal("rest"), prompt_bn: text, parent_label_bn: text, story_voice: voiceId, opening_voice: voiceId });
 export const stepSchema = z.discriminatedUnion("type", [
   introStep,
   watchStep,
@@ -80,6 +92,8 @@ export const stepSchema = z.discriminatedUnion("type", [
   duaStep,
   missionStep,
   rewardStep,
+  interactiveStep,
+  restStep,
 ]);
 
 function hasRepeats(ids: readonly string[]): boolean {
@@ -94,6 +108,13 @@ export const lessonSchema = z
     age_bands: z.array(z.enum(AGE_BANDS)).min(1),
     day_order: z.number().int().min(1),
     verified: z.boolean(),
+    mode: z.enum(["daily", "meal"]).default("daily"),
+    meal_content: z.object({
+      story_bn: text, story_verified: z.boolean(),
+      entry_bn: text, limit_bn: text, reward_bn: text, back_bn: text,
+      settings_title_bn: text, settings_tip_bn: text,
+      stages: z.array(z.object({stage:z.number().int().min(1).max(3), label_bn:text, explanation_bn:text})).length(3),
+    }).optional(),
     steps: z.array(stepSchema).min(1),
   })
   .superRefine((lesson, context) => {

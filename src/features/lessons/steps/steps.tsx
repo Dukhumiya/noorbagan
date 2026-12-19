@@ -137,6 +137,7 @@ export function ChooseStep({ step, onReady }: { step: StepOf<"choose">; onReady:
 
 export function DuaStep({ step, onReady }: { step: StepOf<"dua">; onReady: () => void }) {
   const [playing, setPlaying] = useState(false);
+  const [reminder, setReminder] = useState(false);
   const alive = useRef(true);
 
   useEffect(() => {
@@ -152,22 +153,24 @@ export function DuaStep({ step, onReady }: { step: StepOf<"dua">; onReady: () =>
     setPlaying(true);
     for (let round = 0; round < DUA_REPEATS; round += 1) {
       if (!alive.current) return;
-      await audioManager.playVoice(voiceSrc(step.voice));
+      await audioManager.playVoice(voiceSrc(reminder && step.reminder ? step.reminder.voice : step.voice));
     }
     if (!alive.current) return;
     setPlaying(false);
     onReady();
   };
 
+  const content = reminder && step.reminder ? step.reminder : step;
   return (
-    <div className="flex h-full flex-col justify-center gap-5 px-5 text-center">
+    <div className="flex h-full flex-col justify-center gap-5 overflow-y-auto px-5 py-4 text-center">
       <div className="rounded-[2rem] bg-card p-6 shadow-soft">
-        <p lang="ar" dir="rtl" className="text-5xl leading-[1.8] font-bold">
-          {step.arabic}
+        <p lang="ar" dir="rtl" className={step.age_bands || step.reminder ? "text-3xl leading-[1.8] font-bold" : "text-5xl leading-[1.8] font-bold"}>
+          {content.arabic}
         </p>
-        <p className="mt-3 text-3xl font-bold">{step.pronunciation_bn}</p>
-        <p className="mt-2 text-xl text-muted-foreground">{step.meaning_bn}</p>
+        <p className="mt-3 text-3xl font-bold">{content.pronunciation_bn}</p>
+        <p className="mt-2 text-xl text-muted-foreground">{content.meaning_bn}</p>
       </div>
+      {step.reminder && <button type="button" disabled={playing} onClick={() => setReminder(!reminder)} aria-pressed={reminder} className="touch-target rounded-full bg-secondary px-5 text-xl font-bold text-secondary-foreground">{step.reminder.label_bn}</button>}
       <button
         type="button"
         onClick={() => void sayTogether()}
