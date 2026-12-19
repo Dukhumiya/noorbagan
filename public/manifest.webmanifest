@@ -1,0 +1,18 @@
+{
+  "name": "নূর বাগান",
+  "short_name": "নূর বাগান",
+  "description": "ছোটদের জন্য ছোট ছোট ইসলামি পাঠ।",
+  "lang": "bn",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f1df",
+  "theme_color": "#f8f1df",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,23 @@
+/** Scene colours. three.js materials cannot read CSS tokens, so the garden keeps its own. */
+export const PALETTE = {
+  skin: "#e9c2a0",
+  noorPanjabi: "#5aa9a3",
+  noorTrousers: "#f4efe2",
+  noorTupi: "#fbf8ef",
+  aminaDress: "#e79aa0",
+  aminaHijab: "#f6e3b8",
+  shoe: "#8a6a4f",
+  grass: "#9ccf7c",
+  grassDark: "#7fbd66",
+  hill: "#b5dc97",
+  path: "#ecd9ad",
+  pond: "#8fd0e6",
+  pondEdge: "#d9c79f",
+  trunk: "#a47850",
+  leaf: "#6fb56a",
+  leafLight: "#8fca78",
+  bush: "#7cc072",
+  rock: "#cfc6b6",
+  cloud: "#ffffff",
+  flowers: ["#f6a6b8", "#f9d46b", "#ffffff", "#f3a26d", "#c9a7ec"],
+} as const;

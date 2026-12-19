@@ -8,6 +8,7 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
   tanstackStart: {
@@ -15,4 +16,36 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  plugins: [
+    // Offline support. The worker is generated here and registered only from
+    // src/lib/pwa/register-sw.ts, which refuses dev, iframes and Lovable previews.
+    VitePWA({
+      strategies: "generateSW",
+      registerType: "autoUpdate",
+      injectRegister: null,
+      filename: "sw.js",
+      outDir: "dist/client",
+      manifest: false,
+      devOptions: { enabled: false },
+      workbox: {
+        globPatterns: ["**/*.{js,css,woff2,woff,png,svg,ico,webmanifest}"],
+        navigateFallback: null,
+        cleanupOutdatedCaches: true,
+        runtimeCaching: [
+          {
+            // Pages: fresh from the network when online, the saved copy when offline.
+            urlPattern: ({ request, url }) =>
+              request.mode === "navigate" && !url.pathname.startsWith("/~oauth"),
+            handler: "NetworkFirst",
+          },
+          {
+            // Built files have a fingerprint in their name, so a saved copy never goes stale.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/assets/"),
+            handler: "CacheFirst",
+            options: { cacheName: "nb-assets" },
+          },
+        ],
+      },
+    }),
+  ],
 });
