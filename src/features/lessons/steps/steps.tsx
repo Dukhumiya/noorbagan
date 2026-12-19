@@ -4,8 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { SceneHost } from "@/components/SceneHost";
 import { GardenItemShape } from "@/game/flat/GardenItems2D";
 import { GARDEN_ITEM_NAMES } from "@/game/garden-items";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { audioManager } from "@/lib/audio/audio-manager";
 import { toBanglaDigits } from "@/lib/bangla";
+import { tapCorrect } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 
 import { voiceSrc } from "../lesson-library";
@@ -38,7 +41,7 @@ export function WatchStep({ step, line }: { step: StepOf<"watch">; line: number 
 }
 
 const optionClass =
-  "touch-target flex w-full items-center gap-4 rounded-3xl border-4 bg-card p-4 text-left text-2xl font-bold text-card-foreground shadow-soft transition-transform active:scale-[0.98]";
+  "press touch-target flex w-full items-center gap-4 rounded-3xl border-4 bg-card p-4 text-left text-2xl font-bold text-card-foreground shadow-soft focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden";
 
 export function TapSequenceStep({
   step,
@@ -59,13 +62,14 @@ export function TapSequenceStep({
       return;
     }
     setHint(false);
+    tapCorrect();
     setDone(done + 1);
     if (done + 1 === step.items.length) onReady();
   };
 
   return (
     <div className="flex h-full flex-col justify-center gap-4 px-5">
-      <h1 className="text-center text-3xl leading-snug font-bold">{step.prompt_bn}</h1>
+      <h1 className="text-center text-heading font-bold">{step.prompt_bn}</h1>
       <ul className="flex flex-col gap-3">
         {shown.map((item) => {
           const place = step.items.findIndex((entry) => entry.id === item.id);
@@ -83,7 +87,7 @@ export function TapSequenceStep({
               >
                 <span
                   className={cn(
-                    "flex size-12 shrink-0 items-center justify-center rounded-full text-2xl",
+                    "flex size-12 shrink-0 items-center justify-center rounded-full text-2xl transition-colors duration-300",
                     tapped ? "bg-primary text-primary-foreground" : "bg-secondary",
                   )}
                   aria-hidden="true"
@@ -108,12 +112,15 @@ export function ChooseStep({ step, onReady }: { step: StepOf<"choose">; onReady:
   const pick = (id: string) => {
     audioManager.unlock();
     setPicked(id);
-    if (id === step.answer) onReady();
+    if (id === step.answer) {
+      tapCorrect();
+      onReady();
+    }
   };
 
   return (
     <div className="flex h-full flex-col justify-center gap-4 px-5">
-      <h1 className="text-center text-3xl leading-snug font-bold">{step.prompt_bn}</h1>
+      <h1 className="text-center text-heading font-bold">{step.prompt_bn}</h1>
       <ul className="flex flex-col gap-3">
         {step.options.map((option) => {
           const Picture = getPicture(option.picture);
@@ -181,7 +188,7 @@ export function DuaStep({ step, onReady }: { step: StepOf<"dua">; onReady: () =>
   const content = reminder && step.reminder ? step.reminder : step;
   return (
     <div className="flex h-full flex-col justify-center gap-5 overflow-y-auto px-5 py-4 text-center">
-      <div className="rounded-[2rem] bg-card p-6 shadow-soft">
+      <Card className="rounded-[2rem] p-6">
         <p
           lang="ar"
           dir="rtl"
@@ -195,27 +202,31 @@ export function DuaStep({ step, onReady }: { step: StepOf<"dua">; onReady: () =>
         </p>
         <p className="mt-3 text-3xl font-bold">{content.pronunciation_bn}</p>
         <p className="mt-2 text-xl text-muted-foreground">{content.meaning_bn}</p>
-      </div>
+      </Card>
       {step.reminder && (
-        <button
+        <Button
           type="button"
+          variant="soft"
+          size="child"
           disabled={playing}
           onClick={() => setReminder(!reminder)}
           aria-pressed={reminder}
-          className="touch-target rounded-full bg-secondary px-5 text-xl font-bold text-secondary-foreground"
+          className="h-auto px-5 py-3 text-xl whitespace-normal aria-pressed:bg-accent aria-pressed:text-accent-foreground"
         >
           {step.reminder.label_bn}
-        </button>
+        </Button>
       )}
-      <button
+      <Button
         type="button"
+        variant="soft"
+        size="child"
         onClick={() => void sayTogether()}
         disabled={playing}
-        className="touch-target mx-auto flex items-center justify-center gap-3 rounded-full bg-accent px-8 py-4 text-2xl font-bold text-accent-foreground shadow-soft disabled:opacity-60"
+        className="mx-auto gap-3 bg-accent text-2xl text-accent-foreground shadow-soft hover:bg-accent disabled:opacity-60"
       >
-        <Volume2 className="size-8" aria-hidden="true" />
+        <Volume2 aria-hidden="true" />
         একসাথে বলি
-      </button>
+      </Button>
     </div>
   );
 }
@@ -244,15 +255,16 @@ export function RewardStep({ step }: { step: StepOf<"reward"> }) {
         {Array.from({ length: step.stars }, (_, index) => (
           <Star
             key={index}
-            className="size-20 fill-current stroke-accent-foreground/40"
+            className="star-settle size-20 fill-current stroke-star-edge"
+            style={{ animationDelay: `${0.15 + index * 0.28}s` }}
             aria-hidden="true"
           />
         ))}
       </p>
-      <h1 className="text-4xl font-bold">খুব ভালো!</h1>
+      <h1 className="text-heading font-bold">খুব ভালো!</h1>
       <svg
         viewBox="-50 -95 100 105"
-        className="h-40 w-40 rounded-[2rem] bg-accent"
+        className="h-40 w-40 rounded-[2rem] bg-accent shadow-soft"
         role="img"
         aria-label={name}
       >

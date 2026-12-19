@@ -1,15 +1,36 @@
 import * as React from "react";
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn("rounded-xl border bg-card text-card-foreground shadow", className)}
-      {...props}
-    />
-  ),
+/**
+ * The app's one card. Tones: "raised" (default) floats on a soft shadow, "plain" sits flat
+ * with an outline, "tappable" is a raised card that presses down. `asChild` turns a link
+ * or a button into the card itself.
+ */
+const cardVariants = cva("rounded-3xl bg-card text-card-foreground", {
+  variants: {
+    tone: {
+      raised: "shadow-soft",
+      plain: "border border-border",
+      tappable:
+        "press shadow-soft cursor-pointer focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+      inset: "bg-muted",
+    },
+  },
+  defaultVariants: { tone: "raised" },
+});
+
+interface CardProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {
+  asChild?: boolean;
+}
+
+const Card = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ className, tone, asChild = false, ...props }, ref) => {
+    const Comp = asChild ? Slot : "div";
+    return <Comp ref={ref} className={cn(cardVariants({ tone }), className)} {...props} />;
+  },
 );
 Card.displayName = "Card";
 
@@ -52,4 +73,4 @@ const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
 );
 CardFooter.displayName = "CardFooter";
 
-export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent };
+export { Card, cardVariants, CardHeader, CardFooter, CardTitle, CardDescription, CardContent };

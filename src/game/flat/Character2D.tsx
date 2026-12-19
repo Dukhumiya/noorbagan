@@ -20,6 +20,7 @@ export function Character2D({ variant, pose, x, y, onTap, welcome = false }: Cha
 
   return (
     <g transform={`translate(${x} ${y}) scale(${welcome ? 0.7 : 1})`} data-pose={pose} onClick={onTap}>
+      <g className="c2d-breath">
       <g className="c2d-part c2d-body">
         <ellipse cx="-9" cy="118" rx="9" ry="5" fill="var(--c2d-shoe)" />
         <ellipse cx="9" cy="118" rx="9" ry="5" fill="var(--c2d-shoe)" />
@@ -51,6 +52,7 @@ export function Character2D({ variant, pose, x, y, onTap, welcome = false }: Cha
             <ellipse cx="0" cy="21" rx="16" ry="18" fill={skin} />
           </>
         )}
+      </g>
       </g>
     </g>
   );

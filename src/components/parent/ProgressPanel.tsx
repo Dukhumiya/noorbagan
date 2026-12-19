@@ -1,6 +1,11 @@
 import { Star } from "lucide-react";
+import { toast } from "sonner";
 
 import { ChildAvatar } from "@/components/ChildAvatar";
+import { FriendlyState } from "@/components/FriendlyState";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { getLesson, hasMission } from "@/features/lessons/lesson-library";
 import { toBanglaDigits } from "@/lib/bangla";
 import { useFamily } from "@/lib/family/use-family";
@@ -12,16 +17,56 @@ export function ProgressPanel() {
   const { children } = useFamily();
   const rows = useProgress();
 
-  if (children.length === 0) return null;
+  const pending = (rows ?? []).filter((row) => {
+    const lesson = getLesson(row.lessonId);
+    return (
+      children.some((child) => child.id === row.childId) &&
+      lesson !== undefined &&
+      hasMission(lesson) &&
+      !row.missionConfirmed
+    );
+  }).length;
+  const anyFinished = (rows ?? []).some((row) =>
+    children.some((child) => child.id === row.childId),
+  );
+
+  const confirm = async (childId: string, lessonId: string) => {
+    await confirmMission(childId, lessonId);
+    toast("Mission নিশ্চিত হয়েছে");
+  };
 
   return (
-    <section className="rounded-3xl bg-card p-5 shadow-soft" aria-labelledby="progress-heading">
-      <h2 id="progress-heading" className="text-2xl font-bold">
+    <Card asChild className="p-5">
+      <section aria-labelledby="progress-heading">
+      <h2 id="progress-heading" className="text-title font-bold">
         অগ্রগতি
       </h2>
-      <p className="mt-1 text-base text-muted-foreground">
+      <p className="mt-1 text-note text-muted-foreground">
         শেষ করা পাঠ, তারা, এবং যে mission আপনার নিশ্চিত করা বাকি।
       </p>
+
+      {children.length === 0 && (
+        <FriendlyState
+          className="mt-5"
+          tone="sun"
+          title="এখানে অগ্রগতি দেখা যাবে"
+          note="শিশু যোগ করার পর তার শেষ করা পাঠ ও তারা এখানে আসবে।"
+        />
+      )}
+      {children.length > 0 && rows === undefined && (
+        <div className="mt-4 flex flex-col gap-3" data-testid="progress-loading">
+          <Skeleton className="h-16 w-full" />
+          <Skeleton className="h-16 w-full" />
+        </div>
+      )}
+      {children.length > 0 && anyFinished && pending === 0 && (
+        <p
+          className="mt-4 rounded-2xl bg-accent/60 px-4 py-3 text-note text-accent-foreground"
+          data-testid="no-pending-missions"
+        >
+          নিশ্চিত করার মতো কোনো mission বাকি নেই। সব ঠিক আছে।
+        </p>
+      )}
 
       <ul className="mt-4 flex flex-col gap-4">
         {children.map((child) => {
@@ -36,7 +81,9 @@ export function ProgressPanel() {
               </div>
 
               {finished.length === 0 ? (
-                <p className="mt-2 text-base text-muted-foreground">এখনো কোনো পাঠ শেষ হয়নি।</p>
+                <p className="mt-2 text-note text-muted-foreground">
+                  এখনো কোনো পাঠ শেষ হয়নি। প্রথম পাঠের পর এখানে তারা দেখা যাবে।
+                </p>
               ) : (
                 <ul className="mt-2 flex flex-col gap-2">
                   {finished.map((row) => {
@@ -54,7 +101,11 @@ export function ProgressPanel() {
                             aria-label={`${toBanglaDigits(row.stars)}টি তারা`}
                           >
                             {Array.from({ length: row.stars }, (_, index) => (
-                              <Star key={index} className="size-5 fill-star" aria-hidden="true" />
+                              <Star
+                                key={index}
+                                className="size-5 fill-star text-star-edge"
+                                aria-hidden="true"
+                              />
                             ))}
                           </span>
                         </div>
@@ -66,13 +117,14 @@ export function ProgressPanel() {
                             <span className="min-w-0 text-base text-muted-foreground">
                               Mission বাকি: শিশু কাজটি সত্যি করেছে?
                             </span>
-                            <button
+                            <Button
                               type="button"
-                              onClick={() => void confirmMission(child.id, row.lessonId)}
-                              className="touch-target shrink-0 rounded-full bg-primary px-5 text-lg font-bold text-primary-foreground"
+                              size="parent"
+                              onClick={() => void confirm(child.id, row.lessonId)}
+                              className="touch-target shrink-0 px-5 text-lg"
                             >
                               নিশ্চিত করুন
-                            </button>
+                            </Button>
                           </div>
                         )}
                       </li>
@@ -84,6 +136,7 @@ export function ProgressPanel() {
           );
         })}
       </ul>
-    </section>
+      </section>
+    </Card>
   );
 }

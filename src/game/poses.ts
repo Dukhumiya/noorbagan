@@ -23,6 +23,12 @@ export interface Joints {
   headTilt: number;
   /** Height above the ground, in scene units. */
   hop: number;
+  /** Breathing, from -1 (out) to 1 (in). */
+  breath: number;
+  /** The head turning to look around; 0 looks straight ahead. */
+  headTurn: number;
+  /** Weight resting on the left (-1) or the right (1) foot. */
+  weight: number;
 }
 
 const REST: Joints = {
@@ -36,23 +42,44 @@ const REST: Joints = {
   sway: 0,
   headTilt: 0,
   hop: 0,
+  breath: 0,
+  headTurn: 0,
+  weight: 0,
 };
+
+const smooth = (edge0: number, edge1: number, x: number) => {
+  const k = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+  return k * k * (3 - 2 * k);
+};
+
+/** Mostly looks ahead; now and then turns slowly to one side, rests there, and comes back. */
+export function lookAround(t: number): number {
+  const wave = Math.sin(t * 0.29);
+  return Math.sign(wave) * smooth(0.55, 0.92, Math.abs(wave)) * 0.34;
+}
 
 /** Where every joint should be for a pose at time `t` (seconds). */
 export function poseTargets(pose: PoseName, t: number): Joints {
-  const breath = Math.sin(t * 1.6) * 0.03;
+  // Every pose breathes; only the idle pose shifts its weight and looks around.
+  const breath = Math.sin(t * 1.45);
+  const weight = Math.sin(t * 0.37);
+  const turn = lookAround(t);
   switch (pose) {
     case "idle":
       return {
         ...REST,
-        armLRaise: REST.armLRaise + breath,
-        armRRaise: REST.armRRaise + breath,
-        sway: Math.sin(t * 1.1) * 0.035,
-        headTilt: Math.sin(t * 0.7) * 0.05,
+        armLRaise: REST.armLRaise + breath * 0.03,
+        armRRaise: REST.armRRaise + breath * 0.03,
+        sway: weight * 0.035,
+        headTilt: Math.sin(t * 0.7) * 0.03 + turn * 0.12,
+        breath,
+        headTurn: turn,
+        weight,
       };
     case "wave":
       return {
         ...REST,
+        breath,
         armRRaise: 2.15,
         elbowR: 0.55 + Math.sin(t * 9) * 0.45,
         sway: -0.05,
@@ -61,6 +88,7 @@ export function poseTargets(pose: PoseName, t: number): Joints {
     case "happy":
       return {
         ...REST,
+        breath,
         armLRaise: 2.5,
         armRRaise: 2.5,
         elbowL: 0.25,
@@ -70,6 +98,7 @@ export function poseTargets(pose: PoseName, t: number): Joints {
     case "thinking":
       return {
         ...REST,
+        breath,
         armRRaise: 0.55,
         armRForward: 1.15,
         elbowR: 2.1,
@@ -79,6 +108,7 @@ export function poseTargets(pose: PoseName, t: number): Joints {
     case "encouraging":
       return {
         ...REST,
+        breath,
         armLRaise: 0.95,
         armRRaise: 0.95,
         armLForward: 0.55,

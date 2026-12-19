@@ -1,7 +1,48 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
-import { Color, Object3D, type InstancedMesh } from "three";
+import { useFrame } from "@react-three/fiber";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import {
+  Color,
+  DoubleSide,
+  MeshLambertMaterial,
+  Object3D,
+  type Group,
+  type InstancedMesh,
+  type Mesh,
+  type MeshBasicMaterial,
+} from "three";
 
-import { PALETTE } from "../palette";
+import { ITEM_PALETTE, PALETTE } from "../palette";
+
+/** Shared clock for everything that sways; one number the graphics card reads. */
+type SwayClock = { value: number };
+
+/**
+ * A plain garden material whose instances lean gently from side to side.
+ * The sway runs inside the graphics card, so many flowers cost nothing extra each frame.
+ */
+function swayMaterial(
+  key: string,
+  clock: SwayClock,
+  amount: number,
+  /** How far up the shape a point is, 0 at the root and 1 at the tip. */
+  lift: string,
+  color?: string,
+): MeshLambertMaterial {
+  const material = new MeshLambertMaterial({ flatShading: true, ...(color ? { color } : {}) });
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms["uSway"] = clock;
+    shader.vertexShader = `uniform float uSway;\n${shader.vertexShader}`.replace(
+      "#include <begin_vertex>",
+      `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+        float swayPhase = instanceMatrix[3].x * 2.1 + instanceMatrix[3].z * 1.7;
+        transformed.x += sin(uSway * 1.2 + swayPhase) * ${amount.toFixed(4)} * ${lift};
+      #endif`,
+    );
+  };
+  material.customProgramCacheKey = () => key;
+  return material;
+}
 
 /** Small seeded random source, so the garden looks the same on every visit. */
 function seeded(seed: number): () => number {
@@ -34,21 +75,32 @@ const TREES: { position: [number, number]; scale: number }[] = [
   { position: [4.4, -4.6], scale: 1.2 },
 ];
 
-function Tree({ position, scale }: { position: [number, number]; scale: number }) {
+function Tree({
+  position,
+  scale,
+  crown,
+}: {
+  position: [number, number];
+  scale: number;
+  crown: (group: Group | null) => void;
+}) {
   return (
     <group position={[position[0], 0, position[1]]} scale={scale}>
       <mesh position={[0, 0.45, 0]}>
         <cylinderGeometry args={[0.1, 0.15, 0.9, 7]} />
         <meshLambertMaterial color={PALETTE.trunk} flatShading />
       </mesh>
-      <mesh position={[0, 1.25, 0]}>
-        <icosahedronGeometry args={[0.7, 1]} />
-        <meshLambertMaterial color={PALETTE.leaf} flatShading />
-      </mesh>
-      <mesh position={[0.3, 1.75, 0.1]}>
-        <icosahedronGeometry args={[0.45, 1]} />
-        <meshLambertMaterial color={PALETTE.leafLight} flatShading />
-      </mesh>
+      {/* The crown turns around the top of the trunk, so the whole canopy sways as one. */}
+      <group ref={crown} position={[0, 0.9, 0]}>
+        <mesh position={[0, 0.35, 0]}>
+          <icosahedronGeometry args={[0.7, 1]} />
+          <meshLambertMaterial color={PALETTE.leaf} flatShading />
+        </mesh>
+        <mesh position={[0.3, 0.85, 0.1]}>
+          <icosahedronGeometry args={[0.45, 1]} />
+          <meshLambertMaterial color={PALETTE.leafLight} flatShading />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -56,9 +108,21 @@ function Tree({ position, scale }: { position: [number, number]; scale: number }
 const FLOWER_COUNT = 46;
 const TUFT_COUNT = 90;
 
-function Flowers() {
+function Flowers({ clock }: { clock: SwayClock }) {
   const heads = useRef<InstancedMesh>(null);
   const stems = useRef<InstancedMesh>(null);
+  const headMaterial = useMemo(() => swayMaterial("sway-head", clock, 0.022, "1.0"), [clock]);
+  const stemMaterial = useMemo(
+    () => swayMaterial("sway-stem", clock, 0.022, "(position.y + 0.5)", PALETTE.grassDark),
+    [clock],
+  );
+  useEffect(
+    () => () => {
+      headMaterial.dispose();
+      stemMaterial.dispose();
+    },
+    [headMaterial, stemMaterial],
+  );
 
   const spots = useMemo(() => {
     const random = seeded(7);
@@ -97,20 +161,31 @@ function Flowers() {
 
   return (
     <>
-      <instancedMesh ref={heads} args={[undefined, undefined, FLOWER_COUNT]} frustumCulled={false}>
+      <instancedMesh
+        ref={heads}
+        args={[undefined, headMaterial, FLOWER_COUNT]}
+        frustumCulled={false}
+      >
         <icosahedronGeometry args={[0.065, 0]} />
-        <meshLambertMaterial flatShading />
       </instancedMesh>
-      <instancedMesh ref={stems} args={[undefined, undefined, FLOWER_COUNT]} frustumCulled={false}>
+      <instancedMesh
+        ref={stems}
+        args={[undefined, stemMaterial, FLOWER_COUNT]}
+        frustumCulled={false}
+      >
         <cylinderGeometry args={[0.012, 0.012, 1, 4]} />
-        <meshLambertMaterial color={PALETTE.grassDark} />
       </instancedMesh>
     </>
   );
 }
 
-function GrassTufts() {
+function GrassTufts({ clock }: { clock: SwayClock }) {
   const tufts = useRef<InstancedMesh>(null);
+  const material = useMemo(
+    () => swayMaterial("sway-tuft", clock, 0.018, "(position.y / 0.14 + 0.5)", PALETTE.grassDark),
+    [clock],
+  );
+  useEffect(() => () => material.dispose(), [material]);
 
   useLayoutEffect(() => {
     const random = seeded(21);
@@ -132,15 +207,87 @@ function GrassTufts() {
   }, []);
 
   return (
-    <instancedMesh ref={tufts} args={[undefined, undefined, TUFT_COUNT]} frustumCulled={false}>
+    <instancedMesh ref={tufts} args={[undefined, material, TUFT_COUNT]} frustumCulled={false}>
       <coneGeometry args={[0.07, 0.14, 4]} />
-      <meshLambertMaterial color={PALETTE.grassDark} flatShading />
     </instancedMesh>
   );
 }
 
+const BIRDS = [
+  { x: 0, y: 0, z: 0, beat: 0 },
+  { x: -1.3, y: 0.45, z: -0.8, beat: 1.4 },
+  { x: -2.4, y: -0.25, z: 0.6, beat: 2.6 },
+] as const;
+const RIPPLES = [0, 1, 2] as const;
+const BUSHES = [
+  [-2.2, -1.2, 0.42],
+  [3.2, 0.4, 0.36],
+  [-3.3, 1.0, 0.4],
+  [1.5, -4.6, 0.46],
+] as const;
+
+// Feel of the living garden. Everything is slow: nothing flashes or loops quickly.
+const CROWN_SWAY = 0.03;
+const BUSH_SWAY = 0.022;
+const BIRD_SPEED = 0.35;
+const BIRD_LAP = 26;
+const WING_BEAT = 3;
+const RIPPLE_SPEED = 0.15;
+
+interface GardenProps {
+  /** Reduce motion: nothing sways, the birds rest and the pond is still. */
+  still?: boolean;
+  /** Cloud colour for this hour. */
+  cloud?: string;
+  /** 0 by day, 1 at night; the birds are away at night. */
+  night?: number;
+}
+
 /** The low-poly garden: grass, a path, trees, flowers, a small pond and far hills. */
-export function Garden() {
+export function Garden({ still = false, cloud = PALETTE.cloud, night = 0 }: GardenProps) {
+  const clock = useMemo<SwayClock>(() => ({ value: 0 }), []);
+  const crowns = useRef<(Group | null)[]>([]);
+  const bushes = useRef<(Mesh | null)[]>([]);
+  const flock = useRef<Group>(null);
+  const wings = useRef<(Group | null)[]>([]);
+  const ripples = useRef<(Mesh | null)[]>([]);
+
+  // One stepper moves everything that lives in the garden.
+  useFrame((state) => {
+    const t = still ? 0 : state.clock.elapsedTime;
+    clock.value = t;
+    crowns.current.forEach((crown, index) => {
+      if (!crown) return;
+      crown.rotation.z = Math.sin(t * 0.7 + index * 1.3) * CROWN_SWAY;
+      crown.rotation.x = Math.sin(t * 0.5 + index) * CROWN_SWAY * 0.6;
+    });
+    bushes.current.forEach((bush, index) => {
+      if (bush) bush.rotation.z = Math.sin(t * 0.9 + index * 2) * BUSH_SWAY;
+    });
+    if (flock.current) {
+      flock.current.visible = !still && night < 0.5;
+      flock.current.position.set(
+        -6.5 + ((t * BIRD_SPEED) % BIRD_LAP),
+        5 + Math.sin(t * 0.4) * 0.25,
+        -9,
+      );
+    }
+    wings.current.forEach((wing, index) => {
+      if (!wing) return;
+      const bird = BIRDS[Math.floor(index / 2)];
+      const side = index % 2 === 0 ? 1 : -1;
+      wing.rotation.x = side * Math.sin(t * WING_BEAT + (bird?.beat ?? 0)) * 0.55;
+    });
+    ripples.current.forEach((ring, index) => {
+      if (!ring) return;
+      // Each ring widens from the middle of the pond and fades as it goes.
+      const life = still ? (index + 1) / 4 : (t * RIPPLE_SPEED + index / RIPPLES.length) % 1;
+      ring.scale.setScalar(1 + life * 4.2);
+      (ring.material as MeshBasicMaterial).opacity =
+        0.5 * (1 - life) * Math.min(1, life * 6) * (1 - night * 0.5);
+    });
+  });
+
   return (
     <group>
       {/* Ground */}
@@ -194,20 +341,74 @@ export function Garden() {
         </mesh>
       ))}
 
-      {TREES.map((tree) => (
-        <Tree key={tree.position.join(",")} {...tree} />
+      {/* Slow rings on the pond */}
+      {RIPPLES.map((ring) => (
+        <mesh
+          key={ring}
+          ref={(mesh) => {
+            ripples.current[ring] = mesh;
+          }}
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[POND[0], 0.02, POND[1]]}
+        >
+          <ringGeometry args={[0.17, 0.21, 24]} />
+          <meshBasicMaterial
+            color="#ffffff"
+            transparent
+            opacity={0}
+            depthWrite={false}
+            polygonOffset
+            polygonOffsetFactor={-3}
+            polygonOffsetUnits={-3}
+          />
+        </mesh>
       ))}
 
+      {TREES.map((tree, index) => (
+        <Tree
+          key={tree.position.join(",")}
+          {...tree}
+          crown={(group) => {
+            crowns.current[index] = group;
+          }}
+        />
+      ))}
+
+      {/* Three small birds cross the sky slowly. Plain shapes: no faces. */}
+      <group ref={flock} scale={1.5}>
+        {BIRDS.map((bird, index) => (
+          <group key={bird.beat} position={[bird.x, bird.y, bird.z]}>
+            <mesh rotation={[0, 0, -Math.PI / 2]}>
+              <coneGeometry args={[0.06, 0.26, 5]} />
+              <meshLambertMaterial color={ITEM_PALETTE.bird} flatShading />
+            </mesh>
+            {([1, -1] as const).map((side, wing) => (
+              <group
+                key={side}
+                ref={(group) => {
+                  wings.current[index * 2 + wing] = group;
+                }}
+              >
+                <mesh position={[0, 0, side * 0.13]} rotation={[-Math.PI / 2, 0, 0]}>
+                  <planeGeometry args={[0.14, 0.26]} />
+                  <meshLambertMaterial color={ITEM_PALETTE.birdWing} side={DoubleSide} />
+                </mesh>
+              </group>
+            ))}
+          </group>
+        ))}
+      </group>
+
       {/* Bushes and stones */}
-      {(
-        [
-          [-2.2, -1.2, 0.42],
-          [3.2, 0.4, 0.36],
-          [-3.3, 1.0, 0.4],
-          [1.5, -4.6, 0.46],
-        ] as const
-      ).map(([x, z, size]) => (
-        <mesh key={`${x}${z}`} position={[x, size * 0.55, z]} scale={[1.25, 0.8, 1]}>
+      {BUSHES.map(([x, z, size], index) => (
+        <mesh
+          key={`${x}${z}`}
+          ref={(mesh) => {
+            bushes.current[index] = mesh;
+          }}
+          position={[x, size * 0.55, z]}
+          scale={[1.25, 0.8, 1]}
+        >
           <icosahedronGeometry args={[size, 1]} />
           <meshLambertMaterial color={PALETTE.bush} flatShading />
         </mesh>
@@ -235,12 +436,12 @@ export function Garden() {
       ).map(([x, y, z, size]) => (
         <mesh key={x} position={[x, y, z]} scale={[size * 1.8, size * 0.55, size]}>
           <sphereGeometry args={[1, 10, 6]} />
-          <meshBasicMaterial color={PALETTE.cloud} />
+          <meshBasicMaterial color={cloud} />
         </mesh>
       ))}
 
-      <Flowers />
-      <GrassTufts />
+      <Flowers clock={clock} />
+      <GrassTufts clock={clock} />
     </group>
   );
 }

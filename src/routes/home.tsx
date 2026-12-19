@@ -1,10 +1,16 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
-import { Lock, RotateCcw, Sprout, X, Utensils } from "lucide-react";
+import { Lock, RotateCcw, Sprout, Utensils } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { ChildAvatar } from "@/components/ChildAvatar";
+import { OfflineBanner } from "@/components/OfflineBanner";
 import { PhoneScreen } from "@/components/PhoneScreen";
 import { SceneHost } from "@/components/SceneHost";
+import { SkyBackdrop } from "@/components/SkyBackdrop";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   ACTIVE_GAMES,
   allLessons,
@@ -22,6 +28,7 @@ import { useFamily } from "@/lib/family/use-family";
 import { useMeals } from "@/lib/progress/meal-store";
 import { mealEntry, mealEligible, mealStars, mealTrees } from "@/lib/progress/meal-rules";
 import { useProgress } from "@/lib/progress/use-progress";
+import { skyStyle, useSky } from "@/lib/use-sky";
 
 export const Route = createFileRoute("/home")({
   // The garden is 3D, which only the browser can draw.
@@ -47,6 +54,7 @@ function ChildHome() {
   const [noorPose, playNoor] = useTransientPose("idle");
   const [aminaPose, playAmina] = useTransientPose("idle");
   const [replayOpen, setReplayOpen] = useState(false);
+  const sky = useSky();
   const { children } = useFamily();
   const activeChild = children.find((child) => child.id === getActiveChildId());
   const allRows = useProgress();
@@ -80,8 +88,7 @@ function ChildHome() {
     .map((row) => getLesson(row.lessonId))
     .filter((lesson): lesson is Lesson => lesson !== undefined);
 
-  const cardClass =
-    "touch-target flex w-full items-center gap-4 rounded-[2rem] bg-card p-4 text-left text-card-foreground shadow-soft";
+  const cardClass = "touch-target flex w-full items-center gap-4 rounded-[2rem] p-4 text-left";
   const cardBody = (title: string, note: string) => (
     <>
       <span className="flex size-20 shrink-0 items-center justify-center rounded-3xl bg-accent text-accent-foreground">
@@ -95,10 +102,11 @@ function ChildHome() {
   );
 
   return (
-    <PhoneScreen className="bg-sky">
+    <PhoneScreen className="bg-sky" style={skyStyle(sky)}>
+      <SkyBackdrop sky={sky} />
       {treeCount > 0 && (
         <p
-          className="absolute top-24 right-4 z-10 rounded-full bg-card/80 px-4 py-2 text-lg font-bold"
+          className="absolute top-24 right-4 z-10 rounded-full bg-card/95 px-4 py-2 text-lg font-bold shadow-rest"
           data-testid="meal-trees"
         >
           {mealContent?.garden_count_bn} {new Intl.NumberFormat("bn").format(treeCount)}
@@ -115,6 +123,8 @@ function ChildHome() {
           noorPose={noorPose}
           aminaPose={aminaPose}
           items={items}
+          sky={sky}
+          paused={replayOpen}
           onTapNoor={() => playNoor("wave")}
           onTapAmina={() => playAmina("wave")}
         />
@@ -123,109 +133,112 @@ function ChildHome() {
       <Link
         to="/profiles"
         aria-label={activeChild ? `${activeChild.nickname} — অন্য কেউ?` : "তুমি কে?"}
-        className="touch-target absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex items-center gap-2 rounded-full bg-card/70 py-1 pr-4 pl-1"
+        className="press touch-target absolute top-[max(1rem,env(safe-area-inset-top))] left-4 flex items-center gap-2 rounded-full bg-card/90 py-1 pr-4 pl-1 shadow-rest focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden"
       >
         <ChildAvatar color={activeChild?.color ?? "leaf"} className="size-14" />
         <span className="max-w-32 truncate text-xl font-bold">{activeChild?.nickname ?? ""}</span>
       </Link>
 
-      <Link
-        to="/parent"
-        aria-label="অভিভাবক"
-        className="touch-target absolute top-[max(1rem,env(safe-area-inset-top))] right-4 flex size-16 items-center justify-center rounded-full bg-card/60 text-muted-foreground"
+      <Button
+        asChild
+        variant="soft"
+        size="round"
+        className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 bg-card/90 text-muted-foreground"
       >
-        <Lock className="size-6" aria-hidden="true" />
-      </Link>
+        <Link to="/parent" aria-label="অভিভাবক">
+          <Lock aria-hidden="true" />
+        </Link>
+      </Button>
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-end gap-3 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <OfflineBanner className="self-stretch" />
         {finishedLessons.length > 0 && (
-          <button
+          <Button
             type="button"
+            variant="soft"
+            size="child"
             onClick={() => setReplayOpen(true)}
-            className="touch-target flex items-center gap-2 rounded-full bg-card/85 px-5 text-xl font-bold text-card-foreground shadow-soft"
+            className="bg-card/95 px-5 py-0 text-xl text-card-foreground [&_svg]:size-6"
           >
-            <RotateCcw className="size-6" aria-hidden="true" />
+            <RotateCcw aria-hidden="true" />
             আগের পাঠ
-          </button>
+          </Button>
         )}
 
         {activeChild &&
           mealEligible(activeChild.ageBand) &&
           (entry?.kind === "limit" ? (
-            <div className={cardClass} data-testid="meal-entry">
+            <Card className={cardClass} data-testid="meal-entry">
               <Utensils className="size-12 shrink-0 text-primary" aria-hidden="true" />
               <span className="text-2xl font-bold">{mealContent?.limit_bn}</span>
-            </div>
+            </Card>
           ) : (
-            <Link
-              to="/meal"
-              onClick={() => audioManager.unlock()}
-              data-testid="meal-entry"
-              className={`${cardClass} transition-transform active:scale-[0.98]`}
-            >
-              <span className="flex size-20 shrink-0 items-center justify-center rounded-full bg-accent">
-                <svg viewBox="60 165 240 175" className="size-20" aria-hidden="true">
-                  <PlateDrawing />
-                </svg>
-              </span>
-              <span className="text-3xl font-bold">{mealContent?.entry_bn}</span>
-            </Link>
+            <Card asChild tone="tappable" className={cardClass}>
+              <Link to="/meal" onClick={() => audioManager.unlock()} data-testid="meal-entry">
+                <span className="flex size-20 shrink-0 items-center justify-center rounded-full bg-accent">
+                  <svg viewBox="60 165 240 175" className="size-20" aria-hidden="true">
+                    <PlateDrawing />
+                  </svg>
+                </span>
+                <span className="text-3xl font-bold">{mealContent?.entry_bn}</span>
+              </Link>
+            </Card>
           ))}
-        {today?.kind === "lesson" ? (
-          <Link
-            to="/lesson/$lessonId"
-            params={{ lessonId: today.lesson.id }}
-            onClick={() => audioManager.unlock()}
-            data-testid="today-card"
-            className={`${cardClass} transition-transform active:scale-[0.98]`}
-          >
-            {cardBody("আজকের পাঠ", `আজ চলো আমরা ${today.lesson.title_bn}`)}
-          </Link>
+        {today === undefined ? (
+          <Card className={cardClass} data-testid="today-loading">
+            <Skeleton className="size-20 shrink-0" />
+            <span className="flex min-w-0 flex-1 flex-col gap-3">
+              <Skeleton className="h-8 w-40 max-w-full" />
+              <Skeleton className="h-6 w-56 max-w-full" />
+            </span>
+          </Card>
+        ) : today.kind === "lesson" ? (
+          <Card asChild tone="tappable" className={cardClass}>
+            <Link
+              to="/lesson/$lessonId"
+              params={{ lessonId: today.lesson.id }}
+              onClick={() => audioManager.unlock()}
+              data-testid="today-card"
+            >
+              {cardBody("আজকের পাঠ", `আজ চলো আমরা ${today.lesson.title_bn}`)}
+            </Link>
+          </Card>
         ) : (
-          <div data-testid="today-card" className={cardClass}>
-            {today?.kind === "done"
+          <Card data-testid="today-card" className={cardClass}>
+            {today.kind === "done"
               ? cardBody("আজকের পাঠ শেষ", "আবার কাল দেখা হবে, ইনশাআল্লাহ।")
-              : cardBody("আজকের পাঠ", today?.kind === "none" ? "নতুন পাঠ শীঘ্রই আসছে" : "")}
-          </div>
+              : cardBody("আজকের পাঠ", "নতুন পাঠ শীঘ্রই আসছে")}
+          </Card>
         )}
       </div>
 
-      {replayOpen && (
-        <div
-          role="dialog"
-          aria-labelledby="replay-title"
-          className="absolute inset-0 z-20 flex flex-col gap-4 overflow-y-auto bg-background px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]"
-        >
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-            <h1 id="replay-title" className="min-w-0 text-4xl font-bold">
-              আগের পাঠ
-            </h1>
-            <button
-              type="button"
-              aria-label="বন্ধ করি"
-              onClick={() => setReplayOpen(false)}
-              className="touch-target flex size-16 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
-            >
-              <X className="size-7" aria-hidden="true" />
-            </button>
-          </div>
-          <ul className="flex flex-col gap-3">
+      <Sheet open={replayOpen} onOpenChange={setReplayOpen}>
+        <SheetContent side="bottom" aria-describedby={undefined}>
+          <SheetHeader>
+            <SheetTitle>আগের পাঠ</SheetTitle>
+          </SheetHeader>
+          <ul className="flex flex-col gap-3 pt-2">
             {finishedLessons.map((lesson) => (
               <li key={lesson.id}>
-                <Link
-                  to="/lesson/$lessonId"
-                  params={{ lessonId: lesson.id }}
-                  onClick={() => audioManager.unlock()}
-                  className="touch-target flex items-center gap-3 rounded-3xl bg-card p-4 text-2xl font-bold text-card-foreground shadow-soft"
+                <Card
+                  asChild
+                  tone="tappable"
+                  className="touch-target flex items-center gap-3 p-4 text-2xl font-bold"
                 >
-                  <RotateCcw className="size-7 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  <span className="min-w-0">{lesson.title_bn}</span>
-                </Link>
+                  <Link
+                    to="/lesson/$lessonId"
+                    params={{ lessonId: lesson.id }}
+                    onClick={() => audioManager.unlock()}
+                  >
+                    <RotateCcw className="size-7 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    <span className="min-w-0">{lesson.title_bn}</span>
+                  </Link>
+                </Card>
               </li>
             ))}
           </ul>
-        </div>
-      )}
+        </SheetContent>
+      </Sheet>
     </PhoneScreen>
   );
 }

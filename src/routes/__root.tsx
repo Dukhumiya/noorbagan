@@ -10,6 +10,9 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { FriendlyState } from "../components/FriendlyState";
+import { Button } from "../components/ui/button";
+import { Toaster } from "../components/ui/sonner";
 import appCss from "../styles.css?url";
 import { startSession } from "../lib/auth/session-store";
 import { loadFamily, refreshFamily } from "../lib/family/family-store";
@@ -18,23 +21,17 @@ import { requestProgressSync, startProgressSync } from "../lib/progress/progress
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">পাতাটি পাওয়া যায়নি</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          এই পাতাটি নেই। চলো বাগানে ফিরে যাই।
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            বাগানে ফিরি
-          </Link>
-        </div>
-      </div>
-    </div>
+    <main className="screen-enter motion-fade mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center bg-paper px-6">
+      <FriendlyState
+        title="এই পাতাটি নেই"
+        note="পথ হারিয়ে গেছে। চলো বাগানে ফিরে যাই।"
+        className="gap-4 [&>p:first-of-type]:text-heading"
+      >
+        <Button asChild size="child" className="mt-2 text-2xl">
+          <Link to="/">বাগানে ফিরি</Link>
+        </Button>
+      </FriendlyState>
+    </main>
   );
 }
 
@@ -46,33 +43,29 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          পাতাটি খোলা যায়নি
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          একটু সমস্যা হয়েছে। আবার চেষ্টা করি।
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            আবার চেষ্টা করি
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            বাগানে ফিরি
-          </a>
-        </div>
-      </div>
-    </div>
+    <main className="screen-enter motion-fade mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center bg-paper px-6">
+      <FriendlyState
+        tone="sun"
+        title="পাতাটি খোলা যায়নি"
+        note="একটু সমস্যা হয়েছে। ভয় নেই, আবার চেষ্টা করি।"
+        className="gap-4 [&>p:first-of-type]:text-heading"
+      >
+        <Button
+          type="button"
+          size="child"
+          className="mt-2 text-2xl"
+          onClick={() => {
+            router.invalidate();
+            reset();
+          }}
+        >
+          আবার চেষ্টা করি
+        </Button>
+        <Button asChild variant="soft" size="child" className="text-xl">
+          <a href="/">বাগানে ফিরি</a>
+        </Button>
+      </FriendlyState>
+    </main>
   );
 }
 
@@ -117,6 +110,17 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        {/* The opening screen: plain HTML and CSS, so it shows before the app has loaded. */}
+        <div className="splash" aria-hidden="true" data-testid="splash">
+          <img
+            src="/icon-192.png"
+            alt=""
+            width={120}
+            height={120}
+            className="rounded-[1.9rem] shadow-soft"
+          />
+          <p className="text-heading font-bold">নূর বাগান</p>
+        </div>
         {children}
         <Scripts />
       </body>
@@ -130,6 +134,7 @@ function RootComponent() {
   // Offline support: registered from one guarded place, and never in previews.
   useEffect(() => {
     void import("../lib/pwa/register-sw").then((module) => module.registerServiceWorker());
+    void import("../lib/pwa/install").then((module) => module.listenForInstallOffer());
   }, []);
 
   // The family and its progress live on the device; Supabase is contacted only when a
@@ -147,6 +152,8 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      {/* Short confirmations, used in the Parent Area only. */}
+      <Toaster />
     </QueryClientProvider>
   );
 }

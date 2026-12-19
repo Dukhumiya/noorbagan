@@ -7,7 +7,10 @@ import { familyStore, loadFamily } from "@/lib/family/family-store";
 import { useMealSetting } from "@/lib/family/meal-settings";
 import { completeMeal, getMeals, startMeal, updateMealStep } from "@/lib/progress/meal-store";
 import { mealEligible, mealPlayDay, type MealSession } from "@/lib/progress/meal-rules";
+import { FriendlyState } from "@/components/FriendlyState";
 import { PhoneScreen } from "@/components/PhoneScreen";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/meal")({
   ssr: false,
@@ -71,22 +74,27 @@ function MealRoute() {
   if (!source || !child) return null;
   if (!loaded || stage === undefined)
     return (
-      <PhoneScreen>
-        <p className="p-6 text-2xl">একটু অপেক্ষা করি…</p>
+      <PhoneScreen className="flex flex-col gap-5 bg-paper px-5 pt-[max(2rem,env(safe-area-inset-top))]">
+        <p className="sr-only" role="status">
+          একটু অপেক্ষা করি…
+        </p>
+        <Skeleton className="mx-auto h-10 w-56" />
+        <Skeleton className="min-h-0 flex-1 rounded-[2rem]" />
+        <Skeleton className="mb-8 h-20 w-full rounded-full" />
       </PhoneScreen>
     );
   if (!session)
     return (
-      <PhoneScreen className="flex flex-col items-center justify-center gap-6 px-6">
-        <p className="text-center text-3xl">
-          {error ? "আবার চেষ্টা করি" : source.meal_content?.limit_bn}
-        </p>
-        <Link
-          to="/home"
-          className="touch-target rounded-full bg-primary px-8 py-4 text-2xl font-bold text-primary-foreground"
+      <PhoneScreen className="flex flex-col items-center justify-center bg-paper px-6">
+        <FriendlyState
+          tone="sun"
+          title={error ? "আবার চেষ্টা করি" : (source.meal_content?.limit_bn ?? "")}
+          className="gap-5 [&>p]:text-heading"
         >
-          {source.meal_content?.back_bn}
-        </Link>
+          <Button asChild size="child" className="text-2xl">
+            <Link to="/home">{source.meal_content?.back_bn}</Link>
+          </Button>
+        </FriendlyState>
       </PhoneScreen>
     );
   const lesson = {

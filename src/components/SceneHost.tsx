@@ -41,6 +41,7 @@ export function SceneHost(props: GardenSceneProps) {
       noorPose={props.noorPose}
       aminaPose={props.aminaPose}
       items={props.items ?? []}
+      night={props.sky?.night ?? 0}
       {...(props.onTapNoor ? { onTapNoor: props.onTapNoor } : {})}
       {...(props.onTapAmina ? { onTapAmina: props.onTapAmina } : {})}
     />

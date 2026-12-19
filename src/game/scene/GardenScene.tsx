@@ -1,6 +1,9 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 
+import { DAY_SKY, type SkyState } from "@/lib/time-of-day";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+
 import type { GardenPlacement } from "../garden-items";
 import type { PoseName } from "../poses";
 import { Character } from "./Character";
@@ -16,6 +19,37 @@ export interface GardenSceneProps {
   onTapAmina?: () => void;
   /** Rewards the child has earned; they stand in the garden for good. */
   items?: readonly GardenPlacement[];
+  /** The hour's light. Lessons leave this out and get steady daylight. */
+  sky?: SkyState;
+  /** True while something covers the garden; it stops drawing until it is seen again. */
+  paused?: boolean;
+}
+
+/**
+ * True while the garden can really be seen: the tab is open, the screen is on and the
+ * garden is inside the window. A hidden garden draws nothing and saves the battery.
+ */
+function useOnScreen(target: React.RefObject<HTMLElement | null>): boolean {
+  const [shown, setShown] = useState(true);
+  const [awake, setAwake] = useState(() => document.visibilityState === "visible");
+  useEffect(() => {
+    const onChange = () => setAwake(document.visibilityState === "visible");
+    document.addEventListener("visibilitychange", onChange);
+    const element = target.current;
+    if (!element || typeof IntersectionObserver === "undefined") {
+      return () => document.removeEventListener("visibilitychange", onChange);
+    }
+    const watcher = new IntersectionObserver((entries) => {
+      const entry = entries.at(-1);
+      if (entry) setShown(entry.isIntersecting);
+    });
+    watcher.observe(element);
+    return () => {
+      document.removeEventListener("visibilitychange", onChange);
+      watcher.disconnect();
+    };
+  }, [target]);
+  return shown && awake;
 }
 
 const VIEWS = {
@@ -60,21 +94,39 @@ export default function GardenScene({
   onTapNoor,
   onTapAmina,
   items,
+  sky = DAY_SKY,
+  paused = false,
 }: GardenSceneProps) {
   const [ready, setReady] = useState(false);
+  const wrapper = useRef<HTMLDivElement>(null);
+  const still = useReducedMotion();
+  const drawing = useOnScreen(wrapper) && !paused;
+  // Still gardens draw only when something changes; hidden gardens do not draw at all.
+  const frameloop = drawing ? (still ? "demand" : "always") : "never";
 
   return (
-    <div className="h-full w-full" data-scene-ready={ready ? "true" : undefined}>
+    <div
+      ref={wrapper}
+      className="h-full w-full"
+      data-scene-ready={ready ? "true" : undefined}
+      data-scene-drawing={drawing ? "true" : "false"}
+    >
       <Canvas
         flat
+        frameloop={frameloop}
         dpr={[1, 1.5]}
         camera={{ fov: 50, near: 0.5, far: 60 }}
         gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
       >
         <CameraRig view={view} />
-        <hemisphereLight args={["#ffffff", "#dcebc4", 2.1]} />
-        <directionalLight position={[4, 8, 5]} intensity={1.5} color="#fff3d6" />
-        <Garden />
+        {/* The same two lights all day; only their colour and strength follow the hour. */}
+        <hemisphereLight
+          color={sky.hemiSky}
+          groundColor={sky.hemiGround}
+          intensity={sky.hemiPower}
+        />
+        <directionalLight position={[4, 8, 5]} intensity={sky.sunPower} color={sky.sunColor} />
+        <Garden still={still} cloud={sky.cloud} night={sky.night} />
         {items && items.length > 0 ? <GardenItems items={items} /> : null}
         <Character
           variant="noor"
@@ -82,6 +134,7 @@ export default function GardenScene({
           position={[-0.55, 0, 0]}
           facing={view === "welcome" ? 0 : 0.22}
           welcome={view === "welcome"}
+          still={still}
           {...(onTapNoor ? { onTap: onTapNoor } : {})}
         />
         <Character
@@ -91,6 +144,7 @@ export default function GardenScene({
           facing={view === "welcome" ? 0 : -0.22}
           welcome={view === "welcome"}
           phase={1.7}
+          still={still}
           {...(onTapAmina ? { onTap: onTapAmina } : {})}
         />
         <ReadySignal onReady={() => setReady(true)} />

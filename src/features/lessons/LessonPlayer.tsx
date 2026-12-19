@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { PhoneScreen } from "@/components/PhoneScreen";
+import { Button } from "@/components/ui/button";
 import { audioManager } from "@/lib/audio/audio-manager";
 import { recordProgress } from "@/lib/progress/progress-store";
 import { cn } from "@/lib/utils";
@@ -128,21 +129,21 @@ export function LessonPlayer({
           ? "bg-foreground duration-700"
           : SCENE_STEPS.includes(step.type)
             ? "bg-sky"
-            : "bg-background",
+            : "bg-paper",
       )}
     >
       {step.type !== "rest" && (
         <header className="relative z-10 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))]">
-          <Link
-            to="/home"
-            aria-label="বাগানে ফিরি"
-            className={cn(
-              "touch-target flex size-16 items-center justify-center rounded-full bg-card/70 text-muted-foreground",
-              dim && "opacity-40",
-            )}
+          <Button
+            asChild
+            variant="soft"
+            size="round"
+            className={cn("bg-card/90 text-muted-foreground", dim && "opacity-40")}
           >
-            <X className="size-7" aria-hidden="true" />
-          </Link>
+            <Link to="/home" aria-label="বাগানে ফিরি">
+              <X aria-hidden="true" />
+            </Link>
+          </Button>
           <ol
             aria-label="পাঠের ধাপ"
             data-testid="progress-dots"
@@ -153,9 +154,10 @@ export function LessonPlayer({
                 key={dot}
                 {...(dot === index ? { "aria-current": "step" as const } : {})}
                 className={cn(
-                  "rounded-full transition-all",
-                  dot === index ? "size-5 bg-primary" : "size-3",
-                  dot < index && "bg-primary/60",
+                  // The dot for this step grows into a short bar; finished dots fill in.
+                  "h-3 rounded-full transition-[width,background-color,box-shadow] duration-700 ease-spring",
+                  dot === index ? "w-8 bg-primary" : "w-3",
+                  dot < index && "bg-primary/70",
                   dot > index && "bg-card ring-2 ring-border",
                 )}
               />
@@ -165,7 +167,12 @@ export function LessonPlayer({
         </header>
       )}
 
-      <div className="relative min-h-0 flex-1" data-testid="lesson-step" data-step-type={step.type}>
+      <div
+        key={index}
+        className="step-enter motion-fade relative min-h-0 flex-1"
+        data-testid="lesson-step"
+        data-step-type={step.type}
+      >
         {step.type === "intro" && <IntroStep step={step} />}
         {step.type === "watch" && <WatchStep step={step} line={line} />}
         {step.type === "tap_sequence" && (
@@ -205,14 +212,15 @@ export function LessonPlayer({
 
       {step.type !== "rest" && (
         <footer className="relative z-10 px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-          <button
+          <Button
             type="button"
+            size="child"
             onClick={() => void next().catch(() => setSaveError(true))}
             disabled={!ready || saving}
-            className="touch-target w-full rounded-full bg-primary px-6 py-4 text-3xl font-bold text-primary-foreground shadow-soft transition-transform active:scale-[0.98] disabled:opacity-40"
+            className="w-full px-6 disabled:opacity-40"
           >
             {meal && step.type === "reward" ? lesson.meal_content?.back_bn : "পরেরটি"}
-          </button>
+          </Button>
           {saveError && (
             <p role="alert" className="mt-2 text-center text-lg">
               আবার চেষ্টা করি
@@ -225,7 +233,7 @@ export function LessonPlayer({
         <div
           role="dialog"
           aria-labelledby="curtain-title"
-          className="absolute inset-0 z-20 flex animate-in flex-col items-center justify-center gap-6 bg-primary px-6 text-center text-primary-foreground duration-700 slide-in-from-top"
+          className="absolute inset-0 z-20 flex animate-in flex-col items-center justify-center gap-6 bg-primary px-6 text-center text-primary-foreground duration-700 ease-calm fade-in slide-in-from-top"
         >
           <h1 id="curtain-title" className="text-7xl font-bold">
             শেষ
@@ -233,12 +241,14 @@ export function LessonPlayer({
           <p className="text-3xl leading-snug font-semibold">
             আজকের পাঠ শেষ। আবার কাল দেখা হবে, ইনশাআল্লাহ।
           </p>
-          <Link
-            to="/home"
-            className="touch-target mt-4 flex items-center justify-center rounded-full bg-card px-10 py-4 text-3xl font-bold text-card-foreground shadow-soft"
+          <Button
+            asChild
+            variant="soft"
+            size="child"
+            className="mt-4 bg-card px-10 text-card-foreground shadow-float hover:bg-card"
           >
-            বাগানে ফিরি
-          </Link>
+            <Link to="/home">বাগানে ফিরি</Link>
+          </Button>
         </div>
       )}
     </PhoneScreen>

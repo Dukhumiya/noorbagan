@@ -1,6 +1,6 @@
-import { useFrame, type ThreeEvent } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
-import type { Group } from "three";
+import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
+import type { Group, Mesh } from "three";
 
 import { PALETTE } from "../palette";
 import {
@@ -21,6 +21,8 @@ interface CharacterProps {
   welcome?: boolean;
   /** Offsets the idle sway so the two children do not move in step. */
   phase?: number;
+  /** Reduce motion: the child holds each pose without breathing or looking around. */
+  still?: boolean;
   onTap?: () => void;
 }
 
@@ -33,7 +35,7 @@ const FOREARM = 0.22;
  * A faceless child built from simple shapes.
  * The head is one smooth sphere: it never gets eyes, a nose, a mouth or eyebrows.
  */
-export function Character({ variant, pose, position, facing = 0, phase = 0, onTap, welcome = false }: CharacterProps) {
+export function Character({ variant, pose, position, facing = 0, phase = 0, onTap, welcome = false, still = false }: CharacterProps) {
   const root = useRef<Group>(null);
   const body = useRef<Group>(null);
   const head = useRef<Group>(null);
@@ -41,16 +43,41 @@ export function Character({ variant, pose, position, facing = 0, phase = 0, onTa
   const armR = useRef<Group>(null);
   const foreL = useRef<Group>(null);
   const foreR = useRef<Group>(null);
+  const upper = useRef<Group>(null);
+  const torso = useRef<Mesh>(null);
   const joints = useMemo(() => restJoints(), []);
+  const invalidate = useThree((state) => state.invalidate);
+
+  // When the garden draws only on demand, a new pose asks for fresh frames.
+  useEffect(() => {
+    invalidate();
+  }, [invalidate, pose]);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
-    const target = poseTargets(pose, state.clock.elapsedTime + phase);
+    const target = poseTargets(pose, still ? 0 : state.clock.elapsedTime + phase);
+    if (still) {
+      let gap = 0;
+      for (const key of Object.keys(joints) as (keyof typeof joints)[]) {
+        gap = Math.max(gap, Math.abs(target[key] - joints[key]));
+      }
+      if (gap > 0.002) state.invalidate();
+    }
     easeJoints(joints, target, 1 - Math.exp(-9 * dt));
 
     if (root.current) root.current.position.y = position[1] + joints.hop;
-    if (body.current) body.current.rotation.set(joints.lean, 0, joints.sway);
-    if (head.current) head.current.rotation.z = joints.headTilt;
+    if (body.current) {
+      // Weight shift: the hips slide a little towards the standing foot.
+      body.current.position.x = joints.weight * 0.022;
+      body.current.rotation.set(joints.lean, joints.headTurn * 0.22, joints.sway);
+    }
+    // Breathing: the chest widens and the shoulders, arms and head rise very slightly.
+    if (upper.current) upper.current.position.y = joints.breath * 0.007;
+    if (torso.current) {
+      const chest = 1 + joints.breath * 0.016;
+      torso.current.scale.set(chest, 1, chest);
+    }
+    if (head.current) head.current.rotation.set(0, joints.headTurn, joints.headTilt);
     // The left arm sits at -x and lifts with a negative turn, the right arm with a positive one.
     if (armL.current) armL.current.rotation.set(-joints.armLForward, 0, -joints.armLRaise);
     if (armR.current) armR.current.rotation.set(-joints.armRForward, 0, joints.armRRaise);
@@ -109,19 +136,20 @@ export function Character({ variant, pose, position, facing = 0, phase = 0, onTa
               </mesh>
             ))}
             {/* Panjabi: a long, loose tunic to the knees */}
-            <mesh position={[0, 0.69, 0]}>
+            <mesh ref={torso} position={[0, 0.69, 0]}>
               <cylinderGeometry args={[0.18, 0.26, 0.66, 12]} />
               <meshLambertMaterial color={PALETTE.noorPanjabi} flatShading />
             </mesh>
           </>
         ) : (
           /* A loose dress down to the ankles */
-          <mesh position={[0, 0.54, 0]}>
+          <mesh ref={torso} position={[0, 0.54, 0]}>
             <cylinderGeometry args={[0.18, 0.38, 0.92, 14]} />
             <meshLambertMaterial color={PALETTE.aminaDress} flatShading />
           </mesh>
         )}
 
+        <group ref={upper}>
         {/* Rounded shoulders */}
         <mesh position={[0, 1.0, 0]} scale={[1, 0.55, 0.9]}>
           <sphereGeometry args={[0.2, 12, 8]} />
@@ -156,6 +184,7 @@ export function Character({ variant, pose, position, facing = 0, phase = 0, onTa
               </mesh>
             </>
           )}
+        </group>
         </group>
       </group>
     </group>

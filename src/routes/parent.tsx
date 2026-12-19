@@ -2,11 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Delete } from "lucide-react";
 import { useState } from "react";
 
+import { OfflineBanner } from "@/components/OfflineBanner";
+import { InstallHint } from "@/components/parent/InstallHint";
 import { MealSettings } from "@/components/parent/MealSettings";
+import { ParentIntro } from "@/components/parent/ParentIntro";
 import { ChildrenManager } from "@/components/parent/ChildrenManager";
 import { ProgressPanel } from "@/components/parent/ProgressPanel";
 import { ParentAuth } from "@/components/parent/ParentAuth";
 import { PhoneScreen } from "@/components/PhoneScreen";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { audioManager } from "@/lib/audio/audio-manager";
@@ -15,6 +21,7 @@ import { clearFamilyFromDevice } from "@/lib/family/family-store";
 import { syncProgressNow } from "@/lib/progress/progress-store";
 import { useMuted } from "@/lib/audio/use-muted";
 import { toBanglaDigits } from "@/lib/bangla";
+import { tapCorrect } from "@/lib/haptics";
 import {
   formatGateQuestion,
   GATE_MAX_ANSWER_LENGTH,
@@ -45,8 +52,7 @@ function ParentRoute() {
 }
 
 const PAD_DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
-const padKey =
-  "touch-target flex h-18 items-center justify-center rounded-3xl text-3xl font-bold transition-transform active:scale-95";
+const padKey = "h-18 rounded-3xl px-0 py-0 text-3xl";
 
 function ParentGate({ onUnlock }: { onUnlock: () => void }) {
   const [question, setQuestion] = useState(() => makeGateQuestion());
@@ -60,6 +66,7 @@ function ParentGate({ onUnlock }: { onUnlock: () => void }) {
 
   const submit = () => {
     if (isGateAnswerCorrect(question, typed)) {
+      tapCorrect();
       onUnlock();
       return;
     }
@@ -70,24 +77,22 @@ function ParentGate({ onUnlock }: { onUnlock: () => void }) {
   };
 
   return (
-    <PhoneScreen className="flex flex-col bg-background px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      <Link
-        to="/profiles"
-        aria-label="ফিরে যাই"
-        className="touch-target flex size-16 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
-      >
-        <ArrowLeft className="size-7" aria-hidden="true" />
-      </Link>
+    <PhoneScreen className="flex flex-col bg-paper px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <Button asChild variant="soft" size="round" className="self-start">
+        <Link to="/profiles" aria-label="ফিরে যাই">
+          <ArrowLeft aria-hidden="true" />
+        </Link>
+      </Button>
 
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <h1 className="text-2xl font-bold">অভিভাবকদের জন্য</h1>
-        <p className="mt-1 text-lg text-muted-foreground">উত্তরটি লিখুন</p>
-        <p className="mt-6 text-5xl font-bold" data-testid="gate-question">
+        <h1 className="text-title font-bold">অভিভাবকদের জন্য</h1>
+        <p className="mt-1 text-body text-muted-foreground">উত্তরটি লিখুন</p>
+        <p className="mt-6 text-display font-bold" data-testid="gate-question">
           {formatGateQuestion(question)}
         </p>
         <output
           aria-label="আপনার উত্তর"
-          className="mt-5 flex h-20 w-40 items-center justify-center rounded-3xl border-2 border-border bg-card text-5xl font-bold"
+          className="mt-5 flex h-20 w-40 items-center justify-center rounded-3xl border-2 border-input bg-card text-5xl font-bold shadow-rest"
         >
           {toBanglaDigits(typed)}
         </output>
@@ -98,38 +103,45 @@ function ParentGate({ onUnlock }: { onUnlock: () => void }) {
 
       <div className="grid grid-cols-3 gap-3">
         {PAD_DIGITS.map((digit) => (
-          <button
+          <Button
             key={digit}
             type="button"
+            variant="soft"
+            size="child"
             onClick={() => press(digit)}
             className={`${padKey} bg-card text-card-foreground shadow-soft`}
           >
             {toBanglaDigits(digit)}
-          </button>
+          </Button>
         ))}
-        <button
+        <Button
           type="button"
+          variant="soft"
+          size="child"
           aria-label="মুছুন"
           onClick={() => setTyped((current) => current.slice(0, -1))}
-          className={`${padKey} bg-secondary text-secondary-foreground`}
+          className={padKey}
         >
-          <Delete className="size-8" aria-hidden="true" />
-        </button>
-        <button
+          <Delete aria-hidden="true" />
+        </Button>
+        <Button
           type="button"
+          variant="soft"
+          size="child"
           onClick={() => press("0")}
           className={`${padKey} bg-card text-card-foreground shadow-soft`}
         >
           {toBanglaDigits("0")}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
+          size="child"
           onClick={submit}
           disabled={typed.length === 0}
-          className={`${padKey} bg-primary text-xl whitespace-nowrap text-primary-foreground disabled:opacity-50`}
+          className={`${padKey} text-xl`}
         >
           ঠিক আছে
-        </button>
+        </Button>
       </div>
     </PhoneScreen>
   );
@@ -151,16 +163,24 @@ function ParentArea() {
   };
 
   return (
-    <PhoneScreen className="flex flex-col gap-6 overflow-y-auto bg-background px-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+    <PhoneScreen className="flex flex-col gap-6 overflow-y-auto bg-paper px-5 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <header>
-        <h1 className="text-3xl font-bold">অভিভাবক এলাকা</h1>
-        <p className="mt-2 text-lg text-muted-foreground">
-          {session ? session.user.email : "Settings ও Dashboard পরে এখানে আসবে।"}
+        <h1 className="text-heading font-bold">অভিভাবক এলাকা</h1>
+        <p className="mt-1 truncate text-body text-muted-foreground">
+          {session ? session.user.email : "শিশুদের profile, অগ্রগতি ও নিয়ম এক জায়গায়।"}
         </p>
       </header>
 
+      <OfflineBanner />
+      <ParentIntro />
+      <InstallHint />
+
       {!ready ? (
-        <p className="text-lg text-muted-foreground">একটু অপেক্ষা করুন…</p>
+        <Card className="flex flex-col gap-4 p-5" data-testid="parent-loading">
+          <Skeleton className="h-8 w-44" />
+          <Skeleton className="h-16 w-full" />
+          <Skeleton className="h-16 w-full" />
+        </Card>
       ) : session ? (
         <ChildrenManager />
       ) : (
@@ -171,41 +191,43 @@ function ParentArea() {
       <ProgressPanel />
       <MealSettings />
 
-      <label className="touch-target flex items-center justify-between gap-4 rounded-3xl bg-card p-5 shadow-soft">
-        <span className="min-w-0">
-          <span className="block text-xl font-semibold">শব্দ</span>
-          <span className="block text-base text-muted-foreground">কণ্ঠ ও প্রকৃতির শব্দ</span>
-        </span>
-        <Switch
-          checked={!muted}
-          onCheckedChange={(on) => audioManager.setMuted(!on)}
-          aria-label="শব্দ"
-          className="scale-150"
-        />
-      </label>
+      <Card asChild className="touch-target flex items-center justify-between gap-4 p-5">
+        <label>
+          <span className="min-w-0">
+            <span className="block text-title font-bold">শব্দ</span>
+            <span className="block text-note text-muted-foreground">কণ্ঠ ও প্রকৃতির শব্দ</span>
+          </span>
+          <Switch
+            checked={!muted}
+            onCheckedChange={(on) => audioManager.setMuted(!on)}
+            aria-label="শব্দ"
+            className="mr-3 scale-150"
+          />
+        </label>
+      </Card>
 
       {session && (
-        <div className="rounded-3xl bg-card p-5 shadow-soft">
-          <button
-            type="button"
-            onClick={() => void signOut()}
-            disabled={signingOut}
-            className="touch-target w-full rounded-full bg-secondary px-6 py-3 text-xl font-bold text-secondary-foreground disabled:opacity-50"
-          >
-            {signingOut ? "একটু অপেক্ষা করুন…" : "Sign out"}
-          </button>
-          <p className="mt-2 text-base text-muted-foreground">
+        <Card className="p-5">
+          <h2 className="text-title font-bold">Account</h2>
+          <p className="mt-1 text-note text-muted-foreground">
             Sign out করলে এই device থেকে শিশুদের profile সরে যাবে।
           </p>
-        </div>
+          <Button
+            type="button"
+            variant="soft"
+            size="parent"
+            onClick={() => void signOut()}
+            disabled={signingOut}
+            className="mt-4 w-full"
+          >
+            {signingOut ? "একটু অপেক্ষা করুন…" : "Sign out"}
+          </Button>
+        </Card>
       )}
 
-      <Link
-        to="/profiles"
-        className="touch-target mt-auto flex shrink-0 items-center justify-center rounded-full bg-primary px-6 py-4 text-2xl font-bold text-primary-foreground"
-      >
-        শিশুর পর্দায় ফিরুন
-      </Link>
+      <Button asChild size="child" className="mt-auto shrink-0 text-2xl">
+        <Link to="/profiles">শিশুর পর্দায় ফিরুন</Link>
+      </Button>
     </PhoneScreen>
   );
 }

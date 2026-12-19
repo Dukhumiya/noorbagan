@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import type { StepOf } from "../lesson-schema";
 import { LessonSceneHost } from "../LessonSceneHost";
 import { voiceSrc } from "../lesson-library";
+import { Button } from "@/components/ui/button";
 import { audioManager } from "@/lib/audio/audio-manager";
+import { tapCorrect } from "@/lib/haptics";
 import { heldLongEnough, restVoice, rightHand, washTap } from "@/lib/progress/meal-rules";
 import { HandDrawing, PlateDrawing } from "../scenes/MealSceneFlat";
 import { RetryNote } from "./Subtitle";
@@ -27,6 +29,7 @@ export function InteractiveSceneStep({
       if (countRef.current >= 3) return;
       const next = washTap(countRef.current);
       countRef.current = next;
+      tapCorrect();
       setCount(next);
       const voice = step.items[next - 1]?.voice;
       if (voice) void audioManager.playVoice(voiceSrc(voice));
@@ -38,6 +41,7 @@ export function InteractiveSceneStep({
       const right = rightHand(id);
       setRetry(!right);
       if (right) {
+        tapCorrect();
         setSolved(true);
         onReady();
         if (playDay >= 4 && step.day_four_voice)
@@ -47,7 +51,7 @@ export function InteractiveSceneStep({
   }
   return (
     <div className="flex h-full flex-col gap-3 px-5 py-4">
-      <h1 className="text-center text-3xl font-bold">{step.prompt_bn}</h1>
+      <h1 className="text-center text-heading font-bold">{step.prompt_bn}</h1>
       {step.day_four_bn && playDay >= 4 && (
         <p className="text-center text-2xl font-semibold">{step.day_four_bn}</p>
       )}
@@ -55,18 +59,20 @@ export function InteractiveSceneStep({
         <LessonSceneHost name={step.scene} line={0} count={count} solved={solved} />
       </div>
       {step.interaction === "wash" ? (
-        <button
+        <Button
           type="button"
+          variant="soft"
+          size="child"
           disabled={solved}
           onClick={() => tap("drop")}
-          className="touch-target mx-auto flex min-h-24 min-w-32 flex-col items-center justify-center rounded-full bg-secondary px-8 text-2xl font-bold text-secondary-foreground disabled:opacity-60"
+          className="mx-auto min-h-24 min-w-32 flex-col gap-0 py-2 text-2xl disabled:opacity-60"
         >
           <svg viewBox="0 0 50 60" className="size-12" aria-hidden="true">
             <path d="M25 2 Q3 30 8 43 Q25 66 42 43 Q47 30 25 2" fill="currentColor" />
           </svg>
           {step.items[0]?.label_bn}
           <span aria-live="polite">{toBanglaDigits(count)} / ৩</span>
-        </button>
+        </Button>
       ) : (
         <div className="grid grid-cols-2 gap-4">
           {step.items.map((item) => (
@@ -76,7 +82,7 @@ export function InteractiveSceneStep({
               disabled={solved}
               aria-pressed={solved && item.id === "right"}
               onClick={() => tap(item.id)}
-              className="touch-target flex flex-col items-center rounded-3xl border-4 border-transparent bg-card p-3 text-2xl font-bold shadow-soft aria-pressed:border-primary"
+              className="press touch-target flex flex-col items-center rounded-3xl border-4 border-transparent bg-card p-3 text-2xl font-bold shadow-soft focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden aria-pressed:border-primary aria-pressed:bg-accent"
             >
               <HandDrawing right={item.id === "right"} />
               {item.label_bn}
@@ -191,10 +197,13 @@ export function MealRewardStep({ text }: { text: string }) {
         <PlateDrawing glow />
         <path
           d="M180 193 L190 221 L220 221 L196 239 L205 267 L180 250 L155 267 L164 239 L140 221 L170 221 Z"
-          className="fill-star"
+          className="star-settle fill-star stroke-star-edge"
+          strokeWidth="3"
+          strokeLinejoin="round"
+          style={{ animationDelay: "0.2s" }}
         />
       </svg>
-      <h1 className="text-3xl font-bold">{text}</h1>
+      <h1 className="text-heading font-bold">{text}</h1>
     </div>
   );
 }

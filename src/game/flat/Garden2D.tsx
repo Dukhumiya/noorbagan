@@ -10,6 +10,8 @@ interface Garden2DProps {
   onTapNoor?: () => void;
   onTapAmina?: () => void;
   items?: readonly GardenPlacement[];
+  /** 0 by day, 1 at night: the flat garden dims with the hour too. */
+  night?: number;
 }
 
 const FLOWERS: [number, number, string][] = [
@@ -24,7 +26,7 @@ const FLOWERS: [number, number, string][] = [
 ];
 
 /** Flat garden, shown when the phone cannot draw 3D. Same place, same two children. */
-export function Garden2D({ noorPose, aminaPose, onTapNoor, onTapAmina, items = [], welcome = false }: Garden2DProps) {
+export function Garden2D({ noorPose, aminaPose, onTapNoor, onTapAmina, items = [], welcome = false, night = 0 }: Garden2DProps) {
   return (
     <svg
       viewBox="0 0 360 560"
@@ -59,17 +61,32 @@ export function Garden2D({ noorPose, aminaPose, onTapNoor, onTapAmina, items = [
       ).map(([x, y, s]) => (
         <g key={x} transform={`translate(${x} ${y}) scale(${s})`}>
           <rect x="-7" y="-10" width="14" height="52" rx="5" fill="#a47850" />
-          <circle cx="0" cy="-34" r="38" fill="#6fb56a" />
-          <circle cx="16" cy="-58" r="22" fill="#8fca78" />
+          <g className="g2d-sway" style={{ animationDelay: `${-x / 40}s` }}>
+            <circle cx="0" cy="-34" r="38" fill="#6fb56a" />
+            <circle cx="16" cy="-58" r="22" fill="#8fca78" />
+          </g>
         </g>
       ))}
       {FLOWERS.map(([x, y, color]) => (
-        <g key={`${x}-${y}`}>
+        <g key={`${x}-${y}`} className="g2d-sway" style={{ animationDelay: `${-y / 60}s` }}>
           <rect x={x - 1} y={y} width="2" height="14" fill="#7fbd66" />
           <circle cx={x} cy={y} r="5" fill={color} />
         </g>
       ))}
       <GardenItems2D items={items} />
+      {/* Evening settles over the garden; the children stay easy to see. */}
+      {night > 0 && (
+        <rect
+          x="-200"
+          y="150"
+          width="760"
+          height="460"
+          fill="#1c2b58"
+          opacity={night * 0.42}
+          pointerEvents="none"
+          data-night-tint="true"
+        />
+      )}
       <Character2D welcome={welcome} variant="noor" pose={noorPose} x={128} y={352} {...(onTapNoor ? { onTap: onTapNoor } : {})} />
       <Character2D welcome={welcome} variant="amina" pose={aminaPose} x={232} y={352} {...(onTapAmina ? { onTap: onTapAmina } : {})} />
     </svg>

@@ -2,7 +2,11 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Lock } from "lucide-react";
 
 import { ChildAvatar } from "@/components/ChildAvatar";
+import { FriendlyState } from "@/components/FriendlyState";
+import { OfflineBanner } from "@/components/OfflineBanner";
 import { PhoneScreen } from "@/components/PhoneScreen";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { audioManager } from "@/lib/audio/audio-manager";
 import { setActiveChildId } from "@/lib/family/active-child";
 import { useFamily } from "@/lib/family/use-family";
@@ -35,26 +39,41 @@ function ProfilePicker() {
 
   return (
     <PhoneScreen className="flex flex-col overflow-y-auto bg-sky px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      <Link
-        to="/parent"
-        aria-label="অভিভাবক"
-        className="touch-target flex size-16 items-center justify-center self-end rounded-full bg-card/60 text-muted-foreground"
+      <Button
+        asChild
+        variant="soft"
+        size="round"
+        className="self-end bg-card/90 text-muted-foreground"
       >
-        <Lock className="size-6" aria-hidden="true" />
-      </Link>
+        <Link to="/parent" aria-label="অভিভাবক">
+          <Lock aria-hidden="true" />
+        </Link>
+      </Button>
 
-      <h1 className="text-center text-5xl leading-tight font-bold">তুমি কে?</h1>
+      <h1 className="text-center text-display font-bold">তুমি কে?</h1>
+      <OfflineBanner className="mt-4" />
 
-      {ready && children.length === 0 ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-          <p className="text-3xl font-bold">আব্বু বা আম্মুকে ডাকো</p>
-          <Link
-            to="/parent"
-            className="touch-target flex items-center justify-center rounded-full bg-primary px-8 py-4 text-2xl font-bold text-primary-foreground shadow-soft"
-          >
-            অভিভাবক
-          </Link>
+      {!ready ? (
+        <div
+          className="my-auto grid grid-cols-2 justify-items-center gap-x-4 gap-y-6 py-6"
+          data-testid="profiles-loading"
+        >
+          {[0, 1].map((spot) => (
+            <div key={spot} className="flex w-full max-w-40 flex-col items-center gap-3">
+              <Skeleton className="aspect-square w-full rounded-full" />
+              <Skeleton className="h-7 w-24" />
+            </div>
+          ))}
         </div>
+      ) : children.length === 0 ? (
+        <FriendlyState
+          title="আব্বু বা আম্মুকে ডাকো"
+          className="flex-1 justify-center gap-5 [&>p]:text-heading"
+        >
+          <Button asChild size="child" className="text-2xl">
+            <Link to="/parent">অভিভাবক</Link>
+          </Button>
+        </FriendlyState>
       ) : (
         <ul className="my-auto grid grid-cols-2 justify-items-center gap-x-4 gap-y-6 py-6">
           {children.map((child) => (
@@ -62,10 +81,10 @@ function ProfilePicker() {
               <button
                 type="button"
                 onClick={() => pick(child.id)}
-                className="mx-auto flex w-full max-w-40 flex-col items-center gap-2 transition-transform active:scale-95"
+                className="press mx-auto flex w-full max-w-40 flex-col items-center gap-2 rounded-[2rem] focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden"
               >
                 <ChildAvatar color={child.color} className="aspect-square w-full shadow-soft" />
-                <span className="max-w-full truncate text-2xl font-bold">{child.nickname}</span>
+                <span className="max-w-full truncate text-title font-bold">{child.nickname}</span>
               </button>
             </li>
           ))}

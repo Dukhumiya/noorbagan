@@ -2,6 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 
 import { PhoneScreen } from "@/components/PhoneScreen";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { authErrorMessage, PASSWORD_MIN_LENGTH } from "@/lib/auth/auth-messages";
@@ -24,8 +27,6 @@ export const Route = createFileRoute("/reset-password")({
   component: ResetPassword,
 });
 
-const mainLink =
-  "touch-target flex items-center justify-center rounded-full bg-primary px-6 py-3 text-xl font-bold text-primary-foreground";
 
 function ResetPassword() {
   const { ready, session } = useSession();
@@ -50,49 +51,50 @@ function ResetPassword() {
   };
 
   return (
-    <PhoneScreen className="flex flex-col justify-center gap-5 bg-background px-5">
-      <h1 className="text-3xl font-bold">নতুন password</h1>
+    <PhoneScreen className="flex flex-col justify-center bg-paper px-5">
+      <Card className="flex flex-col gap-5 p-5">
+      <h1 className="text-heading font-bold">নতুন password</h1>
 
       {done ? (
         <>
-          <p className="text-xl">Password বদলানো হয়েছে।</p>
-          <Link to="/parent" className={mainLink}>
-            অভিভাবক এলাকায় যান
-          </Link>
+          <p className="text-body">Password বদলানো হয়েছে।</p>
+          <Button asChild size="parent">
+            <Link to="/parent">অভিভাবক এলাকায় যান</Link>
+          </Button>
         </>
       ) : !ready ? (
-        <p className="text-xl text-muted-foreground">একটু অপেক্ষা করুন…</p>
+        <>
+          <Skeleton className="h-14 w-full" />
+          <Skeleton className="h-14 w-full rounded-full" />
+        </>
       ) : !session ? (
         <>
-          <p className="text-xl">এই link আর কাজ করছে না। আবার একটি link চেয়ে নিন।</p>
-          <Link to="/parent" className={mainLink}>
-            অভিভাবক এলাকায় যান
-          </Link>
+          <p className="text-body">এই link আর কাজ করছে না। আবার একটি link চেয়ে নিন।</p>
+          <Button asChild size="parent">
+            <Link to="/parent">অভিভাবক এলাকায় যান</Link>
+          </Button>
         </>
       ) : (
         <form onSubmit={(event) => void submit(event)} className="flex flex-col gap-3" noValidate>
-          <label className="flex flex-col gap-1 text-base font-semibold">
+          <label className="flex flex-col gap-1.5 text-note font-semibold">
             নতুন password
             <Input
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               autoComplete="new-password"
-              className="h-14 rounded-2xl bg-card px-4 text-lg md:text-lg"
+              className="h-14 rounded-2xl border-2 border-input bg-background px-4 text-lg shadow-none focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/40 md:text-lg"
             />
           </label>
-          <p role="alert" className="min-h-6 text-base text-destructive">
+          <p role="alert" className="min-h-6 text-note text-destructive">
             {error}
           </p>
-          <button
-            type="submit"
-            disabled={busy || password.length === 0}
-            className="touch-target rounded-full bg-primary px-6 py-3 text-xl font-bold text-primary-foreground disabled:opacity-50"
-          >
+          <Button type="submit" size="parent" disabled={busy || password.length === 0}>
             {busy ? "একটু অপেক্ষা করুন…" : "Password বদলান"}
-          </button>
+          </Button>
         </form>
       )}
+      </Card>
     </PhoneScreen>
   );
 }

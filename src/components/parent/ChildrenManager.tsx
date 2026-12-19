@@ -1,7 +1,9 @@
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { toast } from "sonner";
 
 import { ChildAvatar } from "@/components/ChildAvatar";
+import { FriendlyState } from "@/components/FriendlyState";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,7 +14,16 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { toBanglaDigits } from "@/lib/bangla";
 import {
   AGE_BANDS,
@@ -88,7 +99,10 @@ export function ChildrenManager() {
     const input = { nickname: draft.nickname, ageBand: draft.ageBand, color: draft.color };
     const result = draft.id === null ? await addChild(input) : await updateChild(draft.id, input);
     setBusy(false);
-    if (result.ok) setDraft(null);
+    if (result.ok) {
+      setDraft(null);
+      toast("Profile সংরক্ষণ হয়েছে");
+    }
     setError(failureText(result));
   };
 
@@ -98,139 +112,170 @@ export function ChildrenManager() {
     const result = await deleteChild(toDelete.id);
     setBusy(false);
     setToDelete(null);
+    if (result.ok) toast("Profile মুছে ফেলা হয়েছে");
     setError(failureText(result));
   };
 
   return (
-    <section className="rounded-3xl bg-card p-5 shadow-soft" aria-labelledby="children-heading">
-      <h2 id="children-heading" className="text-2xl font-bold">
-        শিশুর profile
-      </h2>
-      <p className="mt-1 text-base text-muted-foreground">
-        শুধু ডাকনাম, বয়স ও রং রাখা হয়। সর্বোচ্চ {toBanglaDigits(MAX_CHILDREN)} জন।
-      </p>
+    <Card asChild className="p-5">
+      <section aria-labelledby="children-heading">
+        <h2 id="children-heading" className="text-title font-bold">
+          শিশুর profile
+        </h2>
+        <p className="mt-1 text-note text-muted-foreground">
+          শুধু ডাকনাম, বয়স ও রং রাখা হয়। সর্বোচ্চ {toBanglaDigits(MAX_CHILDREN)} জন।
+        </p>
 
-      <ul className="mt-4 flex flex-col gap-3">
-        {children.map((child) => (
-          <li
-            key={child.id}
-            className="grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 rounded-2xl bg-muted p-3"
-          >
-            <ChildAvatar color={child.color} className="size-16" />
-            <span className="min-w-0">
-              <span className="block truncate text-xl font-semibold">{child.nickname}</span>
-              <span className="block text-base text-muted-foreground">{ageBandLabel(child.ageBand)}</span>
-            </span>
-            <button
-              type="button"
-              aria-label={`${child.nickname} বদলান`}
-              onClick={() => startEditing(child)}
-              className="touch-target flex size-16 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
-            >
-              <Pencil className="size-6" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label={`${child.nickname} মুছুন`}
-              onClick={() => setToDelete(child)}
-              className="touch-target flex size-16 items-center justify-center rounded-full bg-secondary text-destructive"
-            >
-              <Trash2 className="size-6" aria-hidden="true" />
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      {children.length === 0 && !draft && (
-        <p className="mt-2 text-lg text-muted-foreground">এখনো কোনো শিশু যোগ করা হয়নি।</p>
-      )}
-
-      {draft ? (
-        <form onSubmit={(event) => void save(event)} className="mt-4 flex flex-col gap-4 rounded-2xl border-2 border-border p-4">
-          <h3 className="text-xl font-bold">{draft.id === null ? "নতুন শিশু" : "Profile বদলান"}</h3>
-
-          <label className="flex flex-col gap-1 text-base font-semibold">
-            ডাকনাম
-            <Input
-              value={draft.nickname}
-              onChange={(event) => setDraft({ ...draft, nickname: limitNickname(event.target.value) })}
-              autoComplete="off"
-              className="h-14 rounded-2xl bg-background px-4 text-lg md:text-lg"
-            />
-          </label>
-
-          <div>
-            <p id="age-label" className="text-base font-semibold">
-              বয়স
-            </p>
-            <div role="radiogroup" aria-labelledby="age-label" className="mt-1 grid grid-cols-2 gap-2">
-              {AGE_BANDS.map((band) => (
-                <button
-                  key={band}
+        {children.length === 0 ? (
+          <FriendlyState
+            className="mt-5"
+            title="এখনো কোনো শিশু নেই"
+            note="প্রথম শিশুকে যোগ করুন। সে নিজের রং ও ডাকনাম দেখে বাগানে ঢুকবে।"
+          />
+        ) : (
+          <ul className="mt-4 flex flex-col gap-3">
+            {children.map((child) => (
+              <li
+                key={child.id}
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 rounded-2xl bg-muted p-3"
+              >
+                <ChildAvatar color={child.color} className="size-16" />
+                <span className="min-w-0">
+                  <span className="block truncate text-xl font-semibold">{child.nickname}</span>
+                  <span className="block text-note text-muted-foreground">
+                    {ageBandLabel(child.ageBand)}
+                  </span>
+                </span>
+                <Button
                   type="button"
-                  role="radio"
-                  aria-checked={draft.ageBand === band}
-                  onClick={() => setDraft({ ...draft, ageBand: band })}
-                  className="touch-target rounded-2xl border-2 border-border bg-background text-lg font-semibold aria-checked:border-primary aria-checked:bg-primary aria-checked:text-primary-foreground"
+                  variant="soft"
+                  size="round"
+                  aria-label={`${child.nickname} বদলান`}
+                  onClick={() => startEditing(child)}
+                  className="[&_svg]:size-6"
                 >
-                  {ageBandLabel(band)}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <p id="color-label" className="text-base font-semibold">
-              রং
-            </p>
-            <div role="radiogroup" aria-labelledby="color-label" className="mt-1 grid grid-cols-6 gap-2">
-              {CHILD_COLORS.map((color) => (
-                <button
-                  key={color}
+                  <Pencil aria-hidden="true" />
+                </Button>
+                <Button
                   type="button"
-                  role="radio"
-                  aria-checked={draft.color === color}
-                  aria-label={COLOR_NAMES[color]}
-                  onClick={() => setDraft({ ...draft, color })}
-                  className="aspect-square rounded-full border-4 border-transparent outline-offset-2 aria-checked:border-foreground"
-                  style={{ backgroundColor: childColorVar(color) }}
-                />
-              ))}
-            </div>
-          </div>
+                  variant="soft"
+                  size="round"
+                  aria-label={`${child.nickname} মুছুন`}
+                  onClick={() => setToDelete(child)}
+                  className="text-destructive [&_svg]:size-6"
+                >
+                  <Trash2 aria-hidden="true" />
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
 
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              type="button"
-              onClick={() => setDraft(null)}
-              className="touch-target rounded-full bg-secondary text-lg font-bold text-secondary-foreground"
-            >
-              বাদ দিন
-            </button>
-            <button
-              type="submit"
-              disabled={busy || !isNicknameValid(draft.nickname)}
-              className="touch-target rounded-full bg-primary text-lg font-bold text-primary-foreground disabled:opacity-50"
-            >
-              {busy ? "অপেক্ষা করুন…" : "Save করুন"}
-            </button>
-          </div>
-        </form>
-      ) : (
-        <button
+        <Button
           type="button"
+          size="parent"
           onClick={startAdding}
           disabled={!canAddChild(children.length)}
-          className="touch-target mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-xl font-bold text-primary-foreground disabled:opacity-50"
+          className="mt-4 w-full"
         >
-          <Plus className="size-6" aria-hidden="true" />
+          <Plus aria-hidden="true" />
           শিশু যোগ করুন
-        </button>
-      )}
+        </Button>
 
-      <p role="alert" className="mt-2 min-h-6 text-base text-destructive">
-        {error}
-      </p>
+        <p role="alert" className="mt-2 min-h-6 text-note text-destructive">
+          {draft ? "" : error}
+        </p>
+
+        <Sheet open={draft !== null} onOpenChange={(open) => !open && setDraft(null)}>
+          <SheetContent side="bottom">
+            <SheetHeader>
+              <SheetTitle className="text-title">
+                {draft?.id === null ? "নতুন শিশু" : "Profile বদলান"}
+              </SheetTitle>
+              <SheetDescription>ডাকনাম, বয়স ও একটি রং বেছে নিন।</SheetDescription>
+            </SheetHeader>
+            {draft && (
+              <form onSubmit={(event) => void save(event)} className="flex flex-col gap-5 pt-2">
+                <label className="flex flex-col gap-1.5 text-note font-semibold">
+                  ডাকনাম
+                  <Input
+                    value={draft.nickname}
+                    onChange={(event) =>
+                      setDraft({ ...draft, nickname: limitNickname(event.target.value) })
+                    }
+                    autoComplete="off"
+                    className="h-14 rounded-2xl border-2 border-input bg-background px-4 text-lg shadow-none focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/40 md:text-lg"
+                  />
+                </label>
+
+                <div>
+                  <p id="age-label" className="text-note font-semibold">
+                    বয়স
+                  </p>
+                  <div
+                    role="radiogroup"
+                    aria-labelledby="age-label"
+                    className="mt-1.5 grid grid-cols-2 gap-2"
+                  >
+                    {AGE_BANDS.map((band) => (
+                      <button
+                        key={band}
+                        type="button"
+                        role="radio"
+                        aria-checked={draft.ageBand === band}
+                        onClick={() => setDraft({ ...draft, ageBand: band })}
+                        className="press touch-target rounded-2xl border-2 border-input bg-card text-lg font-semibold focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden aria-checked:border-primary aria-checked:bg-primary aria-checked:text-primary-foreground"
+                      >
+                        {ageBandLabel(band)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p id="color-label" className="text-note font-semibold">
+                    রং
+                  </p>
+                  <div
+                    role="radiogroup"
+                    aria-labelledby="color-label"
+                    className="mt-1.5 grid grid-cols-6 gap-2"
+                  >
+                    {CHILD_COLORS.map((color) => (
+                      <button
+                        key={color}
+                        type="button"
+                        role="radio"
+                        aria-checked={draft.color === color}
+                        aria-label={COLOR_NAMES[color]}
+                        onClick={() => setDraft({ ...draft, color })}
+                        className="press aspect-square rounded-full border-4 border-transparent outline-offset-2 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden aria-checked:border-foreground"
+                        style={{ backgroundColor: childColorVar(color) }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <p role="alert" className="min-h-6 text-note text-destructive">
+                  {error}
+                </p>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <Button type="button" variant="soft" size="parent" onClick={() => setDraft(null)}>
+                    বাদ দিন
+                  </Button>
+                  <Button
+                    type="submit"
+                    size="parent"
+                    disabled={busy || !isNicknameValid(draft.nickname)}
+                  >
+                    {busy ? "অপেক্ষা করুন…" : "Save করুন"}
+                  </Button>
+                </div>
+              </form>
+            )}
+          </SheetContent>
+        </Sheet>
 
       <AlertDialog open={toDelete !== null} onOpenChange={(open) => !open && setToDelete(null)}>
         <AlertDialogContent className="max-w-[calc(100vw-2rem)] rounded-3xl sm:max-w-sm">
@@ -254,6 +299,7 @@ export function ChildrenManager() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </section>
+      </section>
+    </Card>
   );
 }
