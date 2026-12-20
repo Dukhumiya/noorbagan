@@ -1,11 +1,12 @@
 import { endActivity, setMealRest } from "@/lib/healthy-use/coordinator";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { PhoneScreen } from "@/components/PhoneScreen";
 import { Button } from "@/components/ui/button";
 import { audioManager } from "@/lib/audio/audio-manager";
+import { commonLine, pickFeedback } from "@/lib/audio/feedback";
 import { useFamily } from "@/lib/family/use-family";
 import { recordProgress } from "@/lib/progress/progress-store";
 import { cn } from "@/lib/utils";
@@ -105,7 +106,19 @@ export function LessonPlayer({
   );
 
   const step = lesson.steps[index];
-  const voice = !choosing && step ? stepVoice(step, line) : undefined;
+  // The reward screen says one reward line, chosen once when the step appears. A meal
+  // gives a star on the plate, so it uses the line that does not promise a garden item.
+  const isMeal = meal !== undefined;
+  const rewardLine = useMemo(
+    () => (isMeal ? commonLine("common/reward-2") : pickFeedback("reward")),
+    [index, isMeal],
+  );
+  const voice =
+    !choosing && step
+      ? step.type === "reward"
+        ? rewardLine.id
+        : stepVoice(step, line)
+      : undefined;
   useEffect(() => {
     if (meal) setMealRest(step?.type === "rest");
     return () => { if (meal) setMealRest(false); };
@@ -304,9 +317,9 @@ export function LessonPlayer({
         )}
         {step.type === "reward" &&
           (meal ? (
-            <MealRewardStep text={lesson.meal_content?.reward_bn ?? ""} />
+            <MealRewardStep text={lesson.meal_content?.reward_bn ?? ""} say={rewardLine.text} />
           ) : (
-            <RewardStep step={step} pieces={pieces} />
+            <RewardStep step={step} pieces={pieces} say={rewardLine.text} />
           ))}
       </div>
 

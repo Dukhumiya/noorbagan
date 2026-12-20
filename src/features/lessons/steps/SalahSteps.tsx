@@ -18,6 +18,7 @@ import { genderNote, getPosture } from "../salah-content";
 import { SalahFigure2D } from "../scenes/SalahPoseFlat";
 import { displayOrder, isNextInSequence } from "../step-rules";
 import { RetryNote } from "./Subtitle";
+import { useAnswerFeedback } from "./use-answer-feedback";
 
 interface FigureProps {
   character: CharacterVariant;
@@ -71,18 +72,24 @@ export function CardOrderStep({
   const [done, setDone] = useState(0);
   const [hint, setHint] = useState(false);
   const shown = displayOrder(step.items);
+  const feedback = useAnswerFeedback();
 
   const tap = (id: string, voice: string) => {
     audioManager.unlock();
-    void audioManager.playVoice(voiceSrc(voice));
     if (!isNextInSequence(step.items, done, id)) {
       setHint(true);
+      feedback.wrong();
       return;
     }
     setHint(false);
+    feedback.clear();
     tapCorrect();
+    const named = audioManager.playVoice(voiceSrc(voice));
     setDone(done + 1);
-    if (done + 1 === step.items.length) onReady();
+    if (done + 1 === step.items.length) {
+      feedback.right(named);
+      onReady();
+    }
   };
 
   return (
@@ -125,7 +132,7 @@ export function CardOrderStep({
           );
         })}
       </ul>
-      <RetryNote hint={hint ? step.hint_bn : null} />
+      <RetryNote hint={hint ? step.hint_bn : null} say={feedback.retry} praise={feedback.praise} />
     </div>
   );
 }

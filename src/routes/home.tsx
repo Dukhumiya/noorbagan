@@ -1,6 +1,15 @@
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
-import { Check, ChevronDown, LayoutGrid, Lock, Sprout, Star, Utensils } from "lucide-react";
-import { useMemo, useState } from "react";
+import {
+  Check,
+  ChevronDown,
+  LayoutGrid,
+  Lock,
+  Sprout,
+  Star,
+  Utensils,
+  Volume2,
+} from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ChildAvatar } from "@/components/ChildAvatar";
 import { OfflineBanner } from "@/components/OfflineBanner";
@@ -22,6 +31,8 @@ import { allGamesForChild, pickTodaysLesson } from "@/features/lessons/today";
 import { gardenPlacements } from "@/game/garden-items";
 import { useTransientPose } from "@/game/use-transient-pose";
 import { audioManager } from "@/lib/audio/audio-manager";
+import { commonLine } from "@/lib/audio/feedback";
+import { voiceSrc } from "@/lib/audio/voice-src";
 import { getActiveChildId } from "@/lib/family/active-child";
 import { useFamily } from "@/lib/family/use-family";
 import { useMeals } from "@/lib/progress/meal-store";
@@ -72,6 +83,32 @@ function ChildHome() {
     setOpen(open);
     if (!open && search.games) void navigate({ to: "/home", search: {}, replace: true });
   };
+  // A tapped line is said and, while it is said, written in a bubble above the cards.
+  const [said, setSaid] = useState<string | null>(null);
+  const turn = useRef(0);
+  const say = (id: string, bubble = true) => {
+    audioManager.unlock();
+    turn.current += 1;
+    const mine = turn.current;
+    setSaid(bubble ? commonLine(id).text : null);
+    void audioManager.playVoiceOrWait(voiceSrc(id)).then(() => {
+      if (turn.current === mine) setSaid(null);
+    });
+  };
+  useEffect(() => () => audioManager.stopVoice(), []);
+  const speaker = (id: string, bubble: boolean) => (
+    <Button
+      type="button"
+      variant="soft"
+      size="round"
+      aria-label="শুনি"
+      data-testid={`say-${id.replace("common/", "")}`}
+      onClick={() => say(id, bubble)}
+      className="shrink-0 bg-card/95 text-card-foreground shadow-rest"
+    >
+      <Volume2 aria-hidden="true" />
+    </Button>
+  );
   const sky = useSky();
   const { children } = useFamily();
   const activeChild = children.find((child) => child.id === getActiveChildId());
@@ -148,8 +185,14 @@ function ChildHome() {
           items={items}
           sky={sky}
           paused={gamesOpen}
-          onTapNoor={() => playNoor("wave")}
-          onTapAmina={() => playAmina("wave")}
+          onTapNoor={() => {
+            playNoor("wave");
+            say("common/home-noor");
+          }}
+          onTapAmina={() => {
+            playAmina("wave");
+            say("common/home-amina");
+          }}
         />
       </div>
 
@@ -173,7 +216,19 @@ function ChildHome() {
         </Link>
       </Button>
 
-      <div className="absolute inset-x-0 bottom-0 flex flex-col items-end gap-3 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      {/* The spoken line, written in the sky so it never covers the characters. */}
+      {said !== null && (
+        <p
+          aria-live="polite"
+          data-testid="home-said"
+          className="absolute inset-x-5 top-[max(6.5rem,calc(env(safe-area-inset-top)+5.5rem))] z-10 rounded-3xl bg-card/95 px-5 py-3 text-center text-2xl leading-snug font-semibold text-card-foreground shadow-soft"
+        >
+          {said}
+        </p>
+      )}
+
+      {/* Only the cards take taps: the gaps between them leave নূর and আমিনা tappable. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-end gap-3 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] [&>*]:pointer-events-auto">
         <OfflineBanner className="self-stretch" />
         {games.length > 0 && (
           <Button
@@ -217,16 +272,19 @@ function ChildHome() {
             </span>
           </Card>
         ) : today.kind === "lesson" ? (
-          <Card asChild tone="tappable" className={cardClass}>
-            <Link
-              to="/lesson/$lessonId"
-              params={{ lessonId: today.lesson.id }}
-              onClick={() => audioManager.unlock()}
-              data-testid="today-card"
-            >
-              {cardBody("আজকের পাঠ", `আজ চলো আমরা ${today.lesson.title_bn}`)}
-            </Link>
-          </Card>
+          <div className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+            <Card asChild tone="tappable" className={cardClass}>
+              <Link
+                to="/lesson/$lessonId"
+                params={{ lessonId: today.lesson.id }}
+                onClick={() => audioManager.unlock()}
+                data-testid="today-card"
+              >
+                {cardBody("আজকের পাঠ", `আজ চলো আমরা ${today.lesson.title_bn}`)}
+              </Link>
+            </Card>
+            {speaker("common/home-today", true)}
+          </div>
         ) : today.kind === "all-done" ? (
           <Card asChild tone="tappable" className={cardClass}>
             <button type="button" onClick={() => setGamesOpen(true)} data-testid="today-card">
@@ -245,6 +303,12 @@ function ChildHome() {
           <SheetHeader>
             <SheetTitle>সব খেলা</SheetTitle>
           </SheetHeader>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 pt-1">
+            <p className="min-w-0 text-xl text-muted-foreground" data-testid="games-line">
+              {commonLine("common/home-games").text}
+            </p>
+            {speaker("common/home-games", false)}
+          </div>
           <ul className="flex flex-col gap-3 pt-2" data-testid="all-games">
             {games.map((entry, index) => {
               const open = openGame === entry.game;

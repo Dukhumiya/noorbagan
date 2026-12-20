@@ -1,0 +1,205 @@
+{
+  "common/home-amina": {
+    "fingerprint": "842e4a6ec863935d",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "আসসালামু আলাইকুম! আমি আমিনা। আজ কোন খেলাটা খেলবে?",
+    "speak": "আস্‌সালা-মু আলাইকুম! আমি আমিনা। আজ কোন খেলাটা খেলবে?"
+  },
+  "common/home-games": {
+    "fingerprint": "8ebd66a1541074fc",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "সব খেলা খোলা। যেটা ইচ্ছা বেছে নাও।",
+    "speak": "সব খেলা খোলা। যেটা ইচ্ছা বেছে নাও।"
+  },
+  "common/home-noor": {
+    "fingerprint": "5a57a9de35bc5733",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আসসালামু আলাইকুম! আমি নূর। চলো, আজ একসাথে শিখি, ইনশাআল্লাহ।",
+    "speak": "আস্‌সালা-মু আলাইকুম! আমি নূর। চলো, আজ একসাথে শিখি, ইন্‌শা-আল্লা-হ।"
+  },
+  "common/home-today": {
+    "fingerprint": "1204501b4693b9d9",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এটা আজকের জন্য আমার পছন্দ। চাইলে অন্য খেলাও খেলতে পারো।",
+    "speak": "এটা আজকের জন্য আমার পছন্দ। চাইলে অন্য খেলাও খেলতে পারো।"
+  },
+  "common/praise-1": {
+    "fingerprint": "47ac5dc82d362112",
+    "voice": "Puck",
+    "role": "cheer",
+    "text": "মাশাআল্লাহ! খুব সুন্দর হয়েছে।",
+    "speak": "মা-শা-আল্লা-হ! খুব সুন্দর হয়েছে।"
+  },
+  "common/praise-2": {
+    "fingerprint": "c975832166eb2c7e",
+    "voice": "Puck",
+    "role": "cheer",
+    "text": "আলহামদুলিল্লাহ! তুমি পারলে।",
+    "speak": "আল্‌হাম্‌দুলিল্লা-হ! তুমি পারলে।"
+  },
+  "common/praise-3": {
+    "fingerprint": "91dce247cc8e524b",
+    "voice": "Puck",
+    "role": "cheer",
+    "text": "দারুণ! একদম ঠিক।",
+    "speak": "দারুণ! একদম ঠিক।"
+  },
+  "common/retry-1": {
+    "fingerprint": "7a1fdd531380ef4d",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "কোনো সমস্যা নেই। চলো, আবার দেখি।",
+    "speak": "কোনো সমস্যা নেই। চলো, আবার দেখি।"
+  },
+  "common/retry-2": {
+    "fingerprint": "da0dceb87e35c4d4",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "ভুল থেকেও আমরা শিখি। আরেকবার চেষ্টা করো।",
+    "speak": "ভুল থেকেও আমরা শিখি। আরেকবার চেষ্টা করো।"
+  },
+  "common/reward-1": {
+    "fingerprint": "7d042a60ad12a63e",
+    "voice": "Puck",
+    "role": "cheer",
+    "text": "মাশাআল্লাহ! তোমার বাগানে নতুন কিছু এসেছে।",
+    "speak": "মা-শা-আল্লা-হ! তোমার বাগানে নতুন কিছু এসেছে।"
+  },
+  "common/reward-2": {
+    "fingerprint": "de75a6c9a35157eb",
+    "voice": "Puck",
+    "role": "cheer",
+    "text": "আলহামদুলিল্লাহ! ভালো কাজে বাগান সুন্দর হয়।",
+    "speak": "আল্‌হাম্‌দুলিল্লা-হ! ভালো কাজে বাগান সুন্দর হয়।"
+  },
+  "dev/pron-1": {
+    "fingerprint": "36c6dbceb1af4c6f",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমরা বলি সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম।",
+    "speak": "আমরা বলি সাল্লাল্লা-হু আলাইহি ওয়া সাল্লাম।"
+  },
+  "dev/pron-10": {
+    "fingerprint": "77603cb4d6aa9cba",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমরা বলি বিসমিল্লাহ।",
+    "speak": "আমরা বলি বিস্‌মিল্লা-হ।"
+  },
+  "dev/pron-11": {
+    "fingerprint": "486b2e84b0076ef0",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমরা বলি কুরআন।",
+    "speak": "আমরা বলি কুর্‌আন।"
+  },
+  "dev/pron-12": {
+    "fingerprint": "4b5fc397fd5277ac",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমরা বলি সালাত।",
+    "speak": "আমরা বলি সালা-ত।"
+  },
+  "dev/pron-2": {
+    "fingerprint": "8a50970eee122027",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমরা বলি ওয়া আলাইকুমুস সালাম।",
+    "speak": "আমরা বলি ওয়া আলাইকুমুস্‌ সালা-ম।"
+  },
+  "dev/pron-3": {
+    "fingerprint": "30228fdb80ea2d5a",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমরা বলি জাযাকাল্লাহু খাইরান।",
+    "speak": "আমরা বলি জাযা-কাল্লা-হু খাইরান।"
+  },
+  "dev/pron-4": {
+    "fingerprint": "a82b2b91189d966b",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমরা বলি আসসালামু আলাইকুম।",
+    "speak": "আমরা বলি আস্‌সালা-মু আলাইকুম।"
+  },
+  "dev/pron-5": {
+    "fingerprint": "a394826db4a8dec1",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমরা বলি আস্তাগফিরুল্লাহ।",
+    "speak": "আমরা বলি আস্‌তাগ্‌ফিরুল্লা-হ।"
+  },
+  "dev/pron-6": {
+    "fingerprint": "972bdd35981adb32",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমরা বলি আলহামদুলিল্লাহ।",
+    "speak": "আমরা বলি আল্‌হাম্‌দুলিল্লা-হ।"
+  },
+  "dev/pron-7": {
+    "fingerprint": "09c70e0d6eba4112",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমরা বলি সুবহানাল্লাহ।",
+    "speak": "আমরা বলি সুব্‌হা-নাল্লা-হ।"
+  },
+  "dev/pron-8": {
+    "fingerprint": "12ab2a04cfc1e83a",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমরা বলি ইনশাআল্লাহ।",
+    "speak": "আমরা বলি ইন্‌শা-আল্লা-হ।"
+  },
+  "dev/pron-9": {
+    "fingerprint": "e39ab072d1a8734f",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমরা বলি মাশাআল্লাহ।",
+    "speak": "আমরা বলি মা-শা-আল্লা-হ।"
+  },
+  "healthy-use-break": {
+    "fingerprint": "3e7887602cd399e0",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "আজ অনেক শিখেছি! এখন চোখকে বিশ্রাম দিই।",
+    "speak": "আজ অনেক শিখেছি! এখন চোখকে বিশ্রাম দিই।"
+  },
+  "healthy-use-prayer-asr": {
+    "fingerprint": "5eebc94cc4607bfc",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এখন আসর এর সময়। চলো সালাতের জন্য তৈরি হই।",
+    "speak": "এখন আসর এর সময়। চলো সালা-তের জন্য তৈরি হই।"
+  },
+  "healthy-use-prayer-dhuhr": {
+    "fingerprint": "e34b69b20d6fd325",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এখন যোহর এর সময়। চলো সালাতের জন্য তৈরি হই।",
+    "speak": "এখন যোহর এর সময়। চলো সালা-তের জন্য তৈরি হই।"
+  },
+  "healthy-use-prayer-fajr": {
+    "fingerprint": "778402806ae07d59",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এখন ফজর এর সময়। চলো সালাতের জন্য তৈরি হই।",
+    "speak": "এখন ফজর এর সময়। চলো সালা-তের জন্য তৈরি হই।"
+  },
+  "healthy-use-prayer-isha": {
+    "fingerprint": "0013509e540e5f47",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এখন ইশা এর সময়। চলো সালাতের জন্য তৈরি হই।",
+    "speak": "এখন ইশা এর সময়। চলো সালা-তের জন্য তৈরি হই।"
+  },
+  "healthy-use-prayer-maghrib": {
+    "fingerprint": "165dc3261ca47ab5",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এখন মাগরিব এর সময়। চলো সালাতের জন্য তৈরি হই।",
+    "speak": "এখন মাগরিব এর সময়। চলো সালা-তের জন্য তৈরি হই।"
+  }
+}

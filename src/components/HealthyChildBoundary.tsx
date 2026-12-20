@@ -8,6 +8,7 @@ import { extendToday } from "@/lib/progress/usage-store";
 import { audioManager } from "@/lib/audio/audio-manager";
 import { voiceSrc } from "@/features/lessons/lesson-library";
 import content from "@/content/healthy-use.json";
+import { prayerVoiceId } from "@/lib/audio/voice-lines";
 import { ParentGate } from "@/components/parent/ParentGate";
 export function HealthyChildBoundary({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
@@ -29,14 +30,17 @@ export function HealthyChildBoundary({ children }: { children: ReactNode }) {
       </PhoneScreen>
     );
   if (health.block === "prayer" && health.prayer)
-    return <PrayerPause name={content.prayers[health.prayer]} />;
+    return <PrayerPause name={content.prayers[health.prayer]} prayer={health.prayer} />;
   if (health.block === "break" && health.childId) return <DailyBreak childId={health.childId} />;
   return children;
 }
-function PrayerPause({ name }: { name: string }) {
+function PrayerPause({ name, prayer }: { name: string; prayer: string }) {
+  // The one line on screen is also said, in the clip made for this prayer.
   useEffect(() => {
     audioManager.stopAll();
-  }, []);
+    void audioManager.playVoice(voiceSrc(prayerVoiceId(prayer)));
+    return () => audioManager.stopVoice();
+  }, [prayer]);
   return (
     <PhoneScreen
       className="flex items-center justify-center bg-paper px-7 text-center"

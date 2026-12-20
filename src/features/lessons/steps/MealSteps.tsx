@@ -8,6 +8,7 @@ import { tapCorrect } from "@/lib/haptics";
 import { heldLongEnough, restVoice, rightHand, washTap } from "@/lib/progress/meal-rules";
 import { HandDrawing, PlateDrawing } from "../scenes/MealSceneFlat";
 import { RetryNote } from "./Subtitle";
+import { useAnswerFeedback } from "./use-answer-feedback";
 import { toBanglaDigits } from "@/lib/bangla";
 
 export function InteractiveSceneStep({
@@ -23,6 +24,7 @@ export function InteractiveSceneStep({
   const [solved, setSolved] = useState(false);
   const [retry, setRetry] = useState(false);
   const countRef = useRef(0);
+  const feedback = useAnswerFeedback();
   function tap(id: string) {
     audioManager.unlock();
     if (step.interaction === "wash") {
@@ -32,9 +34,10 @@ export function InteractiveSceneStep({
       tapCorrect();
       setCount(next);
       const voice = step.items[next - 1]?.voice;
-      if (voice) void audioManager.playVoice(voiceSrc(voice));
+      const named = voice ? audioManager.playVoice(voiceSrc(voice)) : undefined;
       if (next === 3) {
         setSolved(true);
+        feedback.right(named);
         onReady();
       }
     } else if (!solved) {
@@ -44,9 +47,12 @@ export function InteractiveSceneStep({
         tapCorrect();
         setSolved(true);
         onReady();
-        if (playDay >= 4 && step.day_four_voice)
+        // From the fourth day the extra line is said here; otherwise one praise line.
+        if (playDay >= 4 && step.day_four_voice) {
+          feedback.clear();
           void audioManager.playVoice(voiceSrc(step.day_four_voice));
-      }
+        } else feedback.right();
+      } else feedback.wrong();
     }
   }
   return (
@@ -90,7 +96,7 @@ export function InteractiveSceneStep({
           ))}
         </div>
       )}
-      <RetryNote hint={retry ? step.hint_bn : null} />
+      <RetryNote hint={retry ? step.hint_bn : null} say={feedback.retry} praise={feedback.praise} />
     </div>
   );
 }
@@ -212,7 +218,7 @@ export function RestStep({
     </div>
   );
 }
-export function MealRewardStep({ text }: { text: string }) {
+export function MealRewardStep({ text, say }: { text: string; say: string }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-5 px-6 text-center">
       <svg viewBox="0 0 360 360" className="w-72" role="img" aria-label="প্লেটে একটি তারা">
@@ -226,6 +232,9 @@ export function MealRewardStep({ text }: { text: string }) {
         />
       </svg>
       <h1 className="text-heading font-bold">{text}</h1>
+      <p className="text-2xl font-semibold" data-testid="reward-line">
+        {say}
+      </p>
     </div>
   );
 }

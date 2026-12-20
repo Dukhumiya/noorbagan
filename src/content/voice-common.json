@@ -1,0 +1,46 @@
+{
+  "common/home-noor": {
+    "text": "আসসালামু আলাইকুম! আমি নূর। চলো, আজ একসাথে শিখি, ইনশাআল্লাহ।",
+    "role": "noor"
+  },
+  "common/home-amina": {
+    "text": "আসসালামু আলাইকুম! আমি আমিনা। আজ কোন খেলাটা খেলবে?",
+    "role": "amina"
+  },
+  "common/home-games": {
+    "text": "সব খেলা খোলা। যেটা ইচ্ছা বেছে নাও।",
+    "role": "noor"
+  },
+  "common/home-today": {
+    "text": "এটা আজকের জন্য আমার পছন্দ। চাইলে অন্য খেলাও খেলতে পারো।",
+    "role": "noor"
+  },
+  "common/praise-1": {
+    "text": "মাশাআল্লাহ! খুব সুন্দর হয়েছে।",
+    "role": "cheer"
+  },
+  "common/praise-2": {
+    "text": "আলহামদুলিল্লাহ! তুমি পারলে।",
+    "role": "cheer"
+  },
+  "common/praise-3": {
+    "text": "দারুণ! একদম ঠিক।",
+    "role": "cheer"
+  },
+  "common/retry-1": {
+    "text": "কোনো সমস্যা নেই। চলো, আবার দেখি।",
+    "role": "amina"
+  },
+  "common/retry-2": {
+    "text": "ভুল থেকেও আমরা শিখি। আরেকবার চেষ্টা করো।",
+    "role": "amina"
+  },
+  "common/reward-1": {
+    "text": "মাশাআল্লাহ! তোমার বাগানে নতুন কিছু এসেছে।",
+    "role": "cheer"
+  },
+  "common/reward-2": {
+    "text": "আলহামদুলিল্লাহ! ভালো কাজে বাগান সুন্দর হয়।",
+    "role": "cheer"
+  }
+}

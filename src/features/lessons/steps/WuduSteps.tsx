@@ -21,6 +21,7 @@ import {
 } from "../wudu-rules";
 import { WuduChildFigure } from "../scenes/WuduGhatFlat";
 import { RetryNote } from "./Subtitle";
+import { useAnswerFeedback } from "./use-answer-feedback";
 
 /** A fresh choice for this lesson only; nothing is added to the child profile. */
 export function WuduCharacterChoice({
@@ -78,6 +79,7 @@ export function WuduSequenceStep({
   const [state, setState] = useState(() => initialWuduState(step.items));
   const stateRef = useRef(state);
   const current = step.items[state.itemIndex];
+  const feedback = useAnswerFeedback();
 
   function tapPart(part: WuduPart) {
     audioManager.unlock();
@@ -94,10 +96,16 @@ export function WuduSequenceStep({
     stateRef.current = result.state;
     setState(result.state);
 
-    if (!result.correct) return;
+    if (!result.correct) {
+      // The retry line is spoken only when its words and the hint are shown.
+      if (result.state.hint) feedback.wrong();
+      return;
+    }
+    feedback.clear();
     tapCorrect();
-    void audioManager.playVoice(voiceSrc(currentItem.voice));
+    const named = audioManager.playVoice(voiceSrc(currentItem.voice));
     if (result.state.complete) {
+      feedback.right(named);
       onWaterSaved(waterSaved(result.state));
       onReady();
     }
@@ -139,7 +147,11 @@ export function WuduSequenceStep({
             ? `${toBanglaDigits(state.pour)} / ${toBanglaDigits(current.pours)}`
             : ""}
       </p>
-      <RetryNote hint={state.hint ? step.hint_bn : null} />
+      <RetryNote
+        hint={state.hint ? step.hint_bn : null}
+        say={feedback.retry}
+        praise={feedback.praise}
+      />
     </div>
   );
 }

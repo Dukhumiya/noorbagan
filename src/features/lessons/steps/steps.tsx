@@ -20,6 +20,7 @@ import { LessonSceneHost } from "../LessonSceneHost";
 import { getPicture } from "../pictures";
 import { displayOrder, DUA_REPEATS, isNextInSequence } from "../step-rules";
 import { RetryNote, Subtitle } from "./Subtitle";
+import { useAnswerFeedback } from "./use-answer-feedback";
 
 export function IntroStep({ step }: { step: StepOf<"intro"> }) {
   return (
@@ -79,18 +80,24 @@ export function TapSequenceStep({
   const [done, setDone] = useState(0);
   const [hint, setHint] = useState(false);
   const shown = displayOrder(step.items);
+  const feedback = useAnswerFeedback();
 
   const tap = (id: string, voice: string) => {
     audioManager.unlock();
-    void audioManager.playVoice(voiceSrc(voice));
     if (!isNextInSequence(step.items, done, id)) {
       setHint(true);
+      feedback.wrong();
       return;
     }
     setHint(false);
+    feedback.clear();
     tapCorrect();
+    const named = audioManager.playVoice(voiceSrc(voice));
     setDone(done + 1);
-    if (done + 1 === step.items.length) onReady();
+    if (done + 1 === step.items.length) {
+      feedback.right(named);
+      onReady();
+    }
   };
 
   return (
@@ -134,7 +141,11 @@ export function TapSequenceStep({
             );
           })}
         </ul>
-        <RetryNote hint={hint ? step.hint_bn : null} />
+        <RetryNote
+          hint={hint ? step.hint_bn : null}
+          say={feedback.retry}
+          praise={feedback.praise}
+        />
       </div>
     </div>
   );
@@ -143,14 +154,16 @@ export function TapSequenceStep({
 export function ChooseStep({ step, onReady }: { step: StepOf<"choose">; onReady: () => void }) {
   const [picked, setPicked] = useState<string | null>(null);
   const solved = picked === step.answer;
+  const feedback = useAnswerFeedback();
 
   const pick = (id: string) => {
     audioManager.unlock();
     setPicked(id);
     if (id === step.answer) {
       tapCorrect();
+      feedback.right();
       onReady();
-    }
+    } else feedback.wrong();
   };
 
   return (
@@ -221,7 +234,11 @@ export function ChooseStep({ step, onReady }: { step: StepOf<"choose">; onReady:
           );
         })}
       </ul>
-      <RetryNote hint={picked !== null && !solved ? step.hint_bn : null} />
+      <RetryNote
+        hint={picked !== null && !solved ? step.hint_bn : null}
+        say={feedback.retry}
+        praise={feedback.praise}
+      />
     </div>
   );
 }
@@ -244,9 +261,11 @@ export function DuaStep({ step, onReady }: { step: StepOf<"dua">; onReady: () =>
     setPlaying(true);
     for (let round = 0; round < DUA_REPEATS; round += 1) {
       if (!alive.current) return;
-      await audioManager.playVoice(
+      const result = await audioManager.playVoice(
         voiceSrc(reminder && step.reminder ? step.reminder.voice : step.voice),
       );
+      // A missing recording is not waited for: the words stay on screen and the child goes on.
+      if (result !== "played") break;
     }
     if (!alive.current) return;
     setPlaying(false);
@@ -343,7 +362,16 @@ export function MissionStep({ step }: { step: StepOf<"mission"> }) {
   );
 }
 
-export function RewardStep({ step, pieces = 0 }: { step: StepOf<"reward">; pieces?: number }) {
+export function RewardStep({
+  step,
+  pieces = 0,
+  say,
+}: {
+  step: StepOf<"reward">;
+  pieces?: number;
+  /** The line the voice speaks as the reward appears. */
+  say: string;
+}) {
   const name = rewardName(step.garden_item, pieces);
   return (
     <div className="flex h-full flex-col items-center justify-center gap-5 px-6 text-center">
@@ -363,7 +391,9 @@ export function RewardStep({ step, pieces = 0 }: { step: StepOf<"reward">; piece
           />
         ))}
       </p>
-      <h1 className="text-heading font-bold">খুব ভালো!</h1>
+      <h1 className="text-heading leading-snug font-bold" data-testid="reward-line">
+        {say}
+      </h1>
       <svg
         viewBox="-50 -95 100 105"
         className="h-40 w-40 rounded-[2rem] bg-accent shadow-soft"

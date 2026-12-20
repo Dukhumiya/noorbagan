@@ -5,7 +5,12 @@
 
 - [x] 2026-12-20: daily wall removed; all daily lessons open any time, "আজকের পাঠ" is a suggestion, "সব খেলা" on Child Home.
 
+# Voice-over
+- [x] Step 1 (2026-12-20): voice system (voices, roles, pronunciation, manifest), /dev/voice, and the 29 home, feedback, healthy-use and pronunciation-sample clips.
+- [ ] Step 2: the owner's next prompt generates the lesson clips (`bun scripts/voice-generate.ts all`); until then lesson narration is silent with text on screen.
+
 # Waiting
+- [ ] User: human recordings (qari / Arabic teacher) for the 72 clips in `public/audio/voice/HUMAN-NEEDED.md`; they are never generated.
 - [ ] User: scholar/qari review of the 14 Arabic and Quran reading lessons (harakat, joining, sukun-shadda, first-words, makhraj, quran-words, arabic-numbers): Bangla pronunciation spellings, the three makhraj groups, the surah and ayah numbers of the 8 Quran words, and the Arabic text; all stay `verified: false` until then.
 - [ ] User: human recordings for those lessons as `public/audio/voice/arabic-prep/<lesson-id>/<step>.mp3`; none exist yet, so the lessons are silent with text on screen.
 - [ ] User: fill the boys'/girls' posture differences in `src/content/salah-postures.json`; scholar review of `duas.json` and the masjid lessons; human recordings for them.
