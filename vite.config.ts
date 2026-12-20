@@ -10,6 +10,8 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { VitePWA } from "vite-plugin-pwa";
 
+import { voicePacks } from "./scripts/vite-voice-packs";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
@@ -17,18 +19,30 @@ export default defineConfig({
     server: { entry: "server" },
   },
   plugins: [
+    // The list of each game's voice clips (/voice-packs.json), saved for offline play later.
+    voicePacks(),
     // Offline support. The worker is generated here and registered only from
     // src/lib/pwa/register-sw.ts, which refuses dev, iframes and Lovable previews.
+    // "prompt": a new version waits instead of taking over in the middle of a lesson.
     VitePWA({
       strategies: "generateSW",
-      registerType: "autoUpdate",
+      registerType: "prompt",
       injectRegister: null,
       filename: "sw.js",
       outDir: "dist/client",
       manifest: false,
       devOptions: { enabled: false },
       workbox: {
-        globPatterns: ["**/*.{js,css,woff2,woff,png,svg,ico,webmanifest,mp3,ogg,wav}"],
+        skipWaiting: false,
+        clientsClaim: false,
+        globPatterns: [
+          "**/*.{js,css,woff2,woff,png,svg,ico,webmanifest}",
+          "offline.html",
+          // Only the small core clips; each game's clips are a pack saved later.
+          "audio/voice/common/**",
+          "audio/voice/*.mp3",
+        ],
+        globIgnores: ["audio/voice/dev/**", "audio/voice/sample/**", "**/*.md"],
         navigateFallback: null,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
@@ -36,13 +50,34 @@ export default defineConfig({
             urlPattern: ({ url, sameOrigin }) =>
               sameOrigin && url.pathname.startsWith("/audio/voice/"),
             handler: "CacheFirst",
-            options: { cacheName: "nb-voice" },
+            // iPhone asks for audio in parts: answer them from the whole saved clip, and
+            // never store a partial answer. Packs are removed by the parent, not by age.
+            options: {
+              cacheName: "nb-voice",
+              rangeRequests: true,
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname === "/voice-packs.json",
+            handler: "NetworkFirst",
+            options: { cacheName: "nb-pages" },
           },
           {
             // Pages: fresh from the network when online, the saved copy when offline.
+            // A weak signal gives up after four seconds; a page never saved shows offline.html.
             urlPattern: ({ request, url }) =>
-              request.mode === "navigate" && !url.pathname.startsWith("/~oauth"),
+              request.mode === "navigate" &&
+              !url.pathname.startsWith("/~oauth") &&
+              !url.pathname.startsWith("/dev/voice"),
             handler: "NetworkFirst",
+            options: {
+              cacheName: "nb-pages",
+              networkTimeoutSeconds: 4,
+              expiration: { maxEntries: 40 },
+              cacheableResponse: { statuses: [200] },
+              precacheFallback: { fallbackURL: "/offline.html" },
+            },
           },
           {
             // Built files have a fingerprint in their name, so a saved copy never goes stale.

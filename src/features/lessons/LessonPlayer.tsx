@@ -128,6 +128,11 @@ export function LessonPlayer({
     return () => { if (meal) setMealRest(false); };
   }, [meal !== undefined, step?.type]);
 
+  // On Wi-Fi the game's clips are saved in the background, for playing without internet.
+  useEffect(() => {
+    void import("@/lib/pwa/voice-packs").then((module) => module.saveLessonPacksQuietly(lesson));
+  }, [lesson]);
+
   useEffect(() => {
     if (voice !== undefined && !finished) void audioManager.playVoice(voiceSrc(voice));
     return () => audioManager.stopVoice();

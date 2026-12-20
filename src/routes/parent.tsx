@@ -5,6 +5,12 @@ import { useState } from "react";
 
 import { OfflineBanner } from "@/components/OfflineBanner";
 import { InstallHint } from "@/components/parent/InstallHint";
+import { UpdateCard } from "@/components/parent/UpdateCard";
+import { SyncStatus } from "@/components/parent/SyncStatus";
+import { VoicePacks } from "@/components/parent/VoicePacks";
+import { FriendlyState } from "@/components/FriendlyState";
+import { useFamily } from "@/lib/family/use-family";
+import { useOnline } from "@/lib/use-online";
 import { MealSettings } from "@/components/parent/MealSettings";
 import { ParentIntro } from "@/components/parent/ParentIntro";
 import { ChildrenManager } from "@/components/parent/ChildrenManager";
@@ -49,6 +55,10 @@ function ParentArea() {
   const muted = useMuted();
   const { ready, session } = useSession();
   const [signingOut, setSigningOut] = useState(false);
+  const online = useOnline();
+  const family = useFamily();
+  // A brand-new phone without internet: no child can be made yet, so say what is needed.
+  const needsInternetFirst = !online && family.ready && family.children.length === 0;
 
   const signOut = async () => {
     if (signingOut) return;
@@ -72,6 +82,26 @@ function ParentArea() {
       <OfflineBanner />
       <ParentIntro />
       <InstallHint />
+      <UpdateCard />
+
+      {needsInternetFirst && (
+        <Card className="p-5" data-testid="first-run-offline">
+          <FriendlyState
+            tone="sun"
+            title="প্রথমবার শুরু করতে একবার ইন্টারনেট লাগবে"
+            note="ইন্টারনেট চালু করে আবার খুলুন। এরপর ইন্টারনেট ছাড়াও খেলা যাবে, ইনশাআল্লাহ।"
+          >
+            <Button
+              type="button"
+              size="parent"
+              className="mt-2 w-full"
+              onClick={() => window.location.reload()}
+            >
+              আবার চেষ্টা
+            </Button>
+          </FriendlyState>
+        </Card>
+      )}
 
       {!ready ? (
         <Card className="flex flex-col gap-4 p-5" data-testid="parent-loading">
@@ -85,11 +115,14 @@ function ParentArea() {
         <ParentAuth />
       )}
 
+      <SyncStatus />
+
       {/* Shown for the children this phone remembers, also without internet. */}
       <ProgressPanel />
       <TodayLessonPicker />
       <MealSettings />
       <HealthyUseSettings />
+      <VoicePacks />
 
       <Card asChild className="touch-target flex items-center justify-between gap-4 p-5">
         <label>

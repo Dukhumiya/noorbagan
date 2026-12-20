@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f8f1df" />
+    <title>নূর বাগান</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        background: #f8f1df;
+        color: #3a3226;
+        font-family: "Hind Siliguri", "Noto Sans Bengali", "Kohinoor Bangla", system-ui, sans-serif;
+        line-height: 1.5;
+        -webkit-text-size-adjust: 100%;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        max-width: 26rem;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0 auto;
+        padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+        text-align: center;
+      }
+      .figure { position: relative; width: 190px; height: 210px; margin-top: 8px; }
+      .glow {
+        position: absolute;
+        inset: 10px 0 0;
+        border-radius: 50%;
+        background: radial-gradient(circle, #f6d98a 0%, #f3e3b3 45%, rgba(248, 241, 223, 0) 72%);
+        animation: breathe 5s ease-in-out infinite;
+      }
+      .figure svg { position: relative; display: block; width: 100%; height: 100%; }
+      @keyframes breathe {
+        0%, 100% { transform: scale(0.94); opacity: 0.75; }
+        50% { transform: scale(1.04); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .glow { animation: none; }
+      }
+      h1 { margin: 8px 0 0; font-size: 2.1rem; line-height: 1.25; }
+      .line { margin: 0; font-size: 1.25rem; color: #5b5142; }
+      .status { margin: 0; min-height: 1.6em; font-size: 1.1rem; font-weight: 600; color: #2f6f5b; }
+      button {
+        width: 100%;
+        min-height: 68px;
+        margin-top: 4px;
+        border: 0;
+        border-radius: 999px;
+        background: #3f8f6b;
+        color: #ffffff;
+        font: inherit;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+      button:focus-visible, a:focus-visible { outline: 3px solid #3a3226; outline-offset: 3px; }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 64px;
+        padding: 0 20px;
+        color: #2f6f5b;
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+      .parent {
+        width: 100%;
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid #d9cdb0;
+        font-size: 0.95rem;
+        color: #5b5142;
+      }
+      .parent h2 { margin: 0 0 6px; font-size: 0.95rem; font-weight: 600; }
+      .parent p { margin: 2px 0; }
+      .arabic {
+        font-family: "Noto Naskh Arabic", "Geeza Pro", "Scheherazade New", "Traditional Arabic", serif;
+        font-size: 1.7rem;
+        line-height: 2;
+        color: #3a3226;
+      }
+      .source { font-size: 0.85rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- Noor, faceless: the same shapes and colours as the app's flat drawing. -->
+      <div class="figure" aria-hidden="true">
+        <div class="glow"></div>
+        <svg viewBox="-55 -18 110 146" role="presentation" focusable="false">
+          <ellipse cx="-9" cy="118" rx="9" ry="5" fill="#8a6a4f" />
+          <ellipse cx="9" cy="118" rx="9" ry="5" fill="#8a6a4f" />
+          <rect x="-17" y="82" width="14" height="34" rx="6" fill="#f4efe2" />
+          <rect x="3" y="82" width="14" height="34" rx="6" fill="#f4efe2" />
+          <path d="M-18 40 Q0 32 18 40 L26 92 Q0 100 -26 92 Z" fill="#5aa9a3" />
+          <rect x="-28" y="42" width="12" height="42" rx="6" fill="#5aa9a3" />
+          <circle cx="-22" cy="86" r="6.5" fill="#e9c2a0" />
+          <rect x="16" y="42" width="12" height="42" rx="6" fill="#5aa9a3" />
+          <circle cx="22" cy="86" r="6.5" fill="#e9c2a0" />
+          <circle cx="0" cy="20" r="21" fill="#e9c2a0" />
+          <path d="M-17 6 Q0 -12 17 6 L16 10 Q0 3 -16 10 Z" fill="#fbf8ef" />
+        </svg>
+      </div>
+
+      <h1>ইন্টারনেট নেই।</h1>
+      <p class="line">একটু পরে আবার চেষ্টা করি, ইনশাআল্লাহ।</p>
+      <p class="status" id="status" role="status"></p>
+      <button type="button" id="retry">আবার চেষ্টা</button>
+      <a class="back" href="/">বাগানে ফিরি</a>
+
+      <!-- verified:false until a scholar checks the Arabic, pronunciation, meaning and reference. -->
+      <section class="parent" data-verified="false">
+        <h2>অভিভাবকের জন্য</h2>
+        <p class="arabic" lang="ar" dir="rtl">إِنَّ اللَّهَ مَعَ الصَّابِرِينَ</p>
+        <p>ইন্নাল্লা-হা মা‘আস্‌ সা-বিরীন</p>
+        <p>নিশ্চয়ই আল্লাহ ধৈর্যশীলদের সাথে আছেন।</p>
+        <p class="source">সূরা আল-বাকারা, ২:১৫৩</p>
+      </section>
+    </main>
+    <script>
+      document.getElementById("retry").addEventListener("click", function () {
+        location.reload();
+      });
+      window.addEventListener("online", function () {
+        document.getElementById("status").textContent = "ইন্টারনেট ফিরে এসেছে";
+        setTimeout(function () {
+          location.reload();
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

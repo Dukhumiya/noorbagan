@@ -9,6 +9,8 @@
  * (no Web Audio oscillators): the app never plays musical instruments.
  */
 
+import { keepPlayedClip } from "@/lib/pwa/voice-packs";
+
 export type AudioChannel = "voice" | "nature";
 
 /**
@@ -91,7 +93,15 @@ class AudioManager {
         resolve(result);
       };
       this.endVoice = done;
-      element.addEventListener("ended", () => done("played"), { once: true });
+      element.addEventListener(
+        "ended",
+        () => {
+          // A clip that played is kept for offline; this never delays the lesson.
+          void keepPlayedClip(src);
+          done("played");
+        },
+        { once: true },
+      );
       element.addEventListener("error", () => done("missing"), { once: true });
       element.play().catch(() => done("missing"));
     });

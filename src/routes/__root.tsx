@@ -18,6 +18,7 @@ import appCss from "../styles.css?url";
 import { startSession } from "../lib/auth/session-store";
 import { loadFamily, refreshFamily } from "../lib/family/family-store";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { isChunkLoadError } from "../lib/pwa/chunk-error";
 import { requestProgressSync, startProgressSync } from "../lib/progress/progress-store";
 
 function NotFoundComponent() {
@@ -42,6 +43,23 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
+
+  // A game file that could not be loaded (offline, or an older version): one calm way back.
+  if (isChunkLoadError(error))
+    return (
+      <main className="screen-enter motion-fade mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center bg-paper px-6">
+        <FriendlyState
+          tone="sun"
+          title="এই খেলাটি এখন খোলা যাচ্ছে না"
+          note="ইন্টারনেট এলে আবার খুলবে, ইনশাআল্লাহ।"
+          className="gap-4 [&>p:first-of-type]:text-heading"
+        >
+          <Button asChild size="child" className="mt-2 text-2xl">
+            <a href="/">বাগানে ফিরি</a>
+          </Button>
+        </FriendlyState>
+      </main>
+    );
 
   return (
     <main className="screen-enter motion-fade mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center bg-paper px-6">
@@ -136,6 +154,8 @@ function RootComponent() {
   useEffect(() => {
     void import("../lib/pwa/register-sw").then((module) => module.registerServiceWorker());
     void import("../lib/pwa/install").then((module) => module.listenForInstallOffer());
+    // A re-recorded clip replaces the copy saved on the phone.
+    void import("../lib/pwa/voice-packs").then((module) => module.refreshChanged());
   }, []);
 
   // The family and its progress live on the device; Supabase is contacted only when a

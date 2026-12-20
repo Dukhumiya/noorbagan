@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { withTimeout } from "@/lib/net";
 import { useOnline } from "@/lib/use-online";
 
 import { WelcomeArt } from "./WelcomeArt";
@@ -29,6 +30,7 @@ const SUBMIT: Record<Mode, string> = {
 const field =
   "h-14 rounded-2xl border-2 border-input bg-background px-4 text-lg shadow-none focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-ring/40 md:text-lg";
 const label = "flex flex-col gap-1.5 text-note font-semibold";
+const AUTH_TIMEOUT_MS = 15_000;
 const textLink = "touch-target h-auto px-2 text-lg font-semibold";
 
 /** Email + password for the parent. Children never see or need this. */
@@ -63,17 +65,25 @@ export function ParentAuth() {
     const address = email.trim();
     try {
       if (mode === "signin") {
-        const { error } = await supabase.auth.signInWithPassword({ email: address, password });
+        const { error } = await withTimeout(
+          supabase.auth.signInWithPassword({ email: address, password }),
+          AUTH_TIMEOUT_MS,
+          "sign in",
+        );
         if (error) setNotice({ kind: "error", text: authErrorMessage(error.code) });
       } else if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({
-          email: address,
-          password,
-          options: {
-            emailRedirectTo: `${window.location.origin}/parent`,
-            data: { display_name: name.trim() },
-          },
-        });
+        const { data, error } = await withTimeout(
+          supabase.auth.signUp({
+            email: address,
+            password,
+            options: {
+              emailRedirectTo: `${window.location.origin}/parent`,
+              data: { display_name: name.trim() },
+            },
+          }),
+          AUTH_TIMEOUT_MS,
+          "sign up",
+        );
         if (error) setNotice({ kind: "error", text: authErrorMessage(error.code) });
         else if (!data.session) {
           // Not signed in yet: the account opens after the email link is used.
@@ -85,9 +95,13 @@ export function ParentAuth() {
           setPassword("");
         }
       } else {
-        const { error } = await supabase.auth.resetPasswordForEmail(address, {
-          redirectTo: `${window.location.origin}/reset-password`,
-        });
+        const { error } = await withTimeout(
+          supabase.auth.resetPasswordForEmail(address, {
+            redirectTo: `${window.location.origin}/reset-password`,
+          }),
+          AUTH_TIMEOUT_MS,
+          "password link",
+        );
         if (error) setNotice({ kind: "error", text: authErrorMessage(error.code) });
         else setNotice({ kind: "info", text: "Password বদলানোর link আপনার email-এ পাঠানো হয়েছে।" });
       }
@@ -167,9 +181,18 @@ export function ParentAuth() {
               {notice?.text ?? ""}
             </p>
 
-            <Button type="submit" size="parent" disabled={busy || email.trim().length === 0}>
+            <Button
+              type="submit"
+              size="parent"
+              disabled={busy || !online || email.trim().length === 0}
+            >
               {busy ? "একটু অপেক্ষা করুন…" : SUBMIT[mode]}
             </Button>
+            {!online && (
+              <p role="status" data-testid="auth-offline" className="text-note text-muted-foreground">
+                Internet নেই। Online হলে আবার চেষ্টা করুন।
+              </p>
+            )}
           </form>
 
           <div className="mt-3 flex flex-wrap justify-center gap-x-4">

@@ -41,6 +41,7 @@ import {
 } from "@/lib/family/child-rules";
 import { addChild, deleteChild, updateChild, type SaveResult } from "@/lib/family/family-store";
 import { useFamily } from "@/lib/family/use-family";
+import { useOnline } from "@/lib/use-online";
 
 interface Draft {
   /** null while adding a new child. */
@@ -59,11 +60,14 @@ const COLOR_NAMES: Record<ChildColor, string> = {
   peach: "কমলা",
 };
 
+/** Adding, changing and deleting a child need the internet; this is never shown as an error. */
+const OFFLINE_REASON = "ইন্টারনেট এলে করা যাবে";
+
 function failureText(result: SaveResult): string {
   if (result.ok) return "";
   switch (result.reason) {
     case "offline":
-      return "Internet নেই। Online হলে আবার চেষ্টা করুন।";
+      return OFFLINE_REASON;
     case "limit":
       return `সর্বোচ্চ ${toBanglaDigits(MAX_CHILDREN)} জন শিশু যোগ করা যায়।`;
     case "invalid":
@@ -82,6 +86,9 @@ export function ChildrenManager() {
   const [toDelete, setToDelete] = useState<Child | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const online = useOnline();
+  const calm = error === OFFLINE_REASON;
+  const errorClass = calm ? "text-muted-foreground" : "text-destructive";
 
   const startAdding = () => {
     setError("");
@@ -152,6 +159,7 @@ export function ChildrenManager() {
                   size="round"
                   aria-label={`${child.nickname} বদলান`}
                   onClick={() => startEditing(child)}
+                  disabled={!online}
                   className="[&_svg]:size-6"
                 >
                   <Pencil aria-hidden="true" />
@@ -162,6 +170,7 @@ export function ChildrenManager() {
                   size="round"
                   aria-label={`${child.nickname} মুছুন`}
                   onClick={() => setToDelete(child)}
+                  disabled={!online}
                   className="text-destructive [&_svg]:size-6"
                 >
                   <Trash2 aria-hidden="true" />
@@ -175,16 +184,22 @@ export function ChildrenManager() {
           type="button"
           size="parent"
           onClick={startAdding}
-          disabled={!canAddChild(children.length)}
+          disabled={!online || !canAddChild(children.length)}
           className="mt-4 w-full"
         >
           <Plus aria-hidden="true" />
           শিশু যোগ করুন
         </Button>
 
-        <p role="alert" className="mt-2 min-h-6 text-note text-destructive">
-          {draft ? "" : error}
-        </p>
+        {online ? (
+          <p role={calm ? "status" : "alert"} className={`mt-2 min-h-6 text-note ${errorClass}`}>
+            {draft ? "" : error}
+          </p>
+        ) : (
+          <p role="status" data-testid="children-offline" className="mt-2 min-h-6 text-note text-muted-foreground">
+            {OFFLINE_REASON}
+          </p>
+        )}
 
         <Sheet open={draft !== null} onOpenChange={(open) => !open && setDraft(null)}>
           <SheetContent side="bottom">
@@ -256,7 +271,7 @@ export function ChildrenManager() {
                   </div>
                 </div>
 
-                <p role="alert" className="min-h-6 text-note text-destructive">
+                <p role={calm ? "status" : "alert"} className={`min-h-6 text-note ${errorClass}`}>
                   {error}
                 </p>
 

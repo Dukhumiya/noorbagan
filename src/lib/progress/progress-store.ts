@@ -5,9 +5,11 @@ import { syncMealSetting } from "@/lib/family/meal-settings";
 import { supabase } from "@/integrations/supabase/client";
 import { familyStore, loadFamily, syncLessonPicks } from "@/lib/family/family-store";
 import { getAllRows, getRow, putRows } from "@/lib/local-db";
+import { withTimeout } from "@/lib/net";
 
 import {
   confirmMissionRow,
+  countPending,
   mergeProgress,
   msUntilNextSync,
   pendingBatches,
@@ -22,6 +24,9 @@ import {
  * in batches, at most once per minute, and never from a tap directly.
  */
 const LAST_SYNC_KEY = "nb:last-progress-sync";
+const LAST_SYNCED_KEY = "nb:last-synced";
+/** A sync that hangs ("connected" with no real internet) is given up after this long. */
+export const SYNC_TIMEOUT_MS = 20_000;
 
 let timer: number | undefined;
 let running = false;
@@ -85,6 +90,28 @@ export async function getChildProgress(childId: string): Promise<LocalProgress[]
   return rows.filter((row) => row.childId === childId);
 }
 
+/** When everything on the device last reached Supabase, or 0 when it never has. */
+export function lastSyncedAt(): number {
+  try {
+    return Number(window.localStorage.getItem(LAST_SYNCED_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** Rows on this device (lessons, meals, daily use) that still wait to be sent. Read-only. */
+export async function pendingSyncCount(): Promise<number> {
+  await loadFamily();
+  const childIds = new Set(familyStore.getState().children.map((child) => child.id));
+  type Row = { childId: string; synced: boolean };
+  const stores = await Promise.all([
+    getAllRows<Row>("progress"),
+    getAllRows<Row>("meals"),
+    getAllRows<Row>("usage"),
+  ]);
+  return countPending(stores, childIds);
+}
+
 /** Sends the unsent rows now. Returns false when nothing could be sent. */
 export async function syncProgressNow(): Promise<boolean> {
   if (running || !navigator.onLine) return false;
@@ -94,9 +121,33 @@ export async function syncProgressNow(): Promise<boolean> {
     return false;
   }
   running = true;
+  let outcome: "sent" | "signed-out" | "failed" = "failed";
   try {
+    outcome = await withTimeout(sendPending(), SYNC_TIMEOUT_MS, "progress sync");
+  } catch {
+    // A hung or failed request: the rows stay on the device and go up on a later try.
+  } finally {
+    running = false;
+  }
+  if (outcome === "sent") {
+    try {
+      window.localStorage.setItem(LAST_SYNCED_KEY, String(Date.now()));
+    } catch {
+      // The time is only shown to the parent.
+    }
+  } else if (outcome === "failed") {
+    // Try again by itself, still at most once per minute.
+    lastSyncAt = Date.now();
+    requestProgressSync();
+  }
+  progressChanged();
+  return outcome === "sent";
+}
+
+async function sendPending(): Promise<"sent" | "signed-out" | "failed"> {
+  {
     const { data } = await supabase.auth.getSession();
-    if (!data.session) return false;
+    if (!data.session) return "signed-out";
 
     await loadFamily();
     const childIds = new Set(familyStore.getState().children.map((child) => child.id));
@@ -109,7 +160,7 @@ export async function syncProgressNow(): Promise<boolean> {
       const { error } = await supabase
         .from("progress")
         .upsert(batch.map(toRemoteRow), { onConflict: "child_id,lesson_id" });
-      if (error) return false;
+      if (error) return "failed";
 
       const current = await getAllRows<LocalProgress>("progress");
       const sent = new Map(batch.map((row) => [row.key, row.updatedAt]));
@@ -124,11 +175,7 @@ export async function syncProgressNow(): Promise<boolean> {
     const settingsOK = await syncMealSetting(data.session.user.id);
     const usageOK = await syncUsage(childIds);
     const picksOK = await syncLessonPicks();
-    return mealsOK && settingsOK && usageOK && picksOK;
-  } catch {
-    return false;
-  } finally {
-    running = false;
+    return mealsOK && settingsOK && usageOK && picksOK ? "sent" : "failed";
   }
 }
 

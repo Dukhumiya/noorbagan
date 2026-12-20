@@ -26,6 +26,16 @@ declare global {
 
 export function reportLovableError(error: unknown, context: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
+  // Reporting is an extra: it never runs without internet and never throws.
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+  try {
+    sendReport(error, context);
+  } catch {
+    // Nothing to do: the screen that had the problem is already handled.
+  }
+}
+
+function sendReport(error: unknown, context: Record<string, unknown>) {
   window.__lovableEvents?.captureException?.(
     error,
     {

@@ -22,5 +22,9 @@
     "makhraj": "আওয়াজ কোথা থেকে",
     "quran-words": "কুরআনের চেনা শব্দ",
     "arabic-numbers": "আরবি সংখ্যা"
+  },
+  "pack_titles": {
+    "arabic-prep": "আরবি ও কুরআন পড়া",
+    "duas": "সালাতের দোয়া"
   }
 }

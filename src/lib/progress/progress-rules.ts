@@ -84,6 +84,17 @@ export function pendingBatches(
   return batches;
 }
 
+/** How many saved rows (lessons, meals, daily use) still wait to be sent for these children. */
+export function countPending(
+  stores: readonly (readonly { childId: string; synced: boolean }[])[],
+  childIds: ReadonlySet<string>,
+): number {
+  let pending = 0;
+  for (const rows of stores)
+    for (const row of rows) if (!row.synced && childIds.has(row.childId)) pending += 1;
+  return pending;
+}
+
 /** A parent confirms a mission: the row changes on the device and is sent on later. */
 export function confirmMissionRow(existing: LocalProgress, now: number): LocalProgress {
   return { ...existing, missionConfirmed: true, synced: false, updatedAt: now };

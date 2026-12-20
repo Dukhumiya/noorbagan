@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { localDay } from "@/features/lessons/today";
 import { deleteRows, getAllRows, mutateRow, putRows, replaceRows } from "@/lib/local-db";
+import { isNetworkError, withTimeout } from "@/lib/net";
 
 import { clearActiveChild, getActiveChildId } from "./active-child";
 import {
@@ -27,6 +28,17 @@ export type SaveResult =
 
 const CHILD_COLUMNS = "id, nickname, age_band, color, created_at, today_lesson_id, today_lesson_day";
 const SERVER_STATE: FamilyState = { ready: false, children: [] };
+/** A request that hangs ("connected" with no real internet) is given up after this long. */
+const FAMILY_TIMEOUT_MS = 15_000;
+
+/** A parent's action that needs Supabase: a hang or a lost connection reads as "offline". */
+async function overNetwork(work: () => Promise<SaveResult>): Promise<SaveResult> {
+  try {
+    return await withTimeout(work(), FAMILY_TIMEOUT_MS, "family");
+  } catch (error) {
+    return { ok: false, reason: isNetworkError(error) ? "offline" : "failed" };
+  }
+}
 
 let state: FamilyState = SERVER_STATE;
 const listeners = new Set<() => void>();
@@ -67,6 +79,11 @@ async function signedInParentId(): Promise<string | null> {
 export async function refreshFamily(): Promise<void> {
   await loadFamily();
   if (!navigator.onLine) return;
+  // Without an answer the family saved on the device simply stays as it is.
+  await withTimeout(fetchFamily(), FAMILY_TIMEOUT_MS, "family").catch(() => {});
+}
+
+async function fetchFamily(): Promise<void> {
   const parentId = await signedInParentId();
   if (!parentId) return;
   const { data, error } = await supabase.from("children").select(CHILD_COLUMNS).order("created_at");
@@ -89,6 +106,7 @@ export async function refreshFamily(): Promise<void> {
 }
 
 function failure(code: string | undefined, message: string): SaveResult {
+  if (isNetworkError({ message })) return { ok: false, reason: "offline" };
   if (code === "23514" && message.includes("children_limit_reached"))
     return { ok: false, reason: "limit" };
   return { ok: false, reason: "failed" };
@@ -98,6 +116,10 @@ export async function addChild(input: ChildInput): Promise<SaveResult> {
   if (!isNicknameValid(input.nickname)) return { ok: false, reason: "invalid" };
   if (!canAddChild(state.children.length)) return { ok: false, reason: "limit" };
   if (!navigator.onLine) return { ok: false, reason: "offline" };
+  return overNetwork(() => insertChild(input));
+}
+
+async function insertChild(input: ChildInput): Promise<SaveResult> {
   const parentId = await signedInParentId();
   if (!parentId) return { ok: false, reason: "signed-out" };
 
@@ -122,6 +144,10 @@ export async function addChild(input: ChildInput): Promise<SaveResult> {
 export async function updateChild(id: string, input: ChildInput): Promise<SaveResult> {
   if (!isNicknameValid(input.nickname)) return { ok: false, reason: "invalid" };
   if (!navigator.onLine) return { ok: false, reason: "offline" };
+  return overNetwork(() => saveChild(id, input));
+}
+
+async function saveChild(id: string, input: ChildInput): Promise<SaveResult> {
   if (!(await signedInParentId())) return { ok: false, reason: "signed-out" };
 
   const { data, error } = await supabase
@@ -147,10 +173,12 @@ export async function updateChild(id: string, input: ChildInput): Promise<SaveRe
 
 export async function deleteChild(id: string): Promise<SaveResult> {
   if (!navigator.onLine) return { ok: false, reason: "offline" };
-  if (!(await signedInParentId())) return { ok: false, reason: "signed-out" };
-
-  const { error } = await supabase.from("children").delete().eq("id", id);
-  if (error) return failure(error.code, error.message);
+  const removed = await overNetwork(async () => {
+    if (!(await signedInParentId())) return { ok: false, reason: "signed-out" };
+    const { error } = await supabase.from("children").delete().eq("id", id);
+    return error ? failure(error.code, error.message) : { ok: true };
+  });
+  if (!removed.ok) return removed;
 
   setChildren(state.children.filter((child) => child.id !== id));
   if (getActiveChildId() === id) clearActiveChild();
