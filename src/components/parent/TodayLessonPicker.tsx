@@ -5,16 +5,16 @@ import { FriendlyState } from "@/components/FriendlyState";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ACTIVE_GAMES, allLessons, gameTitle } from "@/features/lessons/lesson-library";
-import { lessonsByGame, localDay, pickTodaysLesson } from "@/features/lessons/today";
+import { ACTIVE_GAMES, allLessons } from "@/features/lessons/lesson-library";
+import { allGamesForChild, localDay, pickTodaysLesson } from "@/features/lessons/today";
 import { setTodaysLesson } from "@/lib/family/family-store";
 import { useFamily } from "@/lib/family/use-family";
 import { useProgress } from "@/lib/progress/use-progress";
 import { cn } from "@/lib/utils";
 
 /**
- * Parent Area only: the parent may choose one unfinished lesson as today's lesson for a
- * child. It holds for that day; one lesson a day stays the rule.
+ * Parent Area only: the parent may suggest one lesson for a child for today, a finished
+ * one too. Child Home shows it first; every game stays open to the child.
  */
 export function TodayLessonPicker() {
   const { children } = useFamily();
@@ -26,12 +26,11 @@ export function TodayLessonPicker() {
   const child = children.find((entry) => entry.id === selectedId) ?? children[0];
   const now = new Date();
   const finished = (rows ?? []).filter((row) => row.childId === child?.id);
-  const games = child ? lessonsByGame(allLessons, ACTIVE_GAMES, child.ageBand, finished) : [];
+  const games = child ? allGamesForChild(allLessons, ACTIVE_GAMES, child.ageBand, finished) : [];
   const chosen = { lessonId: child?.todayLessonId, day: child?.todayLessonDay };
   const today = child
     ? pickTodaysLesson(allLessons, ACTIVE_GAMES, child.ageBand, finished, now, chosen)
     : undefined;
-  const dayOver = today?.kind === "done";
   // Only a choice that still holds today is shown as picked.
   const pickedId =
     today?.kind === "lesson" &&
@@ -51,18 +50,21 @@ export function TodayLessonPicker() {
     <Card asChild className="p-5">
       <section aria-labelledby="today-pick-heading">
         <h2 id="today-pick-heading" className="text-title font-bold">
-          আজকের পাঠ বেছে নিন
+          আজকের সুপারিশ
         </h2>
         <p className="mt-1 text-note text-muted-foreground">
-          শুধু আজকের জন্য। কাল থেকে আবার নিজে নিজে পরের পাঠ আসবে।
+          শিশু হোমে এটি আগে দেখবে, তবে সব খেলাই খোলা থাকে। সুপারিশটি শুধু আজকের জন্য।
+        </p>
+        <p className="mt-1 text-note text-muted-foreground">
+          স্ক্রিন-সময়ের সীমা ও সালাতের বিরতি নিচের সুস্থ ব্যবহার অংশে ঠিক করুন।
         </p>
 
         {children.length === 0 && (
           <FriendlyState
             className="mt-5"
             tone="sun"
-            title="এখানে পাঠ বেছে নেওয়া যাবে"
-            note="শিশু যোগ করার পর তার জন্য আজকের পাঠ বেছে নিতে পারবেন।"
+            title="এখানে পাঠ সুপারিশ করা যাবে"
+            note="শিশু যোগ করার পর তার জন্য আজকের পাঠ সুপারিশ করতে পারবেন।"
           />
         )}
 
@@ -90,22 +92,19 @@ export function TodayLessonPicker() {
               <Skeleton className="mt-4 h-24 w-full" />
             ) : (
               <div data-testid="today-pick-list">
-                {dayOver && (
-                  <p
-                    className="mt-4 rounded-2xl bg-accent/60 px-4 py-3 text-note text-accent-foreground"
-                    data-testid="today-pick-closed"
-                  >
-                    আজকের পাঠ শেষ হয়েছে। কাল আবার বেছে নিতে পারবেন।
-                  </p>
-                )}
                 {games.length === 0 && (
-                  <p className="mt-4 text-note text-muted-foreground">
-                    এই বয়সের জন্য এখনো কোনো পাঠ নেই।
-                  </p>
+                  <p className="mt-4 text-note text-muted-foreground">এখনো কোনো পাঠ নেই।</p>
                 )}
                 {games.map((entry) => (
                   <div key={entry.game} className="mt-4">
-                    <h3 className="text-xl font-bold">{gameTitle(entry.game)}</h3>
+                    <h3 className="text-xl font-bold">
+                      {entry.title}
+                      {entry.audience !== "fits" && (
+                        <span className="ml-2 text-base font-normal text-muted-foreground">
+                          {entry.audience === "older" ? "(বড়দের জন্যও)" : "(ছোটদের জন্যও)"}
+                        </span>
+                      )}
+                    </h3>
                     <ul className="mt-2 flex flex-col gap-2">
                       {entry.lessons.map(({ lesson, done }) => {
                         const picked = lesson.id === pickedId;
@@ -121,32 +120,31 @@ export function TodayLessonPicker() {
                             <span className="min-w-0">
                               <span className="block text-lg font-semibold">{lesson.title_bn}</span>
                               <span className="block text-base text-muted-foreground">
-                                {done ? "শেষ হয়েছে" : picked ? "আজকের পাঠ" : "বাকি"}
+                                {picked ? "আজকের সুপারিশ" : done ? "শেষ হয়েছে" : "বাকি"}
                               </span>
                             </span>
-                            {!done &&
-                              (picked ? (
-                                <Button
-                                  type="button"
-                                  variant="soft"
-                                  size="parent"
-                                  disabled={saving}
-                                  onClick={() => void choose(null)}
-                                  className="touch-target shrink-0 px-5 text-lg"
-                                >
-                                  বাদ দিন
-                                </Button>
-                              ) : (
-                                <Button
-                                  type="button"
-                                  size="parent"
-                                  disabled={saving || dayOver}
-                                  onClick={() => void choose(lesson.id)}
-                                  className="touch-target shrink-0 px-5 text-lg"
-                                >
-                                  আজকের জন্য বাছুন
-                                </Button>
-                              ))}
+                            {picked ? (
+                              <Button
+                                type="button"
+                                variant="soft"
+                                size="parent"
+                                disabled={saving}
+                                onClick={() => void choose(null)}
+                                className="touch-target shrink-0 px-5 text-lg"
+                              >
+                                বাদ দিন
+                              </Button>
+                            ) : (
+                              <Button
+                                type="button"
+                                size="parent"
+                                disabled={saving}
+                                onClick={() => void choose(lesson.id)}
+                                className="touch-target shrink-0 px-5 text-lg"
+                              >
+                                {done ? "আবার খেলার জন্য বাছুন" : "আজকের জন্য বাছুন"}
+                              </Button>
+                            )}
                           </li>
                         );
                       })}

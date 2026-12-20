@@ -43,7 +43,9 @@ use the editor.
 - Lessons are data: one JSON file per lesson in `src/content/lessons/<game>/<id>.json`, checked by `src/features/lessons/lesson-schema.ts`; a new step type or scene is added to the schema, the player and the scene registry, never hard-coded in a screen. Why: content is edited and verified by a scholar without code changes.
 - Lesson and garden rules (`today.ts`, `step-rules.ts`, `src/game/garden-items.ts`) are plain TypeScript; what a child has earned is always derived from progress rows, never stored separately. Why: one source of truth that syncs, and testable rules.
 
-- Meal sessions use `meal_sessions` plus IndexedDB, separate from lesson progress; settings cache under `src/lib/family` and all queued writes share the progress sync schedule. Why: repeated meals must not consume the daily lesson, and offline taps must not send requests.
+- All daily lessons are open any time; today's lesson is only a suggestion (`pickTodaysLesson`), and `canPlayLesson` admits any daily lesson of an active game. Why: the owner wants free play; healthy-use limits stay the only time control.
+
+- Meal sessions use `meal_sessions` plus IndexedDB, separate from lesson progress; settings cache under `src/lib/family` and all queued writes share the progress sync schedule. Why: repeated meals must not count as a finished daily lesson, and offline taps must not send requests.
 
 - Looks come from tokens in `src/styles.css` (type scale, shadows, `bg-paper`, `press`, spring easing) and the shared `Button`, `Card`, `Sheet`, `Skeleton` and `Toaster` in `src/components/ui`; screens do not restyle one-off buttons or cards, and no animation library is added. Why: one calm look everywhere, and a small bundle for cheap phones.
 - Custom size, shadow and easing token names are registered with tailwind-merge in `src/lib/utils.ts`. Why: otherwise `cn()` treats `text-heading` as a colour and drops it.

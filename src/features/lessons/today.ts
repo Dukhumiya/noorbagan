@@ -1,22 +1,28 @@
-import type { AgeBand } from "@/lib/family/child-rules";
+import { AGE_BANDS, type AgeBand } from "@/lib/family/child-rules";
 
+import { gameTitle } from "./lesson-library";
 import type { Lesson } from "./lesson-schema";
 
-/** Rules for "today's lesson": one lesson per child per day, and replays of finished ones. */
+/**
+ * Rules for which lessons a child may open and which one is suggested. Every daily lesson
+ * of an active game is open at any time; "today's lesson" is only a suggestion.
+ */
 export interface FinishedRow {
   lessonId: string;
   completedAt: string;
+  /** Best stars so far, when the caller has them. */
+  stars?: number;
 }
 
 export type Today =
-  /** A lesson waits for the child today. */
-  | { kind: "lesson"; lesson: Lesson }
-  /** Today's lesson is finished: nothing new until tomorrow. */
-  | { kind: "done" }
-  /** No unfinished lesson fits this child. */
+  /** The lesson suggested to the child now. */
+  | { kind: "lesson"; lesson: Lesson; from: "parent" | "auto" }
+  /** Every lesson for this age is finished: the child replays a favourite. */
+  | { kind: "all-done" }
+  /** No lesson is made for this child's age yet. */
   | { kind: "none" };
 
-/** A lesson a parent chose for one day; it holds on that day only. */
+/** A lesson a parent suggested for one day; it holds on that day only. */
 export interface LessonChoice {
   lessonId?: string | null | undefined;
   day?: string | null | undefined;
@@ -29,11 +35,26 @@ export function localDay(date: Date): string {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
+const isDaily = (lesson: Lesson, activeGames: readonly string[]) =>
+  lesson.mode !== "meal" && activeGames.includes(lesson.game);
+
 /**
- * Picks the lesson for today: the lowest unfinished day_order among the active games that
- * fits the child's age band. Once a lesson has been finished today, the day is over.
- * A parent's choice for today replaces the automatic pick, when it is still an unfinished
- * lesson that fits the child.
+ * Any daily lesson of an active game may be opened, finished or not and whatever the
+ * child's age band. Meal lessons and unknown ids may not.
+ */
+export function canPlayLesson(
+  lessonId: string,
+  lessons: readonly Lesson[],
+  activeGames: readonly string[],
+): boolean {
+  return lessons.some((lesson) => lesson.id === lessonId && isDaily(lesson, activeGames));
+}
+
+/**
+ * The suggestion: the parent's suggestion for today when it is a lesson that can be played
+ * (a finished one too, for repetition), otherwise the lowest unfinished day_order among
+ * the active games that fits the child's age band. Finishing a lesson today never closes
+ * the day; the next one is suggested straight away.
  */
 export function pickTodaysLesson(
   lessons: readonly Lesson[],
@@ -43,26 +64,20 @@ export function pickTodaysLesson(
   now: Date,
   chosen?: LessonChoice,
 ): Today {
-  const today = localDay(now);
-  finished = finished.filter((row) =>
-    lessons.some((lesson) => lesson.id === row.lessonId && lesson.mode !== "meal"),
-  );
-  if (finished.some((row) => localDay(new Date(row.completedAt)) === today))
-    return { kind: "done" };
+  if (chosen?.lessonId && chosen.day === localDay(now)) {
+    const picked = lessons.find(
+      (lesson) => lesson.id === chosen.lessonId && isDaily(lesson, activeGames),
+    );
+    if (picked) return { kind: "lesson", lesson: picked, from: "parent" };
+  }
 
   const done = new Set(finished.map((row) => row.lessonId));
-  const open = lessons.filter(
-    (lesson) =>
-      lesson.mode !== "meal" &&
-      activeGames.includes(lesson.game) &&
-      lesson.age_bands.includes(ageBand) &&
-      !done.has(lesson.id),
+  const fitting = lessons.filter(
+    (lesson) => isDaily(lesson, activeGames) && lesson.age_bands.includes(ageBand),
   );
-  if (chosen?.lessonId && chosen.day === today) {
-    const picked = open.find((lesson) => lesson.id === chosen.lessonId);
-    if (picked) return { kind: "lesson", lesson: picked };
-  }
-  const next = [...open]
+  if (fitting.length === 0) return { kind: "none" };
+  const next = fitting
+    .filter((lesson) => !done.has(lesson.id))
     .sort(
       (a, b) =>
         a.day_order - b.day_order ||
@@ -70,42 +85,66 @@ export function pickTodaysLesson(
         a.id.localeCompare(b.id),
     )[0];
 
-  return next ? { kind: "lesson", lesson: next } : { kind: "none" };
+  return next ? { kind: "lesson", lesson: next, from: "auto" } : { kind: "all-done" };
 }
 
-/** A child may open today's lesson, or replay one already finished. Nothing else. */
-export function canPlayLesson(
-  lessonId: string,
-  today: Today,
-  finished: readonly FinishedRow[],
-): boolean {
-  if (finished.some((row) => row.lessonId === lessonId)) return true;
-  return today.kind === "lesson" && today.lesson.id === lessonId;
+export interface GameLesson {
+  lesson: Lesson;
+  done: boolean;
+  /** Best stars, 0 until the lesson is finished. */
+  stars: number;
+  fitsAge: boolean;
 }
 
 export interface GameLessons {
   game: string;
-  lessons: { lesson: Lesson; done: boolean }[];
+  title: string;
+  /** True when at least one lesson of the game is made for the child's age. */
+  fitsAge: boolean;
+  /** For a game that does not fit: made for older or for younger children. Never a lock. */
+  audience: "fits" | "older" | "younger";
+  lessons: GameLesson[];
+  doneCount: number;
+  totalStars: number;
 }
 
-/** For the Parent Area: each active game with the lessons that fit the child, done or not. */
-export function lessonsByGame(
+/**
+ * "সব খেলা": every active game with all its daily lessons in day order, each with done and
+ * best stars. Games that fit the child's age come first; the rest follow, marked but open.
+ */
+export function allGamesForChild(
   lessons: readonly Lesson[],
   activeGames: readonly string[],
   ageBand: AgeBand,
   finished: readonly FinishedRow[],
 ): GameLessons[] {
-  const done = new Set(finished.map((row) => row.lessonId));
-  return activeGames
-    .map((game) => ({
-      game,
-      lessons: lessons
-        .filter(
-          (lesson) =>
-            lesson.game === game && lesson.mode !== "meal" && lesson.age_bands.includes(ageBand),
-        )
+  const stars = new Map(finished.map((row) => [row.lessonId, row.stars ?? 0]));
+  const age = AGE_BANDS.indexOf(ageBand);
+  const games = activeGames
+    .map((game): GameLessons => {
+      const list = lessons
+        .filter((lesson) => lesson.game === game && lesson.mode !== "meal")
         .sort((a, b) => a.day_order - b.day_order || a.id.localeCompare(b.id))
-        .map((lesson) => ({ lesson, done: done.has(lesson.id) })),
-    }))
+        .map((lesson) => ({
+          lesson,
+          done: stars.has(lesson.id),
+          stars: stars.get(lesson.id) ?? 0,
+          fitsAge: lesson.age_bands.includes(ageBand),
+        }));
+      const fitsAge = list.some((entry) => entry.fitsAge);
+      const youngest = Math.min(
+        ...list.flatMap((entry) => entry.lesson.age_bands.map((band) => AGE_BANDS.indexOf(band))),
+      );
+      return {
+        game,
+        title: gameTitle(game),
+        fitsAge,
+        audience: fitsAge ? "fits" : youngest > age ? "older" : "younger",
+        lessons: list,
+        doneCount: list.filter((entry) => entry.done).length,
+        totalStars: list.reduce((sum, entry) => sum + entry.stars, 0),
+      };
+    })
     .filter((entry) => entry.lessons.length > 0);
+  return [...games.filter((entry) => entry.fitsAge), ...games.filter((entry) => !entry.fitsAge)];
 }

@@ -1,5 +1,5 @@
-import { createFileRoute, Link, redirect } from "@tanstack/react-router";
-import { Lock, RotateCcw, Sprout, Utensils } from "lucide-react";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
+import { Check, ChevronDown, LayoutGrid, Lock, Sprout, Star, Utensils } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { ChildAvatar } from "@/components/ChildAvatar";
@@ -18,8 +18,7 @@ import {
   getLesson,
 } from "@/features/lessons/lesson-library";
 import { PlateDrawing } from "@/features/lessons/scenes/MealSceneFlat";
-import type { Lesson } from "@/features/lessons/lesson-schema";
-import { pickTodaysLesson } from "@/features/lessons/today";
+import { allGamesForChild, pickTodaysLesson } from "@/features/lessons/today";
 import { gardenPlacements } from "@/game/garden-items";
 import { useTransientPose } from "@/game/use-transient-pose";
 import { audioManager } from "@/lib/audio/audio-manager";
@@ -28,11 +27,23 @@ import { useFamily } from "@/lib/family/use-family";
 import { useMeals } from "@/lib/progress/meal-store";
 import { mealEntry, mealEligible, mealStars, mealTrees } from "@/lib/progress/meal-rules";
 import { useProgress } from "@/lib/progress/use-progress";
+import { toBanglaDigits } from "@/lib/bangla";
 import { skyStyle, useSky } from "@/lib/use-sky";
+import { cn } from "@/lib/utils";
+
+/** Soft colours for the game cards in "সব খেলা", taken from the shared tokens. */
+const GAME_TONES = [
+  "bg-accent text-accent-foreground",
+  "bg-secondary text-secondary-foreground",
+  "bg-card text-card-foreground",
+] as const;
 
 export const Route = createFileRoute("/home")({
   // The garden is 3D, which only the browser can draw.
   ssr: false,
+  // `games` opens "সব খেলা" straight away, for the button at the end of a lesson.
+  validateSearch: (search: Record<string, unknown>): { games?: true } =>
+    search["games"] === true || search["games"] === "true" ? { games: true } : {},
   // A child picks a profile before the garden opens.
   beforeLoad: () => {
     if (!getActiveChildId()) throw redirect({ to: "/profiles" });
@@ -53,7 +64,14 @@ export const Route = createFileRoute("/home")({
 function ChildHome() {
   const [noorPose, playNoor] = useTransientPose("idle");
   const [aminaPose, playAmina] = useTransientPose("idle");
-  const [replayOpen, setReplayOpen] = useState(false);
+  const search = Route.useSearch();
+  const navigate = useNavigate();
+  const [gamesOpen, setOpen] = useState(search.games === true);
+  const [openGame, setOpenGame] = useState<string | undefined>(undefined);
+  const setGamesOpen = (open: boolean) => {
+    setOpen(open);
+    if (!open && search.games) void navigate({ to: "/home", search: {}, replace: true });
+  };
   const sky = useSky();
   const { children } = useFamily();
   const activeChild = children.find((child) => child.id === getActiveChildId());
@@ -87,9 +105,11 @@ function ChildHome() {
           day: activeChild.todayLessonDay,
         })
       : undefined;
-  const finishedLessons = rows
-    .map((row) => getLesson(row.lessonId))
-    .filter((lesson): lesson is Lesson => lesson !== undefined);
+  const games = useMemo(
+    () =>
+      activeChild ? allGamesForChild(allLessons, ACTIVE_GAMES, activeChild.ageBand, rows) : [],
+    [activeChild, rows],
+  );
 
   const cardClass = "touch-target flex w-full items-center gap-4 rounded-[2rem] p-4 text-left";
   const cardBody = (title: string, note: string) => (
@@ -127,7 +147,7 @@ function ChildHome() {
           aminaPose={aminaPose}
           items={items}
           sky={sky}
-          paused={replayOpen}
+          paused={gamesOpen}
           onTapNoor={() => playNoor("wave")}
           onTapAmina={() => playAmina("wave")}
         />
@@ -155,16 +175,17 @@ function ChildHome() {
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-end gap-3 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <OfflineBanner className="self-stretch" />
-        {finishedLessons.length > 0 && (
+        {games.length > 0 && (
           <Button
             type="button"
             variant="soft"
             size="child"
-            onClick={() => setReplayOpen(true)}
-            className="bg-card/95 px-5 py-0 text-xl text-card-foreground [&_svg]:size-6"
+            onClick={() => setGamesOpen(true)}
+            data-testid="all-games-button"
+            className="bg-card/95 px-6 py-0 text-2xl text-card-foreground [&_svg]:size-7"
           >
-            <RotateCcw aria-hidden="true" />
-            আগের পাঠ
+            <LayoutGrid aria-hidden="true" />
+            সব খেলা
           </Button>
         )}
 
@@ -206,39 +227,118 @@ function ChildHome() {
               {cardBody("আজকের পাঠ", `আজ চলো আমরা ${today.lesson.title_bn}`)}
             </Link>
           </Card>
+        ) : today.kind === "all-done" ? (
+          <Card asChild tone="tappable" className={cardClass}>
+            <button type="button" onClick={() => setGamesOpen(true)} data-testid="today-card">
+              {cardBody("সব পাঠ শেষ, মাশাআল্লাহ!", "প্রিয় পাঠটি আবার খেলো")}
+            </button>
+          </Card>
         ) : (
           <Card data-testid="today-card" className={cardClass}>
-            {today.kind === "done"
-              ? cardBody("আজকের পাঠ শেষ", "আবার কাল দেখা হবে, ইনশাআল্লাহ।")
-              : cardBody("আজকের পাঠ", "নতুন পাঠ শীঘ্রই আসছে")}
+            {cardBody("আজকের পাঠ", "নতুন পাঠ শীঘ্রই আসছে")}
           </Card>
         )}
       </div>
 
-      <Sheet open={replayOpen} onOpenChange={setReplayOpen}>
-        <SheetContent side="bottom" aria-describedby={undefined}>
+      <Sheet open={gamesOpen} onOpenChange={setGamesOpen}>
+        <SheetContent side="bottom" aria-describedby={undefined} className="h-[92dvh]">
           <SheetHeader>
-            <SheetTitle>আগের পাঠ</SheetTitle>
+            <SheetTitle>সব খেলা</SheetTitle>
           </SheetHeader>
-          <ul className="flex flex-col gap-3 pt-2">
-            {finishedLessons.map((lesson) => (
-              <li key={lesson.id}>
-                <Card
-                  asChild
-                  tone="tappable"
-                  className="touch-target flex items-center gap-3 p-4 text-2xl font-bold"
-                >
-                  <Link
-                    to="/lesson/$lessonId"
-                    params={{ lessonId: lesson.id }}
-                    onClick={() => audioManager.unlock()}
+          <ul className="flex flex-col gap-3 pt-2" data-testid="all-games">
+            {games.map((entry, index) => {
+              const open = openGame === entry.game;
+              return (
+                <li key={entry.game} data-testid={`game-${entry.game}`}>
+                  <Card
+                    asChild
+                    tone="tappable"
+                    className={cn(
+                      "touch-target grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4 text-left",
+                      GAME_TONES[index % GAME_TONES.length],
+                    )}
                   >
-                    <RotateCcw className="size-7 shrink-0 text-muted-foreground" aria-hidden="true" />
-                    <span className="min-w-0">{lesson.title_bn}</span>
-                  </Link>
-                </Card>
-              </li>
-            ))}
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => setOpenGame(open ? undefined : entry.game)}
+                    >
+                      <span className="min-w-0">
+                        <span className="block text-2xl leading-tight font-bold">
+                          {entry.title}
+                        </span>
+                        <span className="block text-lg">
+                          {toBanglaDigits(entry.lessons.length)}টির মধ্যে{" "}
+                          {toBanglaDigits(entry.doneCount)}টি শেষ
+                        </span>
+                        {entry.audience !== "fits" && (
+                          <span className="mt-1 inline-block rounded-full bg-card px-3 py-0.5 text-base font-semibold text-card-foreground">
+                            {entry.audience === "older" ? "বড়দের জন্যও" : "ছোটদের জন্যও"}
+                          </span>
+                        )}
+                      </span>
+                      <span
+                        className="flex shrink-0 items-center gap-1 text-xl font-bold"
+                        aria-label={`মোট তারা ${toBanglaDigits(entry.totalStars)}`}
+                      >
+                        <Star className="size-7 fill-star text-star-edge" aria-hidden="true" />
+                        {toBanglaDigits(entry.totalStars)}
+                        <ChevronDown
+                          className={cn("ml-1 size-7 transition-transform", open && "rotate-180")}
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </button>
+                  </Card>
+                  {open && (
+                    <ul className="mt-2 flex flex-col gap-2 pl-3">
+                      {entry.lessons.map(({ lesson, done, stars }) => (
+                        <li key={lesson.id}>
+                          <Card
+                            asChild
+                            tone="tappable"
+                            className="touch-target grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4"
+                          >
+                            <Link
+                              to="/lesson/$lessonId"
+                              params={{ lessonId: lesson.id }}
+                              onClick={() => audioManager.unlock()}
+                              data-testid={`play-${lesson.id}`}
+                              data-done={done}
+                            >
+                              <span className="flex min-w-0 items-center gap-2 text-2xl font-bold">
+                                <span className="min-w-0">{lesson.title_bn}</span>
+                                {done && (
+                                  <Check
+                                    className="size-6 shrink-0 text-primary"
+                                    aria-label="শেষ হয়েছে"
+                                  />
+                                )}
+                              </span>
+                              <span
+                                className="flex shrink-0 gap-0.5"
+                                aria-label={`তারা ${toBanglaDigits(stars)}`}
+                              >
+                                {[1, 2, 3].map((n) => (
+                                  <Star
+                                    key={n}
+                                    aria-hidden="true"
+                                    className={cn(
+                                      "size-6",
+                                      n <= stars ? "fill-star text-star-edge" : "text-border",
+                                    )}
+                                  />
+                                ))}
+                              </span>
+                            </Link>
+                          </Card>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </SheetContent>
       </Sheet>

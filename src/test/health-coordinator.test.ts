@@ -57,6 +57,20 @@ describe("shared activity admission", () => {
     await m.admitActivity("/lesson/a");
     expect(m.healthStore.getState().block).toBe("break");
   });
+  it("blocks a lesson opened from the open list once the daily screen time is used up", async () => {
+    const m = await import("@/lib/healthy-use/coordinator");
+    // Admitted while time is left, whichever lesson it is.
+    await m.admitActivity("/lesson/any-open-lesson");
+    expect(m.healthStore.getState().block).toBeNull();
+    await m.endActivity();
+    // The limit is reached: the next lesson, though open by the lesson rules, is not admitted.
+    mock.rows = [used(1200)];
+    await m.admitActivity("/lesson/another-open-lesson");
+    expect(m.healthStore.getState().block).toBe("break");
+    mock.rows = [used(5000)];
+    await m.loadHealth();
+    expect(m.healthStore.getState().block).toBe("break");
+  });
   it("defers both conditions until an admitted lesson finishes", async () => {
     const m = await import("@/lib/healthy-use/coordinator");
     await m.admitActivity("/lesson/a");

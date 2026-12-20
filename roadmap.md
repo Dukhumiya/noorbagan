@@ -3,6 +3,8 @@
 - [x] masjid-build and salah-pose scenes (3D and flat), mirror mode, card ordering, 2-rak'ah walkthrough.
 - [x] Masjid as one growing garden object outside the 8 reward spots; tests and browser walkthroughs.
 
+- [x] 2026-12-20: daily wall removed; all daily lessons open any time, "আজকের পাঠ" is a suggestion, "সব খেলা" on Child Home.
+
 # Waiting
 - [ ] User: scholar/qari review of the 14 Arabic and Quran reading lessons (harakat, joining, sukun-shadda, first-words, makhraj, quran-words, arabic-numbers): Bangla pronunciation spellings, the three makhraj groups, the surah and ayah numbers of the 8 Quran words, and the Arabic text; all stay `verified: false` until then.
 - [ ] User: human recordings for those lessons as `public/audio/voice/arabic-prep/<lesson-id>/<step>.mp3`; none exist yet, so the lessons are silent with text on screen.

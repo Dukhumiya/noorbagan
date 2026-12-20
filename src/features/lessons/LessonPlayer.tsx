@@ -61,7 +61,7 @@ const SCENE_STEPS: readonly LessonStep["type"][] = ["intro", "watch", "wudu_sequ
 
 /**
  * Plays one lesson, one step at a time. There is no timer: the child moves on with
- * "পরেরটি". The lesson ends on the "শেষ" curtain, which only leads back to the garden.
+ * "পরেরটি". The lesson ends on the "শেষ" curtain: back to the garden, or to "সব খেলা". No next lesson starts by itself.
  */
 export interface MealRuntime {
   initialIndex: number;
@@ -339,7 +339,7 @@ export function LessonPlayer({
             শেষ
           </h1>
           <p className="text-3xl leading-snug font-semibold">
-            আজকের পাঠ শেষ। আবার কাল দেখা হবে, ইনশাআল্লাহ।
+            মাশাআল্লাহ! পাঠটি শেষ হয়েছে।
           </p>
           <Button
             asChild
@@ -349,6 +349,18 @@ export function LessonPlayer({
           >
             <Link to="/home">বাগানে ফিরি</Link>
           </Button>
+          {!meal && (
+            <Button
+              asChild
+              variant="quiet"
+              size="child"
+              className="px-8 text-2xl text-primary-foreground hover:bg-primary-foreground/15"
+            >
+              <Link to="/home" search={{ games: true }}>
+                সব খেলা
+              </Link>
+            </Button>
+          )}
         </div>
       )}
     </PhoneScreen>

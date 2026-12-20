@@ -4,7 +4,12 @@ import { allLessons, getLesson, lessonErrors, rewardOf } from "@/features/lesson
 import { lessonSchema, STEP_TYPES, type Lesson } from "@/features/lessons/lesson-schema";
 import { getLessonScene } from "@/features/lessons/scene-registry";
 import { displayOrder, isNextInSequence } from "@/features/lessons/step-rules";
-import { canPlayLesson, lessonsByGame, localDay, pickTodaysLesson } from "@/features/lessons/today";
+import {
+  allGamesForChild,
+  canPlayLesson,
+  localDay,
+  pickTodaysLesson,
+} from "@/features/lessons/today";
 import { keepUnsentPick, toChild } from "@/lib/family/child-rules";
 import { GARDEN_SLOTS, gardenPlacements } from "@/game/garden-items";
 import { confirmMissionRow, mergeProgress } from "@/lib/progress/progress-rules";
@@ -84,18 +89,51 @@ describe("today's lesson", () => {
     expect(pickTodaysLesson(lessons, games, "1-3", [], NOW)).toEqual({ kind: "none" });
   });
 
-  it("offers nothing new once a lesson was finished today", () => {
+  it("still suggests the next lesson after one was finished today", () => {
     const finished = [{ lessonId: "a1", completedAt: new Date(2026, 11, 19, 8, 0).toISOString() }];
     const today = pickTodaysLesson(lessons, games, "4-5", finished, NOW);
-    expect(today).toEqual({ kind: "done" });
-    expect(canPlayLesson("b1", today, finished)).toBe(false);
-    expect(canPlayLesson("a1", today, finished)).toBe(true);
+    expect(today).toMatchObject({ kind: "lesson", lesson: { id: "b1" }, from: "auto" });
   });
 
-  it("lets a child open only today's lesson or a finished one", () => {
-    const today = pickTodaysLesson(lessons, games, "4-5", [], NOW);
-    expect(canPlayLesson("a1", today, [])).toBe(true);
-    expect(canPlayLesson("b1", today, [])).toBe(false);
+  it("lets a child open any daily lesson of an active game, whatever the age band", () => {
+    for (const id of ["a1", "b1", "b2", "big1"])
+      expect(canPlayLesson(id, lessons, games)).toBe(true);
+  });
+
+  it("refuses a meal lesson, an inactive game and an unknown id", () => {
+    const withMeal = [...lessons, { ...lesson("m1", "a", 1, ["4-5"]), mode: "meal" as const }];
+    expect(canPlayLesson("m1", withMeal, games)).toBe(false);
+    expect(canPlayLesson("old1", withMeal, games)).toBe(false);
+    expect(canPlayLesson("missing", withMeal, games)).toBe(false);
+  });
+
+  it("says all-done once every lesson for the age is finished", () => {
+    const finished = ["a1", "b1", "b2"].map((lessonId) => ({ lessonId, completedAt: YESTERDAY }));
+    expect(pickTodaysLesson(lessons, games, "4-5", finished, NOW)).toEqual({ kind: "all-done" });
+  });
+
+  it("lists every active game with all its daily lessons, meals left out", () => {
+    const withMeal = [...lessons, { ...lesson("m1", "b", 1, ["4-5"]), mode: "meal" as const }];
+    const only9 = [...withMeal, lesson("c1", "c", 1, ["9-12"]), lesson("d1", "d", 1, ["1-3"])];
+    const list = allGamesForChild(only9, ["c", "d", "a", "b"], "4-5", [
+      { lessonId: "b1", completedAt: YESTERDAY, stars: 2 },
+    ]);
+    // Games for the child's age first, the others after, marked but present.
+    expect(list.map((entry) => [entry.game, entry.audience])).toEqual([
+      ["a", "fits"],
+      ["b", "fits"],
+      ["c", "older"],
+      ["d", "younger"],
+    ]);
+    expect(list[0]?.lessons.map((entry) => [entry.lesson.id, entry.fitsAge])).toEqual([
+      ["a1", true],
+      ["big1", false],
+    ]);
+    expect(list[1]).toMatchObject({ doneCount: 1, totalStars: 2 });
+    expect(list[1]?.lessons.map((entry) => [entry.lesson.id, entry.done, entry.stars])).toEqual([
+      ["b1", true, 2],
+      ["b2", false, 0],
+    ]);
   });
 });
 
@@ -149,7 +187,7 @@ describe("garden rewards", () => {
   });
 });
 
-describe("a parent's choice of today's lesson", () => {
+describe("a parent's suggestion for today", () => {
   const lessons = [
     lesson("a1", "a", 1, ["4-5"]),
     lesson("a2", "a", 2, ["4-5"]),
@@ -159,50 +197,68 @@ describe("a parent's choice of today's lesson", () => {
   ];
   const games = ["a"];
   const today = localDay(NOW);
-  const pick = (lessonId: string, day = today, finished: { lessonId: string; completedAt: string }[] = []) =>
-    pickTodaysLesson(lessons, games, "4-5", finished, NOW, { lessonId, day });
+  const pick = (
+    lessonId: string,
+    day = today,
+    finished: { lessonId: string; completedAt: string }[] = [],
+  ) => pickTodaysLesson(lessons, games, "4-5", finished, NOW, { lessonId, day });
 
   it("replaces the automatic pick on its own day only", () => {
-    expect(pickTodaysLesson(lessons, games, "4-5", [], NOW)).toMatchObject({ lesson: { id: "a1" } });
+    expect(pickTodaysLesson(lessons, games, "4-5", [], NOW)).toMatchObject({
+      lesson: { id: "a1" },
+    });
     expect(pick("a2")).toMatchObject({ kind: "lesson", lesson: { id: "a2" } });
     expect(pick("a2", "2026-12-18")).toMatchObject({ lesson: { id: "a1" } });
   });
 
-  it("is ignored when finished, inactive, a meal or for another age", () => {
+  it("comes first, even for a finished lesson or one for another age", () => {
     expect(pick("a2", today, [{ lessonId: "a2", completedAt: YESTERDAY }])).toMatchObject({
-      lesson: { id: "a1" },
+      lesson: { id: "a2" },
+      from: "parent",
     });
-    for (const id of ["b1", "m1", "a3", "missing"])
-      expect(pick(id)).toMatchObject({ lesson: { id: "a1" } });
+    expect(pick("a3")).toMatchObject({ lesson: { id: "a3" }, from: "parent" });
   });
 
-  it("never opens a second lesson once one is finished today", () => {
+  it("is ignored for an inactive game, a meal or an unknown lesson", () => {
+    for (const id of ["b1", "m1", "missing"])
+      expect(pick(id)).toMatchObject({ lesson: { id: "a1" }, from: "auto" });
+  });
+
+  it("does not close the day or the other lessons once a lesson is finished today", () => {
     const finished = [{ lessonId: "a1", completedAt: NOW.toISOString() }];
-    const result = pick("a2", today, finished);
-    expect(result).toEqual({ kind: "done" });
-    expect(canPlayLesson("a2", result, finished)).toBe(false);
+    expect(pick("a2", today, finished)).toMatchObject({ kind: "lesson", lesson: { id: "a2" } });
+    expect(canPlayLesson("a2", lessons, games)).toBe(true);
+    expect(canPlayLesson("a1", lessons, games)).toBe(true);
+    expect(canPlayLesson("a3", lessons, games)).toBe(true);
   });
 
-  it("lets the child open only the chosen lesson", () => {
-    const result = pick("a2");
-    expect(canPlayLesson("a2", result, [])).toBe(true);
-    expect(canPlayLesson("a1", result, [])).toBe(false);
-  });
-
-  it("lists each active game's lessons for the child as done or not done", () => {
-    const list = lessonsByGame(lessons, games, "4-5", [{ lessonId: "a1", completedAt: YESTERDAY }]);
-    expect(list).toHaveLength(1);
-    expect(list[0]?.lessons.map((entry) => [entry.lesson.id, entry.done])).toEqual([
-      ["a1", true],
-      ["a2", false],
-    ]);
+  it("playing a lesson again keeps one row, its first date and the best stars", () => {
+    const first = mergeProgress(undefined, { childId: "c", lessonId: "a1", stars: 3 }, 1000);
+    const again = mergeProgress(first, { childId: "c", lessonId: "a1", stars: 1 }, 9_000_000);
+    expect(again.key).toBe(first.key);
+    expect(again.stars).toBe(3);
+    expect(again.completedAt).toBe(first.completedAt);
+    expect(mergeProgress(again, { childId: "c", lessonId: "a1", stars: 2 }, 9_500_000).stars).toBe(
+      3,
+    );
+    expect(gardenPlacements([again], () => "lantern")).toHaveLength(1);
   });
 
   it("keeps an unsent choice when the family is refreshed", () => {
     const row = { id: "c", nickname: "x", age_band: "4-5", color: "leaf", created_at: "t" };
     const remote = toChild({ ...row, today_lesson_id: "a1", today_lesson_day: "2026-12-18" });
-    const local = { ...remote, todayLessonId: "a2", todayLessonDay: today, pickSynced: false, pickUpdatedAt: 5 };
-    expect(keepUnsentPick(local, remote)).toMatchObject({ todayLessonId: "a2", todayLessonDay: today, pickSynced: false });
+    const local = {
+      ...remote,
+      todayLessonId: "a2",
+      todayLessonDay: today,
+      pickSynced: false,
+      pickUpdatedAt: 5,
+    };
+    expect(keepUnsentPick(local, remote)).toMatchObject({
+      todayLessonId: "a2",
+      todayLessonDay: today,
+      pickSynced: false,
+    });
     expect(keepUnsentPick({ ...local, pickSynced: true }, remote)).toEqual(remote);
   });
 });
