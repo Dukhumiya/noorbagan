@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { PhoneScreen } from "@/components/PhoneScreen";
 import { Button } from "@/components/ui/button";
 import { audioManager } from "@/lib/audio/audio-manager";
-import { commonLine, pickFeedback } from "@/lib/audio/feedback";
+import { commonLine, lastFeedbackText, pickFeedback } from "@/lib/audio/feedback";
 import { useFamily } from "@/lib/family/use-family";
 import { recordProgress } from "@/lib/progress/progress-store";
 import { cn } from "@/lib/utils";
@@ -110,7 +110,11 @@ export function LessonPlayer({
   // gives a star on the plate, so it uses the line that does not promise a garden item.
   const isMeal = meal !== undefined;
   const rewardLine = useMemo(
-    () => (isMeal ? commonLine("common/reward-2") : pickFeedback("reward")),
+    // It never opens with the phrase the last praise opened with.
+    () =>
+      isMeal
+        ? commonLine("common/reward-2")
+        : pickFeedback("reward", Math.random, lastFeedbackText()),
     [index, isMeal],
   );
   const voice =

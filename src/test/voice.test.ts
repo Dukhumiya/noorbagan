@@ -218,6 +218,17 @@ describe("answer feedback", () => {
     expect(pickFeedback("retry", () => 0.99).id).toBe("common/retry-2");
     expect(pickFeedback("reward", () => 0.6).id).toBe("common/reward-2");
   });
+
+  it("never follows a line with one that opens with the same phrase", () => {
+    const praise = "মাশাআল্লাহ! খুব সুন্দর হয়েছে।";
+    for (const roll of [0, 0.3, 0.5, 0.7, 0.99]) {
+      expect(pickFeedback("praise", () => roll, praise).text).not.toMatch(/^মাশাআল্লাহ/);
+      expect(pickFeedback("reward", () => roll, praise).id).toBe("common/reward-2");
+      expect(pickFeedback("reward", () => roll, "আলহামদুলিল্লাহ! তুমি পারলে।").id).toBe(
+        "common/reward-1",
+      );
+    }
+  });
 });
 
 describe("a missing voice file", () => {

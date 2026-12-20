@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 
 import type { VoiceResult } from "@/lib/audio/audio-manager";
-import { pickFeedback, sayLine } from "@/lib/audio/feedback";
+import { nextFeedback, sayLine } from "@/lib/audio/feedback";
 
 /**
  * What is said after the child's answer: one calm praise line for a right answer, one
@@ -14,13 +14,13 @@ export function useAnswerFeedback() {
 
   /** `after`: the clip that names the tapped item; the praise waits for it. */
   const right = useCallback((after?: Promise<VoiceResult>) => {
-    const line = pickFeedback("praise");
+    const line = nextFeedback("praise");
     setRetry(null);
     setPraise(line.text);
     sayLine(line, after);
   }, []);
   const wrong = useCallback(() => {
-    const line = pickFeedback("retry");
+    const line = nextFeedback("retry");
     setPraise(null);
     setRetry(line.text);
     sayLine(line);

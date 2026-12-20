@@ -22,10 +22,41 @@ export function commonLine(id: string): SpokenLine {
   return { id, text: lines[id]?.text ?? "" };
 }
 
-/** One line of a kind, picked at random. */
-export function pickFeedback(kind: FeedbackKind, random: () => number = Math.random): SpokenLine {
-  const choices = feedbackLines(kind);
+/** The phrase a line opens with, e.g. "মাশাআল্লাহ" in "মাশাআল্লাহ! খুব সুন্দর হয়েছে।". */
+export function openingPhrase(text: string): string {
+  return text.split(/[!?।,\s]/u)[0] ?? "";
+}
+
+/**
+ * One line of a kind, picked at random. With `previous` (the line said just before), a line
+ * that opens with the same phrase is left out, so the child never hears
+ * "মাশাআল্লাহ! … মাশাআল্লাহ! …" back to back.
+ */
+export function pickFeedback(
+  kind: FeedbackKind,
+  random: () => number = Math.random,
+  previous?: string | null,
+): SpokenLine {
+  const all = feedbackLines(kind);
+  const fresh = previous
+    ? all.filter((line) => openingPhrase(line.text) !== openingPhrase(previous))
+    : all;
+  const choices = fresh.length > 0 ? fresh : all;
   return choices[Math.floor(random() * choices.length)] ?? choices[0] ?? { id: "", text: "" };
+}
+
+let lastFeedback: string | null = null;
+
+/** The text of the praise or retry line said last, for choosing the line that follows it. */
+export function lastFeedbackText(): string | null {
+  return lastFeedback;
+}
+
+/** Picks the line for an answer just given, never opening like the one before, and remembers it. */
+export function nextFeedback(kind: FeedbackKind): SpokenLine {
+  const line = pickFeedback(kind, Math.random, lastFeedback);
+  lastFeedback = line.text;
+  return line;
 }
 
 /**
