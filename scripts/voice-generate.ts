@@ -21,7 +21,9 @@ import { loadVoiceLines } from "./voice-lines";
 
 const MODEL = "google/gemini-3.8-flash-tts";
 const root = join(import.meta.dir, "..");
-const manifestPath = join(root, "scripts/voice-manifest.json");
+// Separate staging folders let independent batches finish without racing on the manifest.
+const outputRoot = process.env["VOICE_OUTPUT_ROOT"] ?? root;
+const manifestPath = join(outputRoot, "scripts/voice-manifest.json");
 const tmp = "/tmp/voice-gen";
 
 interface ManifestEntry {
@@ -40,6 +42,7 @@ const saveManifest = () => {
   const sorted = Object.fromEntries(
     Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)),
   );
+  mkdirSync(dirname(manifestPath), { recursive: true });
   writeFileSync(manifestPath, `${JSON.stringify(sorted, null, 2)}\n`);
 };
 
@@ -96,7 +99,12 @@ function render(line: VoiceLine): "kept" | "made" | "failed" {
   const voice = voiceFor(line.role);
   const style = VOICE_STYLE[line.role];
   const print = fingerprint(line.speak, voice, style);
-  const out = join(root, "public/audio/voice", `${line.id}.mp3`);
+  const out = join(outputRoot, "public/audio/voice", `${line.id}.mp3`);
+  const existing = join(root, "public/audio/voice", `${line.id}.mp3`);
+  const originalManifest = JSON.parse(
+    readFileSync(join(root, "scripts/voice-manifest.json"), "utf8"),
+  ) as Manifest;
+  if (originalManifest[line.id]?.fingerprint === print && existsSync(existing)) return "kept";
   if (manifest[line.id]?.fingerprint === print && existsSync(out)) return "kept";
 
   const raw = join(tmp, `${line.id.replace(/\//g, "__")}.wav`);
@@ -119,10 +127,10 @@ function render(line: VoiceLine): "kept" | "made" | "failed" {
         "--out",
         raw,
       ],
-      { encoding: "utf8" },
+      { stdio: "inherit" },
     );
     if (made.status !== 0 || !existsSync(raw)) {
-      console.error(`FAILED ${line.id}: ${made.stderr || made.stdout}`);
+      console.error(`FAILED ${line.id}: generation did not produce a clip`);
       return "failed";
     }
   }
@@ -145,11 +153,27 @@ function render(line: VoiceLine): "kept" | "made" | "failed" {
 }
 
 const which = process.argv[2] ?? "step1";
-const wanted = loadVoiceLines().filter(
-  (line) =>
-    line.kind === "tts" &&
-    (which === "all" ? true : which === "step1" ? isStepOneLine(line) : line.id.startsWith(which)),
-);
+const shard = Number(process.env["VOICE_SHARD"] ?? "0");
+const shards = Number(process.env["VOICE_SHARDS"] ?? "1");
+if (
+  !Number.isInteger(shard) ||
+  !Number.isInteger(shards) ||
+  shards < 1 ||
+  shard < 0 ||
+  shard >= shards
+)
+  throw new Error("Invalid voice batch partition");
+const wanted = loadVoiceLines()
+  .filter(
+    (line) =>
+      line.kind === "tts" &&
+      (which === "all"
+        ? true
+        : which === "step1"
+          ? isStepOneLine(line)
+          : line.id.startsWith(which)),
+  )
+  .filter((_, index) => index % shards === shard);
 mkdirSync(tmp, { recursive: true });
 const counts = { kept: 0, made: 0, failed: 0 };
 for (const line of wanted) {

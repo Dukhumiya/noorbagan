@@ -1,4 +1,487 @@
 {
+  "arabic-prep/arabic-numbers-1/choose-1": {
+    "fingerprint": "960b5eb718e4c8b0",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটি ৩?",
+    "speak": "কোনটি তিন?"
+  },
+  "arabic-prep/arabic-numbers-1/intro": {
+    "fingerprint": "71468e0b0d1ca8e1",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমি নূর। আজ আরবি সংখ্যা শিখি। এক থেকে পাঁচ।",
+    "speak": "আমি নূর। আজ আরবি সংখ্যা শিখি। এক থেকে পাঁচ।"
+  },
+  "arabic-prep/arabic-numbers-1/mission": {
+    "fingerprint": "144bc4d505c8f88c",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। আঙুলে এক থেকে পাঁচ গোনো আর আরবি নামগুলো বলো।",
+    "speak": "এখন ফোন রাখো। আঙুলে এক থেকে পাঁচ গোনো আর আরবি নামগুলো বলো।"
+  },
+  "arabic-prep/arabic-numbers-1/sequence": {
+    "fingerprint": "b6212ecdc6675e12",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "ছোট থেকে বড় ক্রমে ছুঁয়ে দাও।",
+    "speak": "ছোট থেকে বড় ক্রমে ছুঁয়ে দাও।"
+  },
+  "arabic-prep/arabic-numbers-2/choose-1": {
+    "fingerprint": "6ce402a340d5f43a",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটি ৭?",
+    "speak": "কোনটি সাত?"
+  },
+  "arabic-prep/arabic-numbers-2/intro": {
+    "fingerprint": "de76537c881b1db7",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "আজ আরও পাঁচটি আরবি সংখ্যা শিখি। ছয় থেকে দশ।",
+    "speak": "আজ আরও পাঁচটি আরবি সংখ্যা শিখি। ছয় থেকে দশ।"
+  },
+  "arabic-prep/arabic-numbers-2/mission": {
+    "fingerprint": "bb47696586f91838",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। আঙুলে ছয় থেকে দশ গোনো আর আরবি নামগুলো বলো।",
+    "speak": "এখন ফোন রাখো। আঙুলে ছয় থেকে দশ গোনো আর আরবি নামগুলো বলো।"
+  },
+  "arabic-prep/arabic-numbers-2/sequence": {
+    "fingerprint": "b6212ecdc6675e12",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "ছোট থেকে বড় ক্রমে ছুঁয়ে দাও।",
+    "speak": "ছোট থেকে বড় ক্রমে ছুঁয়ে দাও।"
+  },
+  "arabic-prep/first-words-1/choose-1": {
+    "fingerprint": "26ba3e80483f3acc",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটি ‘গাছ’?",
+    "speak": "কোনটি ‘গাছ’?"
+  },
+  "arabic-prep/first-words-1/choose-2": {
+    "fingerprint": "7f2d902a7f5f7039",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটি ‘নদী’?",
+    "speak": "কোনটি ‘নদী’?"
+  },
+  "arabic-prep/first-words-1/intro": {
+    "fingerprint": "32d5490c60284d5d",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "আমি আমিনা। আজ তিনটি ছোট শব্দ পড়ি। শেষ হরফে থেমে পড়ব।",
+    "speak": "আমি আমিনা। আজ তিনটি ছোট শব্দ পড়ি। শেষ হরফে থেমে পড়ব।"
+  },
+  "arabic-prep/first-words-1/mission": {
+    "fingerprint": "64ff854f4f1e6e0c",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। বাইরে তাকাও। গাছ দেখলে বলো ‘শাজার’, চাঁদ দেখলে বলো ‘ক্বামার’।",
+    "speak": "এখন ফোন রাখো। বাইরে তাকাও। গাছ দেখলে বলো ‘শাজার’, চাঁদ দেখলে বলো ‘ক্বামার’।"
+  },
+  "arabic-prep/first-words-2/choose-1": {
+    "fingerprint": "dbdc0b01682e36e4",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটি ‘কলম’?",
+    "speak": "কোনটি ‘কলম’?"
+  },
+  "arabic-prep/first-words-2/choose-2": {
+    "fingerprint": "efb3cd0082e99a0e",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এর অর্থ কী?",
+    "speak": "এর অর্থ কী?"
+  },
+  "arabic-prep/first-words-2/intro": {
+    "fingerprint": "3a6a794dec88751c",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আজ আরও তিনটি ছোট শব্দ পড়ি।",
+    "speak": "আজ আরও তিনটি ছোট শব্দ পড়ি।"
+  },
+  "arabic-prep/first-words-2/mission": {
+    "fingerprint": "50677576704bddba",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। একটি কলম হাতে নাও আর বলো ‘ক্বালাম’।",
+    "speak": "এখন ফোন রাখো। একটি কলম হাতে নাও আর বলো ‘ক্বালাম’।"
+  },
+  "arabic-prep/harakat-1/choose-1": {
+    "fingerprint": "e13220b269a2da18",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "যের কোনটি?",
+    "speak": "যের কোনটি?"
+  },
+  "arabic-prep/harakat-1/choose-2": {
+    "fingerprint": "1ee641124bc9274c",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "‘বু’ কোনটি?",
+    "speak": "‘বু’ কোনটি?"
+  },
+  "arabic-prep/harakat-1/intro": {
+    "fingerprint": "983e59d8b17621a1",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমি নূর। হরফের ছোট চিহ্নকে হরকত বলে। চলো তিনটি চিনি।",
+    "speak": "আমি নূর। হরফের ছোট চিহ্নকে হরকত বলে। চলো তিনটি চিনি।"
+  },
+  "arabic-prep/harakat-1/mission": {
+    "fingerprint": "ade0344948d42302",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। আব্বু বা আম্মুকে বলো: যবর উপরে, যের নিচে, পেশ উপরে।",
+    "speak": "এখন ফোন রাখো। আব্বু বা আম্মুকে বলো: যবর উপরে, যের নিচে, পেশ উপরে।"
+  },
+  "arabic-prep/harakat-2/choose-1": {
+    "fingerprint": "e8648cf7111df62a",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "‘তু’ কোনটি?",
+    "speak": "‘তু’ কোনটি?"
+  },
+  "arabic-prep/harakat-2/choose-2": {
+    "fingerprint": "7beabf6e4c70c451",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "‘তি’ কোনটি?",
+    "speak": "‘তি’ কোনটি?"
+  },
+  "arabic-prep/harakat-2/intro": {
+    "fingerprint": "3cd93b2366d36d68",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "আজ ‘তা’ হরফে তিনটি হরকত দেখি।",
+    "speak": "আজ ‘তা’ হরফে তিনটি হরকত দেখি।"
+  },
+  "arabic-prep/harakat-2/mission": {
+    "fingerprint": "ed235a0d2a4161ef",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। আঙুল দিয়ে বাতাসে যবর, যের আর পেশ এঁকে দেখাও।",
+    "speak": "এখন ফোন রাখো। আঙুল দিয়ে বাতাসে যবর, যের আর পেশ এঁকে দেখাও।"
+  },
+  "arabic-prep/harakat-3/choose-1": {
+    "fingerprint": "67ae09840368a23a",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "‘সা’ কোনটি?",
+    "speak": "‘সা’ কোনটি?"
+  },
+  "arabic-prep/harakat-3/choose-2": {
+    "fingerprint": "7671e2f5ee7e2d75",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটিতে পেশ আছে?",
+    "speak": "কোনটিতে পেশ আছে?"
+  },
+  "arabic-prep/harakat-3/intro": {
+    "fingerprint": "a133beba388de869",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আজ ‘সা’ হরফে তিনটি হরকত দেখি।",
+    "speak": "আজ ‘সা’ হরফে তিনটি হরকত দেখি।"
+  },
+  "arabic-prep/harakat-3/mission": {
+    "fingerprint": "0d517f854eace9bf",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। বাড়ির কাউকে বলো, যবর, যের আর পেশ কোথায় বসে।",
+    "speak": "এখন ফোন রাখো। বাড়ির কাউকে বলো, যবর, যের আর পেশ কোথায় বসে।"
+  },
+  "arabic-prep/joining-1/choose-1": {
+    "fingerprint": "ab245652f8284891",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "ব-এর শুরুর রূপ কোনটি?",
+    "speak": "ব-এর শুরুর রূপ কোনটি?"
+  },
+  "arabic-prep/joining-1/choose-2": {
+    "fingerprint": "79cdee9b9304f8e6",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "ব-এর মাঝের রূপ কোনটি?",
+    "speak": "ব-এর মাঝের রূপ কোনটি?"
+  },
+  "arabic-prep/joining-1/intro": {
+    "fingerprint": "c0f7d5d60d172ac6",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "আমি আমিনা। আরবি হরফ শব্দে জোড়া লাগে। তখন তার রূপ বদলায়।",
+    "speak": "আমি আমিনা। আরবি হরফ শব্দে জোড়া লাগে। তখন তার রূপ বদলায়।"
+  },
+  "arabic-prep/joining-1/mission": {
+    "fingerprint": "e8cc6e68f98551ae",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। খাতায় ব-এর চারটি রূপ লিখে আব্বু বা আম্মুকে দেখাও।",
+    "speak": "এখন ফোন রাখো। খাতায় ব-এর চারটি রূপ লিখে আব্বু বা আম্মুকে দেখাও।"
+  },
+  "arabic-prep/joining-2/choose-1": {
+    "fingerprint": "e740e2f20b918a85",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটি সামনের হরফের সাথে জোড়া লাগে না?",
+    "speak": "কোনটি সামনের হরফের সাথে জোড়া লাগে না?"
+  },
+  "arabic-prep/joining-2/choose-2": {
+    "fingerprint": "a42a89359f1c76aa",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "‘বাইত’ কোনটি?",
+    "speak": "‘বাইত’ কোনটি?"
+  },
+  "arabic-prep/joining-2/intro": {
+    "fingerprint": "736f39abb4f4fb84",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "ছয়টি হরফ সামনের হরফের সাথে জোড়া লাগে না। চলো ওদের চিনি।",
+    "speak": "ছয়টি হরফ সামনের হরফের সাথে জোড়া লাগে না। চলো ওদের চিনি।"
+  },
+  "arabic-prep/joining-2/mission": {
+    "fingerprint": "0e65e1a9bc3a301f",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। বাড়ির কাউকে বলো: ছয়টি হরফ সামনের হরফের সাথে জোড়া লাগে না।",
+    "speak": "এখন ফোন রাখো। বাড়ির কাউকে বলো: ছয়টি হরফ সামনের হরফের সাথে জোড়া লাগে না।"
+  },
+  "arabic-prep/makhraj-1/choose-1": {
+    "fingerprint": "ae034734aafa9b62",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এর আওয়াজ কোথা থেকে ওঠে?",
+    "speak": "এর আওয়াজ কোথা থেকে ওঠে?"
+  },
+  "arabic-prep/makhraj-1/choose-2": {
+    "fingerprint": "ae034734aafa9b62",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এর আওয়াজ কোথা থেকে ওঠে?",
+    "speak": "এর আওয়াজ কোথা থেকে ওঠে?"
+  },
+  "arabic-prep/makhraj-1/choose-3": {
+    "fingerprint": "ae034734aafa9b62",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এর আওয়াজ কোথা থেকে ওঠে?",
+    "speak": "এর আওয়াজ কোথা থেকে ওঠে?"
+  },
+  "arabic-prep/makhraj-1/intro": {
+    "fingerprint": "e93921b7bb3c61be",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "আমি আমিনা। প্রতিটি হরফের আওয়াজ ওঠার জায়গা আছে। একে মাখরাজ বলে।",
+    "speak": "আমি আমিনা। প্রতিটি হরফের আওয়াজ ওঠার জায়গা আছে। একে মাখরাজ বলে।"
+  },
+  "arabic-prep/makhraj-1/mission": {
+    "fingerprint": "e26b5e67a1fade77",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। ক্বারী বা শিক্ষকের কাছে শুনে শুনে হরফগুলো পড়ো।",
+    "speak": "এখন ফোন রাখো। ক্বারী বা শিক্ষকের কাছে শুনে শুনে হরফগুলো পড়ো।"
+  },
+  "arabic-prep/quran-words-1/choose-1": {
+    "fingerprint": "c69c2377a4d4a823",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটি ‘আলো’?",
+    "speak": "কোনটি ‘আলো’?"
+  },
+  "arabic-prep/quran-words-1/choose-2": {
+    "fingerprint": "0b0c7e93496def78",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটি ‘পানি’?",
+    "speak": "কোনটি ‘পানি’?"
+  },
+  "arabic-prep/quran-words-1/choose-3": {
+    "fingerprint": "efb3cd0082e99a0e",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এর অর্থ কী?",
+    "speak": "এর অর্থ কী?"
+  },
+  "arabic-prep/quran-words-1/intro": {
+    "fingerprint": "1ef94fabcd566830",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমি নূর। আজ চারটি শব্দ চিনি। এই শব্দগুলো কুরআনে আছে।",
+    "speak": "আমি নূর। আজ চারটি শব্দ চিনি। এই শব্দগুলো কুর্‌আনে আছে।"
+  },
+  "arabic-prep/quran-words-1/mission": {
+    "fingerprint": "3f9970cdc3aefb09",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। আব্বু বা আম্মুকে চারটি শব্দ শোনাও: নূর, মা-উ, বাইত, ক্বালাম।",
+    "speak": "এখন ফোন রাখো। আব্বু বা আম্মুকে চারটি শব্দ শোনাও: নূর, মা-উ, বাইত, ক্বালাম।"
+  },
+  "arabic-prep/quran-words-2/choose-1": {
+    "fingerprint": "88bca464a7c6b39c",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটি ‘চাঁদ’?",
+    "speak": "কোনটি ‘চাঁদ’?"
+  },
+  "arabic-prep/quran-words-2/choose-2": {
+    "fingerprint": "ab5da7a74620f0f8",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটি ‘সাগর’?",
+    "speak": "কোনটি ‘সাগর’?"
+  },
+  "arabic-prep/quran-words-2/choose-3": {
+    "fingerprint": "efb3cd0082e99a0e",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এর অর্থ কী?",
+    "speak": "এর অর্থ কী?"
+  },
+  "arabic-prep/quran-words-2/intro": {
+    "fingerprint": "be9c3ebe2dd55705",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "আজ আরও চারটি শব্দ চিনি। এগুলোও কুরআনে আছে।",
+    "speak": "আজ আরও চারটি শব্দ চিনি। এগুলোও কুর্‌আনে আছে।"
+  },
+  "arabic-prep/quran-words-2/mission": {
+    "fingerprint": "d2b9c4bd5f82b519",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। আব্বু বা আম্মুকে চারটি শব্দ শোনাও: শামস, ক্বামার, নাজম, বাহর।",
+    "speak": "এখন ফোন রাখো। আব্বু বা আম্মুকে চারটি শব্দ শোনাও: শামস, ক্বামার, নাজম, বাহর।"
+  },
+  "arabic-prep/sukun-shadda-1/choose-1": {
+    "fingerprint": "2958b46127136087",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটিতে সুকুন আছে?",
+    "speak": "কোনটিতে সুকুন আছে?"
+  },
+  "arabic-prep/sukun-shadda-1/choose-2": {
+    "fingerprint": "7199888eb4af4797",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "সুকুন থাকলে হরফে কী থাকে না?",
+    "speak": "সুকুন থাকলে হরফে কী থাকে না?"
+  },
+  "arabic-prep/sukun-shadda-1/intro": {
+    "fingerprint": "e958036f983e2e16",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "আমি আমিনা। আজ সুকুন চিনি। সুকুন থাকলে হরফে হরকত থাকে না।",
+    "speak": "আমি আমিনা। আজ সুকুন চিনি। সুকুন থাকলে হরফে হরকত থাকে না।"
+  },
+  "arabic-prep/sukun-shadda-1/mission": {
+    "fingerprint": "abadd561abf855ee",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। আব্বু বা আম্মুকে বলো: সুকুন থাকলে হরফে হরকত থাকে না।",
+    "speak": "এখন ফোন রাখো। আব্বু বা আম্মুকে বলো: সুকুন থাকলে হরফে হরকত থাকে না।"
+  },
+  "arabic-prep/sukun-shadda-2/choose-1": {
+    "fingerprint": "ad315f753625ce3d",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটিতে তাশদীদ আছে?",
+    "speak": "কোনটিতে তাশদীদ আছে?"
+  },
+  "arabic-prep/sukun-shadda-2/choose-2": {
+    "fingerprint": "9f2472b877b62ecf",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "তাশদীদ থাকলে হরফ কয়বার পড়ি?",
+    "speak": "তাশদীদ থাকলে হরফ কয়বার পড়ি?"
+  },
+  "arabic-prep/sukun-shadda-2/intro": {
+    "fingerprint": "5e1c072bbd73fe55",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আজ তাশদীদ চিনি। তাশদীদ থাকলে হরফ দুবার পড়ি।",
+    "speak": "আজ তাশদীদ চিনি। তাশদীদ থাকলে হরফ দুবার পড়ি।"
+  },
+  "arabic-prep/sukun-shadda-2/mission": {
+    "fingerprint": "bcab52e2f9520816",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো। বাড়ির কাউকে বলো: তাশদীদ থাকলে হরফ দুবার পড়ি।",
+    "speak": "এখন ফোন রাখো। বাড়ির কাউকে বলো: তাশদীদ থাকলে হরফ দুবার পড়ি।"
+  },
+  "bismillah-plate/front-food": {
+    "fingerprint": "c50245c22373eb0d",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "সামনে থেকে খাই",
+    "speak": "সামনে থেকে খাই"
+  },
+  "bismillah-plate/intro": {
+    "fingerprint": "1fc3c64de12d1f6a",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "খাওয়ার আগে কী করি?",
+    "speak": "খাওয়ার আগে কী করি?"
+  },
+  "bismillah-plate/mat": {
+    "fingerprint": "265e0e10c8e20ddb",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "দস্তরখানে শান্ত হয়ে বসি।",
+    "speak": "দস্তরখানে শান্ত হয়ে বসি।"
+  },
+  "bismillah-plate/one": {
+    "fingerprint": "989d320d82a36a8e",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "জলের ফোঁটা",
+    "speak": "জলের ফোঁটা"
+  },
+  "bismillah-plate/rest-opening": {
+    "fingerprint": "9ed4dc9e113d3255",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "এখন ফোন রাখি, খাবার খাই",
+    "speak": "এখন ফোন রাখি, খাবার খাই"
+  },
+  "bismillah-plate/right-hand": {
+    "fingerprint": "66a5ed9b6caa5580",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "ডান হাত দিয়ে খাই।",
+    "speak": "ডান হাত দিয়ে খাই।"
+  },
+  "bismillah-plate/story": {
+    "fingerprint": "8a1c4eefac81f54a",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "আমিনা আজ মায়ের পাশে বসেছে। সামনে পরিষ্কার দস্তরখান। ছোট্ট প্লেটে ভাত, ডাল আর একটি কলা। আমিনা ধীরে হাত ধুয়েছে। এখন সে শান্ত হয়ে বসে। মা নরম কণ্ঠে বলেন, খাবার সময় আমরা তাড়াহুড়ো করি না। ফোনটি পাশে বিশ্রাম নিক। আমিনাও বিশ্রাম নিয়ে খাবে।\n\nজানালার বাইরে একটি আমগাছ। তার পাতাগুলো বাতাসে আস্তে নড়ে। ডালে দুটি ছোট পাখি বসেছে। একটি পাখি একটু দূরে উড়ে যায়। আরেকটি ডালেই থাকে। নিচে ঘাসের ওপর রোদ পড়েছে। গাছের ছায়া খুব শান্ত। আমিনা জানালা থেকে চোখ ফিরিয়ে নিজের প্লেটের দিকে তাকায়।\n\nমা একটু ভাত আর ডাল মিশিয়ে দেন। আমিনা ডান হাতে নিজের সামনের খাবার থেকে অল্প করে নেয়। সে ধীরে খায়। মুখের খাবার শেষ হলে আরেকটু নেয়। মা তার পাশে আছেন। কোনো তাড়া নেই। খাবার গরম হলে মা একটু ঠান্ডা করে দেন। আমিনা মায়ের সাহায্য নেয়।\n\nবাইরে এক ফোঁটা বৃষ্টি পড়ল। তারপর আরেক ফোঁটা। পাতার ওপর ছোট ছোট ফোঁটা জমে। পাখিরা গাছের ঘন পাতার নিচে বসে। বাগানের মাটি ভিজে যায়। একটি ফুলের পাশে জলের ফোঁটা ঝিকমিক করে। ঘরের ভেতর সবাই শান্তভাবে খায়।\n\nআমিনা খাবারের রং দেখে। ভাত সাদা, ডাল হলুদ, কলাও হলুদ। মা বলেন, আমরা যতটুকু খেতে পারি ততটুকুই নিই। আরও দরকার হলে পরে নিই। আমিনা একটু বিরতি নেয়। মা তার দিকে তাকিয়ে অপেক্ষা করেন। নিজের শরীরের কথা শুনে আমিনা আবার অল্প করে খায়।\n\nবৃষ্টি থেমেছে। আমগাছের পাতায় এখনও জল আছে। আকাশ একটু পরিষ্কার। পাখি দুটি আবার ডালে বসেছে। আমিনা জানে, বাগান পরে দেখা যাবে। এখন খাবারের সময়। ফোনটিও চুপ করে থাকবে। মা পাশে থাকবেন। সবাই ধীরে, শান্তভাবে নিজের খাবার খাবে। খাবার শেষে আমরা আলহামদুলিল্লাহ বলব। এখন গল্পটিও বিশ্রাম নিক।",
+    "speak": "আমিনা আজ মায়ের পাশে বসেছে। সামনে পরিষ্কার দস্তরখান। ছোট্ট প্লেটে ভাত, ডাল আর একটি কলা। আমিনা ধীরে হাত ধুয়েছে। এখন সে শান্ত হয়ে বসে। মা নরম কণ্ঠে বলেন, খাবার সময় আমরা তাড়াহুড়ো করি না। ফোনটি পাশে বিশ্রাম নিক। আমিনাও বিশ্রাম নিয়ে খাবে। জানালার বাইরে একটি আমগাছ। তার পাতাগুলো বাতাসে আস্তে নড়ে। ডালে দুটি ছোট পাখি বসেছে। একটি পাখি একটু দূরে উড়ে যায়। আরেকটি ডালেই থাকে। নিচে ঘাসের ওপর রোদ পড়েছে। গাছের ছায়া খুব শান্ত। আমিনা জানালা থেকে চোখ ফিরিয়ে নিজের প্লেটের দিকে তাকায়। মা একটু ভাত আর ডাল মিশিয়ে দেন। আমিনা ডান হাতে নিজের সামনের খাবার থেকে অল্প করে নেয়। সে ধীরে খায়। মুখের খাবার শেষ হলে আরেকটু নেয়। মা তার পাশে আছেন। কোনো তাড়া নেই। খাবার গরম হলে মা একটু ঠান্ডা করে দেন। আমিনা মায়ের সাহায্য নেয়। বাইরে এক ফোঁটা বৃষ্টি পড়ল। তারপর আরেক ফোঁটা। পাতার ওপর ছোট ছোট ফোঁটা জমে। পাখিরা গাছের ঘন পাতার নিচে বসে। বাগানের মাটি ভিজে যায়। একটি ফুলের পাশে জলের ফোঁটা ঝিকমিক করে। ঘরের ভেতর সবাই শান্তভাবে খায়। আমিনা খাবারের রং দেখে। ভাত সাদা, ডাল হলুদ, কলাও হলুদ। মা বলেন, আমরা যতটুকু খেতে পারি ততটুকুই নিই। আরও দরকার হলে পরে নিই। আমিনা একটু বিরতি নেয়। মা তার দিকে তাকিয়ে অপেক্ষা করেন। নিজের শরীরের কথা শুনে আমিনা আবার অল্প করে খায়। বৃষ্টি থেমেছে। আমগাছের পাতায় এখনও জল আছে। আকাশ একটু পরিষ্কার। পাখি দুটি আবার ডালে বসেছে। আমিনা জানে, বাগান পরে দেখা যাবে। এখন খাবারের সময়। ফোনটিও চুপ করে থাকবে। মা পাশে থাকবেন। সবাই ধীরে, শান্তভাবে নিজের খাবার খাবে। খাবার শেষে আমরা আল্‌হাম্‌দুলিল্লা-হ বলব। এখন গল্পটিও বিশ্রাম নিক।"
+  },
+  "bismillah-plate/three": {
+    "fingerprint": "989d320d82a36a8e",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "জলের ফোঁটা",
+    "speak": "জলের ফোঁটা"
+  },
+  "bismillah-plate/two": {
+    "fingerprint": "989d320d82a36a8e",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "জলের ফোঁটা",
+    "speak": "জলের ফোঁটা"
+  },
+  "bismillah-plate/wash": {
+    "fingerprint": "1c06acc946a8e049",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "জলের ফোঁটায় তিনবার ছুঁই।",
+    "speak": "জলের ফোঁটায় তিনবার ছুঁই।"
+  },
   "common/home-amina": {
     "fingerprint": "842e4a6ec863935d",
     "voice": "Sulafat",
@@ -201,5 +684,565 @@
     "role": "noor",
     "text": "এখন মাগরিব এর সময়। চলো সালাতের জন্য তৈরি হই।",
     "speak": "এখন মাগরিব এর সময়। চলো সালা-তের জন্য তৈরি হই।"
+  },
+  "little-masjid/cards/qawmah": {
+    "fingerprint": "dadce44311091c00",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "সোজা দাঁড়ানো",
+    "speak": "সোজা দাঁড়ানো"
+  },
+  "little-masjid/cards/qiyam": {
+    "fingerprint": "e9bfaee96e00c952",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কিয়াম",
+    "speak": "কিয়াম"
+  },
+  "little-masjid/cards/ruku": {
+    "fingerprint": "b622745dcb6207af",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "রুকু",
+    "speak": "রুকু"
+  },
+  "little-masjid/cards/salam": {
+    "fingerprint": "617f34f501dbe6b9",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "সালাম",
+    "speak": "সালাম"
+  },
+  "little-masjid/cards/sitting": {
+    "fingerprint": "333ba78639e2b879",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "জলসা",
+    "speak": "জলসা"
+  },
+  "little-masjid/cards/sujud": {
+    "fingerprint": "76777f74f55b36cf",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "প্রথম সিজদা",
+    "speak": "প্রথম সিজদা"
+  },
+  "little-masjid/day-1/build": {
+    "fingerprint": "24a476c6c18de748",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।",
+    "speak": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+  },
+  "little-masjid/day-1/mirror": {
+    "fingerprint": "059b84102c1bbde9",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এবার তুমি করো সোজা হয়ে শান্তভাবে দাঁড়াও।",
+    "speak": "এবার তুমি করো সোজা হয়ে শান্তভাবে দাঁড়াও।"
+  },
+  "little-masjid/day-1/watch-1": {
+    "fingerprint": "3a4aa788d414afff",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "সালাতে প্রথমে আমরা কিবলার দিকে সোজা হয়ে দাঁড়াই।",
+    "speak": "সালা-তে প্রথমে আমরা কিবলার দিকে সোজা হয়ে দাঁড়াই।"
+  },
+  "little-masjid/day-1/watch-2": {
+    "fingerprint": "d5c9abe06a57b70c",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "এই দাঁড়ানোকে বলে কিয়াম।",
+    "speak": "এই দাঁড়ানোকে বলে কিয়াম।"
+  },
+  "little-masjid/day-2/build": {
+    "fingerprint": "24a476c6c18de748",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।",
+    "speak": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+  },
+  "little-masjid/day-2/mirror": {
+    "fingerprint": "a1fe1a11ffcecf0b",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এবার তুমি করো কোমর ঝুঁকাও, হাত রাখো হাঁটুতে।",
+    "speak": "এবার তুমি করো কোমর ঝুঁকাও, হাত রাখো হাঁটুতে।"
+  },
+  "little-masjid/day-2/watch-1": {
+    "fingerprint": "80c9fe1369a8fd80",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "কিয়ামের পরে আমরা কোমর ঝুঁকিয়ে রুকু করি।",
+    "speak": "কিয়ামের পরে আমরা কোমর ঝুঁকিয়ে রুকু করি।"
+  },
+  "little-masjid/day-2/watch-2": {
+    "fingerprint": "367063983ba6bb25",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "রুকুতে দুই হাত হাঁটুতে রাখি।",
+    "speak": "রুকুতে দুই হাত হাঁটুতে রাখি।"
+  },
+  "little-masjid/day-3/build": {
+    "fingerprint": "24a476c6c18de748",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।",
+    "speak": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+  },
+  "little-masjid/day-3/mirror": {
+    "fingerprint": "d4d399d4c4282ba3",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এবার তুমি করো সোজা হয়ে দাঁড়াও, একটু থামো।",
+    "speak": "এবার তুমি করো সোজা হয়ে দাঁড়াও, একটু থামো।"
+  },
+  "little-masjid/day-3/watch-1": {
+    "fingerprint": "920b59abf8e154b9",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "রুকু থেকে উঠে আমরা আবার সোজা হয়ে দাঁড়াই।",
+    "speak": "রুকু থেকে উঠে আমরা আবার সোজা হয়ে দাঁড়াই।"
+  },
+  "little-masjid/day-3/watch-2": {
+    "fingerprint": "9708e7c38936bf9a",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "একটু থেমে শান্ত হয়ে দাঁড়াই।",
+    "speak": "একটু থেমে শান্ত হয়ে দাঁড়াই।"
+  },
+  "little-masjid/day-4/build": {
+    "fingerprint": "24a476c6c18de748",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।",
+    "speak": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+  },
+  "little-masjid/day-4/mirror": {
+    "fingerprint": "7792f49e5311c1a9",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এবার তুমি করো কপাল আর নাক মাটিতে রাখো।",
+    "speak": "এবার তুমি করো কপাল আর নাক মাটিতে রাখো।"
+  },
+  "little-masjid/day-4/watch-1": {
+    "fingerprint": "0d9d30cde7093b92",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "এবার আমরা সিজদা করি।",
+    "speak": "এবার আমরা সিজদা করি।"
+  },
+  "little-masjid/day-4/watch-2": {
+    "fingerprint": "8cedea24c5c964ca",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "সিজদায় কপাল ও নাক মাটিতে রাখি।",
+    "speak": "সিজদায় কপাল ও নাক মাটিতে রাখি।"
+  },
+  "little-masjid/day-5/build": {
+    "fingerprint": "24a476c6c18de748",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।",
+    "speak": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+  },
+  "little-masjid/day-5/mirror": {
+    "fingerprint": "ecf5f840a5de96f2",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এবার তুমি করো হাঁটু ভাঁজ করে শান্ত হয়ে বসো।",
+    "speak": "এবার তুমি করো হাঁটু ভাঁজ করে শান্ত হয়ে বসো।"
+  },
+  "little-masjid/day-5/watch-1": {
+    "fingerprint": "39f3e17aefee94bf",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "সিজদার পরে আমরা শান্ত হয়ে বসি।",
+    "speak": "সিজদার পরে আমরা শান্ত হয়ে বসি।"
+  },
+  "little-masjid/day-5/watch-2": {
+    "fingerprint": "40911121f4cc11d7",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "দুই সিজদার মাঝে বসাকে বলে জলসা, আর শেষের বসাকে বলে কা'দা।",
+    "speak": "দুই সিজদার মাঝে বসাকে বলে জলসা, আর শেষের বসাকে বলে কা'দা।"
+  },
+  "little-masjid/day-6/build": {
+    "fingerprint": "24a476c6c18de748",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।",
+    "speak": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+  },
+  "little-masjid/day-6/mirror": {
+    "fingerprint": "51d06e1770eaf870",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "এবার তুমি করো আগে ডানে, তারপর বামে মুখ ফেরাও।",
+    "speak": "এবার তুমি করো আগে ডানে, তারপর বামে মুখ ফেরাও।"
+  },
+  "little-masjid/day-6/watch-1": {
+    "fingerprint": "40b07669d29c61de",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "সালাতের শেষে আমরা ডান দিকে মুখ ফিরিয়ে সালাম দিই।",
+    "speak": "সালা-তের শেষে আমরা ডান দিকে মুখ ফিরিয়ে সালাম দিই।"
+  },
+  "little-masjid/day-6/watch-2": {
+    "fingerprint": "7b84ba3afbc3d4d1",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "তারপর বাম দিকে মুখ ফিরিয়ে সালাম দিই।",
+    "speak": "তারপর বাম দিকে মুখ ফিরিয়ে সালাম দিই।"
+  },
+  "little-masjid/day-7/build": {
+    "fingerprint": "24a476c6c18de748",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।",
+    "speak": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+  },
+  "little-masjid/day-7/intro": {
+    "fingerprint": "4256dce28786d55e",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "আজ দুই রাকাত সালাতের কাজগুলো ক্রমে সাজাই।",
+    "speak": "আজ দুই রাকাত সালা-তের কাজগুলো ক্রমে সাজাই।"
+  },
+  "little-masjid/day-7/order-1": {
+    "fingerprint": "38a80cb764c35294",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "প্রথম রাকাত: কার্ডগুলো ক্রমে ছুঁয়ে দাও।",
+    "speak": "প্রথম রাকাত: কার্ডগুলো ক্রমে ছুঁয়ে দাও।"
+  },
+  "little-masjid/day-7/order-2": {
+    "fingerprint": "f6c26075996f7150",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "দ্বিতীয় রাকাত: কার্ডগুলো ক্রমে ছুঁয়ে দাও।",
+    "speak": "দ্বিতীয় রাকাত: কার্ডগুলো ক্রমে ছুঁয়ে দাও।"
+  },
+  "little-masjid/day-8/build": {
+    "fingerprint": "24a476c6c18de748",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।",
+    "speak": "তোমার ছোট্ট মসজিদে নতুন একটি অংশ বসলো।"
+  },
+  "little-masjid/mission": {
+    "fingerprint": "52377fc5e77035cb",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "আজ পরিবারের সাথে এক ওয়াক্ত সালাত পড়ি।",
+    "speak": "আজ পরিবারের সাথে এক ওয়াক্ত সালা-ত পড়ি।"
+  },
+  "little-masjid/parts/jalsa": {
+    "fingerprint": "33d5a4ef516ebcf0",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "দুই সিজদার মাঝে বসি",
+    "speak": "দুই সিজদার মাঝে বসি"
+  },
+  "little-masjid/parts/qawmah": {
+    "fingerprint": "b843ea21bcc6be7b",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "রুকু থেকে সোজা হয়ে দাঁড়াই",
+    "speak": "রুকু থেকে সোজা হয়ে দাঁড়াই"
+  },
+  "little-masjid/parts/salam-left": {
+    "fingerprint": "98c390aa3da467a8",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "বাম দিকে সালাম ফিরাই",
+    "speak": "বাম দিকে সালাম ফিরাই"
+  },
+  "little-masjid/parts/salam-right": {
+    "fingerprint": "55f789dc29dc23a5",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "ডান দিকে সালাম ফিরাই",
+    "speak": "ডান দিকে সালাম ফিরাই"
+  },
+  "sample/hello-salam/choose": {
+    "fingerprint": "63fa655da7858d3c",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কারও সাথে দেখা হলে আগে কী করি?",
+    "speak": "কারও সাথে দেখা হলে আগে কী করি?"
+  },
+  "sample/hello-salam/intro": {
+    "fingerprint": "f881b1a3595c1780",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "আমি নূর। চলো, আজ সালাম দিতে শিখি।",
+    "speak": "আমি নূর। চলো, আজ সালাম দিতে শিখি।"
+  },
+  "sample/hello-salam/item-meet": {
+    "fingerprint": "3f796bb0d5a8572e",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "দেখা হলো",
+    "speak": "দেখা হলো"
+  },
+  "sample/hello-salam/item-reply": {
+    "fingerprint": "d11707b4b81fe0e3",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "উত্তর পেলাম",
+    "speak": "উত্তর পেলাম"
+  },
+  "sample/hello-salam/item-salam": {
+    "fingerprint": "e249394c99cda033",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "সালাম দিলাম",
+    "speak": "সালাম দিলাম"
+  },
+  "sample/hello-salam/mission": {
+    "fingerprint": "c6926914c5789d48",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন ফোন রাখো, বাড়ির সবাইকে সত্যি সালাম দাও।",
+    "speak": "এখন ফোন রাখো, বাড়ির সবাইকে সত্যি সালাম দাও।"
+  },
+  "sample/hello-salam/sequence": {
+    "fingerprint": "a2ea2ffd5159acdd",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কোনটির পরে কোনটি? ঠিক ক্রমে ছুঁয়ে দাও।",
+    "speak": "কোনটির পরে কোনটি? ঠিক ক্রমে ছুঁয়ে দাও।"
+  },
+  "sample/hello-salam/watch-1": {
+    "fingerprint": "dc7b3e4b018b7f66",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "বাগানে নূর আর আমিনার দেখা হলো।",
+    "speak": "বাগানে নূর আর আমিনার দেখা হলো।"
+  },
+  "sample/hello-salam/watch-2": {
+    "fingerprint": "ad4e3d231a8cd11d",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "নূর হাত তুলে সালাম দিল।",
+    "speak": "নূর হাত তুলে সালাম দিল।"
+  },
+  "sample/hello-salam/watch-3": {
+    "fingerprint": "d387c9b67ce840f5",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "আমিনা খুশি হয়ে সালামের উত্তর দিল।",
+    "speak": "আমিনা খুশি হয়ে সালামের উত্তর দিল।"
+  },
+  "wudu-drop/day-1/intro": {
+    "fingerprint": "96e5013ba1a59fab",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "চলো, পানির ফোঁটা দিয়ে অজুর ফরজ শিখি।",
+    "speak": "চলো, পানির ফোঁটা দিয়ে অজুর ফরজ শিখি।"
+  },
+  "wudu-drop/day-1/sequence": {
+    "fingerprint": "f96e0136ce82b369",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "অজুর ফরজগুলো ঠিক ক্রমে করি।",
+    "speak": "অজুর ফরজগুলো ঠিক ক্রমে করি।"
+  },
+  "wudu-drop/day-2/intro": {
+    "fingerprint": "05a071b10fd06b10",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "আজ আবার অজুর ফরজগুলো করি। এবার একটু কম সাহায্য পাবে।",
+    "speak": "আজ আবার অজুর ফরজগুলো করি। এবার একটু কম সাহায্য পাবে।"
+  },
+  "wudu-drop/day-2/sequence": {
+    "fingerprint": "f96e0136ce82b369",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "অজুর ফরজগুলো ঠিক ক্রমে করি।",
+    "speak": "অজুর ফরজগুলো ঠিক ক্রমে করি।"
+  },
+  "wudu-drop/day-3/intro": {
+    "fingerprint": "2e2510bdd4b33c6f",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "আজ সুন্নতসহ পুরো অজু করি।",
+    "speak": "আজ সুন্নতসহ পুরো অজু করি।"
+  },
+  "wudu-drop/day-3/niyyah": {
+    "fingerprint": "415a185734685d04",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "আগে মনে মনে অজুর নিয়ত করি।",
+    "speak": "আগে মনে মনে অজুর নিয়ত করি।"
+  },
+  "wudu-drop/day-3/sequence": {
+    "fingerprint": "6090ac3718526447",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "সুন্নতসহ অজুর ক্রমে করি।",
+    "speak": "সুন্নতসহ অজুর ক্রমে করি।"
+  },
+  "wudu-drop/day-4/intro": {
+    "fingerprint": "a0ada98326b38212",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "আজ অজুর ক্রমটা নিজে মনে করি।",
+    "speak": "আজ অজুর ক্রমটা নিজে মনে করি।"
+  },
+  "wudu-drop/day-4/niyyah": {
+    "fingerprint": "415a185734685d04",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "আগে মনে মনে অজুর নিয়ত করি।",
+    "speak": "আগে মনে মনে অজুর নিয়ত করি।"
+  },
+  "wudu-drop/day-4/sequence": {
+    "fingerprint": "6090ac3718526447",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "সুন্নতসহ অজুর ক্রমে করি।",
+    "speak": "সুন্নতসহ অজুর ক্রমে করি।"
+  },
+  "wudu-drop/day-5/intro": {
+    "fingerprint": "143e0e2056a11b8b",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "আজ কোনো ইঙ্গিত ছাড়াই অজুর ক্রমে করি।",
+    "speak": "আজ কোনো ইঙ্গিত ছাড়াই অজুর ক্রমে করি।"
+  },
+  "wudu-drop/day-5/niyyah": {
+    "fingerprint": "415a185734685d04",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "আগে মনে মনে অজুর নিয়ত করি।",
+    "speak": "আগে মনে মনে অজুর নিয়ত করি।"
+  },
+  "wudu-drop/day-5/sequence": {
+    "fingerprint": "6090ac3718526447",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "সুন্নতসহ অজুর ক্রমে করি।",
+    "speak": "সুন্নতসহ অজুর ক্রমে করি।"
+  },
+  "wudu-drop/day-6/intro": {
+    "fingerprint": "0bbc070166e91abd",
+    "voice": "Enceladus",
+    "role": "story",
+    "text": "আজ দেখি, অজুর ক্রমটা মনে আছে কি না।",
+    "speak": "আজ দেখি, অজুর ক্রমটা মনে আছে কি না।"
+  },
+  "wudu-drop/day-6/quiz": {
+    "fingerprint": "12e6f094958f371e",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "অজুতে মুখ ধোয়ার পরে কী করি?",
+    "speak": "অজুতে মুখ ধোয়ার পরে কী করি?"
+  },
+  "wudu-drop/mission": {
+    "fingerprint": "7c0bfa0fbebad04a",
+    "voice": "Sulafat",
+    "role": "amina",
+    "text": "এখন আব্বু বা আম্মুর সাথে সত্যি অজু করো।",
+    "speak": "এখন আব্বু বা আম্মুর সাথে সত্যি অজু করো।"
+  },
+  "wudu-drop/parts/arms": {
+    "fingerprint": "b43e9be98137c860",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "দুই হাত কনুইসহ ধোয়া",
+    "speak": "দুই হাত কনুইসহ ধোয়া"
+  },
+  "wudu-drop/parts/ears": {
+    "fingerprint": "12a5b425eadfdc00",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "দুই কান মাসেহ",
+    "speak": "দুই কান মাসেহ"
+  },
+  "wudu-drop/parts/face": {
+    "fingerprint": "adeae34194cf1af3",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "মুখ ধোয়া",
+    "speak": "মুখ ধোয়া"
+  },
+  "wudu-drop/parts/feet": {
+    "fingerprint": "a8e9cceaee29e88e",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "দুই পা গোড়ালিসহ ধোয়া",
+    "speak": "দুই পা গোড়ালিসহ ধোয়া"
+  },
+  "wudu-drop/parts/hands": {
+    "fingerprint": "11564e773ca61196",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "কবজিসহ দুই হাত ধোয়া",
+    "speak": "কবজিসহ দুই হাত ধোয়া"
+  },
+  "wudu-drop/parts/head": {
+    "fingerprint": "ad0197356a26dbf7",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "পুরো মাথা একবার মাসেহ",
+    "speak": "পুরো মাথা একবার মাসেহ"
+  },
+  "wudu-drop/parts/head-quarter": {
+    "fingerprint": "0c0a124da44e26c8",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "মাথার এক-চতুর্থাংশ মাসেহ",
+    "speak": "মাথার এক-চতুর্থাংশ মাসেহ"
+  },
+  "wudu-drop/parts/left-arm": {
+    "fingerprint": "3f428b1017dfb051",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "বাম হাত কনুইসহ ধোয়া",
+    "speak": "বাম হাত কনুইসহ ধোয়া"
+  },
+  "wudu-drop/parts/left-foot": {
+    "fingerprint": "bd3023b0d24f8f1a",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "বাম পা গোড়ালিসহ ধোয়া",
+    "speak": "বাম পা গোড়ালিসহ ধোয়া"
+  },
+  "wudu-drop/parts/miswak": {
+    "fingerprint": "53cb72d7202959c5",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "মিসওয়াক করা",
+    "speak": "মিসওয়াক করা"
+  },
+  "wudu-drop/parts/mouth": {
+    "fingerprint": "4bb5e71671e97f52",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "মুখে পানি দিয়ে কুলি করা",
+    "speak": "মুখে পানি দিয়ে কুলি করা"
+  },
+  "wudu-drop/parts/nose": {
+    "fingerprint": "7df0aa7cf0e43e9a",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "নাকে পানি দেওয়া",
+    "speak": "নাকে পানি দেওয়া"
+  },
+  "wudu-drop/parts/right-arm": {
+    "fingerprint": "add48bc33a761e93",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "ডান হাত কনুইসহ ধোয়া",
+    "speak": "ডান হাত কনুইসহ ধোয়া"
+  },
+  "wudu-drop/parts/right-foot": {
+    "fingerprint": "e5d6bcd8518ee12d",
+    "voice": "Achird",
+    "role": "noor",
+    "text": "ডান পা গোড়ালিসহ ধোয়া",
+    "speak": "ডান পা গোড়ালিসহ ধোয়া"
   }
 }

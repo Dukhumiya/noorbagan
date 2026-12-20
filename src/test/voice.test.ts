@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -12,7 +13,7 @@ import { feedbackLines, pickFeedback } from "@/lib/audio/feedback";
 import { SPEAK_AS, speakable } from "@/lib/audio/pronunciation";
 import { collectVoiceLines, isStepOneLine } from "@/lib/audio/voice-lines";
 import { voiceRole } from "@/lib/audio/voice-roles";
-import { VOICE_ROLES, VOICE_SETS, voiceFor } from "@/lib/audio/voices";
+import { VOICE_ROLES, VOICE_SETS, VOICE_STYLE, voiceFor } from "@/lib/audio/voices";
 
 const lines = collectVoiceLines({ lessons: allLessons, duas: allDuas, healthy, common });
 const byId = new Map(lines.map((line) => [line.id, line]));
@@ -20,7 +21,7 @@ const ARABIC = /[\u0600-\u06FF]/;
 const file = (path: string) => resolve(process.cwd(), path);
 const manifest = JSON.parse(readFileSync(file("scripts/voice-manifest.json"), "utf8")) as Record<
   string,
-  { voice: string; fingerprint: string }
+  { voice: string; role: string; speak: string; text: string; fingerprint: string }
 >;
 const humanNeeded = readFileSync(file("public/audio/voice/HUMAN-NEEDED.md"), "utf8");
 
@@ -123,6 +124,28 @@ describe("what the AI voice may speak", () => {
     for (const line of stepOne) {
       expect(manifest[line.id]?.voice, line.id).toBe(voiceFor(line.role));
       expect(existsSync(file(`public/audio/voice/${line.id}.mp3`)), line.id).toBe(true);
+    }
+  });
+
+  it("has every Bangla lesson clip in the approved speaker's voice, without changing its text", () => {
+    const lessonLines = lines.filter((line) => line.kind === "tts" && !isStepOneLine(line));
+    expect(lessonLines).toHaveLength(149);
+    for (const line of lessonLines) {
+      const entry = manifest[line.id];
+      const fingerprint = createHash("sha256")
+        .update(`${line.speak}\n${voiceFor(line.role)}\n${VOICE_STYLE[line.role]}`)
+        .digest("hex")
+        .slice(0, 16);
+      expect(entry, line.id).toEqual({
+        voice: voiceFor(line.role),
+        role: line.role,
+        speak: line.speak,
+        text: line.text,
+        fingerprint,
+      });
+      const path = file(`public/audio/voice/${line.id}.mp3`);
+      expect(existsSync(path), line.id).toBe(true);
+      expect(readFileSync(path).byteLength, line.id).toBeGreaterThan(1000);
     }
   });
 });
