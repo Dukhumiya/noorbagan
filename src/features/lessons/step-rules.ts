@@ -30,4 +30,4 @@ export function needsAction(step: LessonStep): boolean {
 }
 
 /** The dua is heard this many times in a row. */
-export const DUA_REPEATS = 2;
+export const DUA_REPEATS = 1;

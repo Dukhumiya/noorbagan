@@ -177,7 +177,7 @@ describe("who may read Arabic", () => {
 describe("the Bangla clips", () => {
   it("has generated every step-one clip with the voice of its role", () => {
     const stepOne = lines.filter((line) => line.kind === "tts" && isStepOneLine(line));
-    expect(stepOne).toHaveLength(29);
+    expect(stepOne).toHaveLength(30);
     for (const line of stepOne) {
       expect(manifest[line.id]?.voice, line.id).toBe(voiceFor(line.role));
       expect(existsSync(file(`public/audio/voice/${line.id}.mp3`)), line.id).toBe(true);

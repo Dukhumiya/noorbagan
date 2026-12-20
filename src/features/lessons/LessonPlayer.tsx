@@ -113,7 +113,7 @@ export function LessonPlayer({
     // It never opens with the phrase the last praise opened with.
     () =>
       isMeal
-        ? commonLine("common/reward-2")
+        ? commonLine("common/meal-reward")
         : pickFeedback("reward", Math.random, lastFeedbackText()),
     [index, isMeal],
   );
