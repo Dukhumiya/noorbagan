@@ -47,7 +47,11 @@ export function ParentIntro() {
   };
 
   return (
-    <section aria-labelledby="intro-heading" data-testid="parent-intro" className="flex flex-col gap-3">
+    <section
+      aria-labelledby="intro-heading"
+      data-testid="parent-intro"
+      className="flex flex-col gap-3"
+    >
       <h2 id="intro-heading" className="text-title font-bold">
         কীভাবে কাজ করে
       </h2>
