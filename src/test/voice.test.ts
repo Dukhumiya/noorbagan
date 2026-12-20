@@ -166,7 +166,7 @@ describe("who may read Arabic", () => {
       expect(existsSync(path), line.id).toBe(true);
       expect(readFileSync(path).byteLength, line.id).toBeGreaterThan(1000);
     }
-    expect(arabicReview).not.toMatch(/\| reviewed/i);
+    expect(arabicReview.match(/\| not reviewed \|$/gm)).toHaveLength(arabic.length);
   });
 
   it("leaves the content's own verified flags untouched", () => {

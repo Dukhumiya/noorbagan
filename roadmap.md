@@ -8,7 +8,7 @@
 # Voice-over
 - [x] Step 1 (2026-12-20): voice system (voices, roles, pronunciation, manifest), /dev/voice, and the 29 home, feedback, healthy-use and pronunciation-sample clips.
 - [x] Step 2 (2026-12-20): all 149 Bangla lesson clips generated with the approved four-role set; all 149 played through /dev/voice, sample lesson and mute checked, 135 tests passed. The original 29 clips are unchanged.
-- [ ] Step 3 (2026-12-20): 72 Arabic, dua and Quran clips with the Arabic voice, unreviewed; review list and /dev/voice section.
+- [x] Step 3 (2026-12-20): 72 Arabic, dua and Quran clips with the Arabic voice, unreviewed; review list and /dev/voice section; all 72 played on /dev/voice, 137 tests pass. Not replayed inside a lesson. Transcription did not match for عَشَرَة and قَمَر (heard lengthened) and was unclear for the six one-syllable harakat cards (bi, bu, ti, tu, thi, thu).
 
 # Waiting
 - [ ] User: teacher/qari review of the 72 generated Arabic clips in `public/audio/voice/ARABIC-REVIEW.md` (owner chose voice ar-001-training-2 on 2026-12-20); a person's recording saved under the same name replaces a clip.

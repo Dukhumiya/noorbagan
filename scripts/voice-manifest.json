@@ -8,6 +8,42 @@
     "source": "generated",
     "reviewed": false
   },
+  "arabic-prep/arabic-numbers-1/card-2": {
+    "fingerprint": "bfbb3515a63022d7",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٢",
+    "speak": "اِثْنَان",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-1/card-3": {
+    "fingerprint": "deb92446c0c4fbbe",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٣",
+    "speak": "ثَلَاثَة",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-1/card-4": {
+    "fingerprint": "15fba0d1c7880b4a",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٤",
+    "speak": "أَرْبَعَة",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-1/card-5": {
+    "fingerprint": "d4d93dfd9dced5d2",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٥",
+    "speak": "خَمْسَة",
+    "source": "generated",
+    "reviewed": false
+  },
   "arabic-prep/arabic-numbers-1/choose-1": {
     "fingerprint": "960b5eb718e4c8b0",
     "voice": "Achird",
@@ -21,6 +57,51 @@
     "role": "noor",
     "text": "আমি নূর। আজ আরবি সংখ্যা শিখি। এক থেকে পাঁচ।",
     "speak": "আমি নূর। আজ আরবি সংখ্যা শিখি। এক থেকে পাঁচ।"
+  },
+  "arabic-prep/arabic-numbers-1/item-1": {
+    "fingerprint": "fbdb3de97562257a",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "١",
+    "speak": "وَاحِد",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-1/item-2": {
+    "fingerprint": "bfbb3515a63022d7",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٢",
+    "speak": "اِثْنَان",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-1/item-3": {
+    "fingerprint": "deb92446c0c4fbbe",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٣",
+    "speak": "ثَلَاثَة",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-1/item-4": {
+    "fingerprint": "15fba0d1c7880b4a",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٤",
+    "speak": "أَرْبَعَة",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-1/item-5": {
+    "fingerprint": "d4d93dfd9dced5d2",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٥",
+    "speak": "خَمْسَة",
+    "source": "generated",
+    "reviewed": false
   },
   "arabic-prep/arabic-numbers-1/mission": {
     "fingerprint": "144bc4d505c8f88c",
@@ -36,6 +117,51 @@
     "text": "ছোট থেকে বড় ক্রমে ছুঁয়ে দাও।",
     "speak": "ছোট থেকে বড় ক্রমে ছুঁয়ে দাও।"
   },
+  "arabic-prep/arabic-numbers-2/card-1": {
+    "fingerprint": "3b80209ad5cdbbd7",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٦",
+    "speak": "سِتَّة",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-2/card-2": {
+    "fingerprint": "70d9c72ae81e36dc",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٧",
+    "speak": "سَبْعَة",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-2/card-3": {
+    "fingerprint": "a6af3a63bb3192ed",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٨",
+    "speak": "ثَمَانِيَة",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-2/card-4": {
+    "fingerprint": "da4fe1a94dc98a7f",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٩",
+    "speak": "تِسْعَة",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-2/card-5": {
+    "fingerprint": "399a51da6e68bbe8",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "١٠",
+    "speak": "عَشَرَة",
+    "source": "generated",
+    "reviewed": false
+  },
   "arabic-prep/arabic-numbers-2/choose-1": {
     "fingerprint": "6ce402a340d5f43a",
     "voice": "Achird",
@@ -50,6 +176,51 @@
     "text": "আজ আরও পাঁচটি আরবি সংখ্যা শিখি। ছয় থেকে দশ।",
     "speak": "আজ আরও পাঁচটি আরবি সংখ্যা শিখি। ছয় থেকে দশ।"
   },
+  "arabic-prep/arabic-numbers-2/item-1": {
+    "fingerprint": "3b80209ad5cdbbd7",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٦",
+    "speak": "سِتَّة",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-2/item-2": {
+    "fingerprint": "70d9c72ae81e36dc",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٧",
+    "speak": "سَبْعَة",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-2/item-3": {
+    "fingerprint": "a6af3a63bb3192ed",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٨",
+    "speak": "ثَمَانِيَة",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-2/item-4": {
+    "fingerprint": "da4fe1a94dc98a7f",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "٩",
+    "speak": "تِسْعَة",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/arabic-numbers-2/item-5": {
+    "fingerprint": "399a51da6e68bbe8",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "١٠",
+    "speak": "عَشَرَة",
+    "source": "generated",
+    "reviewed": false
+  },
   "arabic-prep/arabic-numbers-2/mission": {
     "fingerprint": "bb47696586f91838",
     "voice": "Sulafat",
@@ -63,6 +234,33 @@
     "role": "noor",
     "text": "ছোট থেকে বড় ক্রমে ছুঁয়ে দাও।",
     "speak": "ছোট থেকে বড় ক্রমে ছুঁয়ে দাও।"
+  },
+  "arabic-prep/first-words-1/card-1": {
+    "fingerprint": "a0232d78854f5a87",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "شَجَر",
+    "speak": "شَجَر",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/first-words-1/card-2": {
+    "fingerprint": "439662c2aec08955",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "نَهَر",
+    "speak": "نَهَر",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/first-words-1/card-3": {
+    "fingerprint": "011c1f87921853f5",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "قَمَر",
+    "speak": "قَمَر",
+    "source": "generated",
+    "reviewed": false
   },
   "arabic-prep/first-words-1/choose-1": {
     "fingerprint": "26ba3e80483f3acc",
@@ -91,6 +289,33 @@
     "role": "amina",
     "text": "এখন ফোন রাখো। বাইরে তাকাও। গাছ দেখলে বলো ‘শাজার’, চাঁদ দেখলে বলো ‘ক্বামার’।",
     "speak": "এখন ফোন রাখো। বাইরে তাকাও। গাছ দেখলে বলো ‘শাজার’, চাঁদ দেখলে বলো ‘ক্বামার’।"
+  },
+  "arabic-prep/first-words-2/card-1": {
+    "fingerprint": "813c3a2b11ad9a05",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "قَلَم",
+    "speak": "قَلَم",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/first-words-2/card-2": {
+    "fingerprint": "3489bb41d65d0450",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "شَمْس",
+    "speak": "شَمْس",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/first-words-2/card-3": {
+    "fingerprint": "599bd0f185b93fd2",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "نَجْم",
+    "speak": "نَجْم",
+    "source": "generated",
+    "reviewed": false
   },
   "arabic-prep/first-words-2/choose-1": {
     "fingerprint": "dbdc0b01682e36e4",
@@ -129,6 +354,24 @@
     "source": "generated",
     "reviewed": false
   },
+  "arabic-prep/harakat-1/card-2": {
+    "fingerprint": "dfb3ab3a60c41c98",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بِ",
+    "speak": "بِ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/harakat-1/card-3": {
+    "fingerprint": "14343b043770a518",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بُ",
+    "speak": "بُ",
+    "source": "generated",
+    "reviewed": false
+  },
   "arabic-prep/harakat-1/choose-1": {
     "fingerprint": "e13220b269a2da18",
     "voice": "Achird",
@@ -156,6 +399,33 @@
     "role": "amina",
     "text": "এখন ফোন রাখো। আব্বু বা আম্মুকে বলো: যবর উপরে, যের নিচে, পেশ উপরে।",
     "speak": "এখন ফোন রাখো। আব্বু বা আম্মুকে বলো: যবর উপরে, যের নিচে, পেশ উপরে।"
+  },
+  "arabic-prep/harakat-2/card-1": {
+    "fingerprint": "5a5bf62cc64b5ded",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "تَ",
+    "speak": "تَ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/harakat-2/card-2": {
+    "fingerprint": "76b371e08a195b02",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "تِ",
+    "speak": "تِ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/harakat-2/card-3": {
+    "fingerprint": "4bb8a2ae75973031",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "تُ",
+    "speak": "تُ",
+    "source": "generated",
+    "reviewed": false
   },
   "arabic-prep/harakat-2/choose-1": {
     "fingerprint": "e8648cf7111df62a",
@@ -185,6 +455,33 @@
     "text": "এখন ফোন রাখো। আঙুল দিয়ে বাতাসে যবর, যের আর পেশ এঁকে দেখাও।",
     "speak": "এখন ফোন রাখো। আঙুল দিয়ে বাতাসে যবর, যের আর পেশ এঁকে দেখাও।"
   },
+  "arabic-prep/harakat-3/card-1": {
+    "fingerprint": "287aa6fb2c812ecd",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "ثَ",
+    "speak": "ثَ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/harakat-3/card-2": {
+    "fingerprint": "7b44b907eee9ed53",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "ثِ",
+    "speak": "ثِ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/harakat-3/card-3": {
+    "fingerprint": "a67735b7710d1ddd",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "ثُ",
+    "speak": "ثُ",
+    "source": "generated",
+    "reviewed": false
+  },
   "arabic-prep/harakat-3/choose-1": {
     "fingerprint": "67ae09840368a23a",
     "voice": "Achird",
@@ -212,6 +509,42 @@
     "role": "amina",
     "text": "এখন ফোন রাখো। বাড়ির কাউকে বলো, যবর, যের আর পেশ কোথায় বসে।",
     "speak": "এখন ফোন রাখো। বাড়ির কাউকে বলো, যবর, যের আর পেশ কোথায় বসে।"
+  },
+  "arabic-prep/joining-1/card-1": {
+    "fingerprint": "35d7cc8adcf5b7d1",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "ب",
+    "speak": "بَاء",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/joining-1/card-2": {
+    "fingerprint": "35d7cc8adcf5b7d1",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بـ",
+    "speak": "بَاء",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/joining-1/card-3": {
+    "fingerprint": "35d7cc8adcf5b7d1",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "ـبـ",
+    "speak": "بَاء",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/joining-1/card-4": {
+    "fingerprint": "35d7cc8adcf5b7d1",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "ـب",
+    "speak": "بَاء",
+    "source": "generated",
+    "reviewed": false
   },
   "arabic-prep/joining-1/choose-1": {
     "fingerprint": "ab245652f8284891",
@@ -241,6 +574,33 @@
     "text": "এখন ফোন রাখো। খাতায় ব-এর চারটি রূপ লিখে আব্বু বা আম্মুকে দেখাও।",
     "speak": "এখন ফোন রাখো। খাতায় ব-এর চারটি রূপ লিখে আব্বু বা আম্মুকে দেখাও।"
   },
+  "arabic-prep/joining-2/card-1": {
+    "fingerprint": "cd46ea6e80770394",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "ا د ذ ر ز و",
+    "speak": "أَلِف، دَال، ذَال، رَاء، زَاي، وَاو",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/joining-2/card-2": {
+    "fingerprint": "5f4e3b0aa13538a6",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بيت",
+    "speak": "بَيْت",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/joining-2/card-3": {
+    "fingerprint": "813c3a2b11ad9a05",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "قلم",
+    "speak": "قَلَم",
+    "source": "generated",
+    "reviewed": false
+  },
   "arabic-prep/joining-2/choose-1": {
     "fingerprint": "e740e2f20b918a85",
     "voice": "Achird",
@@ -268,6 +628,33 @@
     "role": "amina",
     "text": "এখন ফোন রাখো। বাড়ির কাউকে বলো: ছয়টি হরফ সামনের হরফের সাথে জোড়া লাগে না।",
     "speak": "এখন ফোন রাখো। বাড়ির কাউকে বলো: ছয়টি হরফ সামনের হরফের সাথে জোড়া লাগে না।"
+  },
+  "arabic-prep/makhraj-1/card-1": {
+    "fingerprint": "771618b19857b670",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "ع",
+    "speak": "عَيْن",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/makhraj-1/card-2": {
+    "fingerprint": "35d7cc8adcf5b7d1",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "ب",
+    "speak": "بَاء",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/makhraj-1/card-3": {
+    "fingerprint": "f77b3ad8ebdebe62",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "ت",
+    "speak": "تَاء",
+    "source": "generated",
+    "reviewed": false
   },
   "arabic-prep/makhraj-1/choose-1": {
     "fingerprint": "ae034734aafa9b62",
@@ -304,6 +691,42 @@
     "text": "এখন ফোন রাখো। ক্বারী বা শিক্ষকের কাছে শুনে শুনে হরফগুলো পড়ো।",
     "speak": "এখন ফোন রাখো। ক্বারী বা শিক্ষকের কাছে শুনে শুনে হরফগুলো পড়ো।"
   },
+  "arabic-prep/quran-words-1/card-1": {
+    "fingerprint": "ee57125955186c2b",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "نُور",
+    "speak": "نُور",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/quran-words-1/card-2": {
+    "fingerprint": "dc237f0eca2508a4",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "مَاء",
+    "speak": "مَاء",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/quran-words-1/card-3": {
+    "fingerprint": "5f4e3b0aa13538a6",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بَيْت",
+    "speak": "بَيْت",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/quran-words-1/card-4": {
+    "fingerprint": "813c3a2b11ad9a05",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "قَلَم",
+    "speak": "قَلَم",
+    "source": "generated",
+    "reviewed": false
+  },
   "arabic-prep/quran-words-1/choose-1": {
     "fingerprint": "c69c2377a4d4a823",
     "voice": "Achird",
@@ -338,6 +761,42 @@
     "role": "amina",
     "text": "এখন ফোন রাখো। আব্বু বা আম্মুকে চারটি শব্দ শোনাও: নূর, মা-উ, বাইত, ক্বালাম।",
     "speak": "এখন ফোন রাখো। আব্বু বা আম্মুকে চারটি শব্দ শোনাও: নূর, মা-উ, বাইত, ক্বালাম।"
+  },
+  "arabic-prep/quran-words-2/card-1": {
+    "fingerprint": "3489bb41d65d0450",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "شَمْس",
+    "speak": "شَمْس",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/quran-words-2/card-2": {
+    "fingerprint": "011c1f87921853f5",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "قَمَر",
+    "speak": "قَمَر",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/quran-words-2/card-3": {
+    "fingerprint": "599bd0f185b93fd2",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "نَجْم",
+    "speak": "نَجْم",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/quran-words-2/card-4": {
+    "fingerprint": "9e636eb734b819b3",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بَحْر",
+    "speak": "بَحْر",
+    "source": "generated",
+    "reviewed": false
   },
   "arabic-prep/quran-words-2/choose-1": {
     "fingerprint": "88bca464a7c6b39c",
@@ -374,6 +833,33 @@
     "text": "এখন ফোন রাখো। আব্বু বা আম্মুকে চারটি শব্দ শোনাও: শামস, ক্বামার, নাজম, বাহর।",
     "speak": "এখন ফোন রাখো। আব্বু বা আম্মুকে চারটি শব্দ শোনাও: শামস, ক্বামার, নাজম, বাহর।"
   },
+  "arabic-prep/sukun-shadda-1/card-1": {
+    "fingerprint": "ba1a56da5d3c5ed2",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بْ",
+    "speak": "سُكُون",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/sukun-shadda-1/card-2": {
+    "fingerprint": "3489bb41d65d0450",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "شَمْس",
+    "speak": "شَمْس",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/sukun-shadda-1/card-3": {
+    "fingerprint": "599bd0f185b93fd2",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "نَجْم",
+    "speak": "نَجْم",
+    "source": "generated",
+    "reviewed": false
+  },
   "arabic-prep/sukun-shadda-1/choose-1": {
     "fingerprint": "2958b46127136087",
     "voice": "Achird",
@@ -401,6 +887,42 @@
     "role": "amina",
     "text": "এখন ফোন রাখো। আব্বু বা আম্মুকে বলো: সুকুন থাকলে হরফে হরকত থাকে না।",
     "speak": "এখন ফোন রাখো। আব্বু বা আম্মুকে বলো: সুকুন থাকলে হরফে হরকত থাকে না।"
+  },
+  "arabic-prep/sukun-shadda-2/card-1": {
+    "fingerprint": "0caa4b0faa42ef98",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بّ",
+    "speak": "تَشْدِيد",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/sukun-shadda-2/card-2": {
+    "fingerprint": "4ae801bdb3f325ad",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "رَبّ",
+    "speak": "رَبّ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/sukun-shadda-2/card-3": {
+    "fingerprint": "2ed5f9adcb665e8e",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "حَجّ",
+    "speak": "حَجّ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "arabic-prep/sukun-shadda-2/card-4": {
+    "fingerprint": "bac0af11cd019e8d",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "أُمّ",
+    "speak": "أُمّ",
+    "source": "generated",
+    "reviewed": false
   },
   "arabic-prep/sukun-shadda-2/choose-1": {
     "fingerprint": "ad315f753625ce3d",
@@ -430,12 +952,39 @@
     "text": "এখন ফোন রাখো। বাড়ির কাউকে বলো: তাশদীদ থাকলে হরফ দুবার পড়ি।",
     "speak": "এখন ফোন রাখো। বাড়ির কাউকে বলো: তাশদীদ থাকলে হরফ দুবার পড়ি।"
   },
+  "bismillah-plate/after-eating": {
+    "fingerprint": "feadef3590490d4c",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+    "speak": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "bismillah-plate/alhamdulillah": {
+    "fingerprint": "7559fad0582b2f4b",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "الْحَمْدُ لِلَّهِ",
+    "speak": "الْحَمْدُ لِلَّهِ",
+    "source": "generated",
+    "reviewed": false
+  },
   "bismillah-plate/bismillah": {
     "fingerprint": "d028e4c2d6ab8fcd",
     "voice": "ar-001-training-2",
     "role": "arabic",
     "text": "بِسْمِ اللَّهِ",
     "speak": "بِسْمِ اللَّهِ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "bismillah-plate/forgotten": {
+    "fingerprint": "be189c2224095fe0",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",
+    "speak": "بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",
     "source": "generated",
     "reviewed": false
   },
@@ -669,6 +1218,60 @@
     "role": "noor",
     "text": "আমরা বলি মাশাআল্লাহ।",
     "speak": "আমরা বলি মা-শা-আল্লা-হ।"
+  },
+  "duas/fatihah": {
+    "fingerprint": "7ffa52b2baba1e7c",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَٰنِ الرَّحِيمِ مَالِكِ يَوْمِ الدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+    "speak": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَٰنِ الرَّحِيمِ مَالِكِ يَوْمِ الدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "duas/ruku-tasbih": {
+    "fingerprint": "5d6592a9851fd201",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+    "speak": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "duas/sana": {
+    "fingerprint": "6a41e163fd965316",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَىٰ جَدُّكَ وَلَا إِلَٰهَ غَيْرُكَ",
+    "speak": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَىٰ جَدُّكَ وَلَا إِلَٰهَ غَيْرُكَ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "duas/sujud-tasbih": {
+    "fingerprint": "868c313c6f832db3",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "سُبْحَانَ رَبِّيَ الْأَعْلَىٰ",
+    "speak": "سُبْحَانَ رَبِّيَ الْأَعْلَىٰ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "duas/takbir": {
+    "fingerprint": "3defbbefd2c79d67",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "اللَّهُ أَكْبَرُ",
+    "speak": "اللَّهُ أَكْبَرُ",
+    "source": "generated",
+    "reviewed": false
+  },
+  "duas/tashahhud": {
+    "fingerprint": "20e4cadcfbe2e144",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+    "speak": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ السَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ اللَّهِ الصَّالِحِينَ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+    "source": "generated",
+    "reviewed": false
   },
   "healthy-use-break": {
     "fingerprint": "3e7887602cd399e0",
@@ -1034,6 +1637,15 @@
     "text": "এখন ফোন রাখো, বাড়ির সবাইকে সত্যি সালাম দাও।",
     "speak": "এখন ফোন রাখো, বাড়ির সবাইকে সত্যি সালাম দাও।"
   },
+  "sample/hello-salam/salam": {
+    "fingerprint": "b8312790dfb63d93",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "السَّلَامُ عَلَيْكُمْ",
+    "speak": "السَّلَامُ عَلَيْكُمْ",
+    "source": "generated",
+    "reviewed": false
+  },
   "sample/hello-salam/sequence": {
     "fingerprint": "a2ea2ffd5159acdd",
     "voice": "Achird",
@@ -1061,6 +1673,15 @@
     "role": "story",
     "text": "আমিনা খুশি হয়ে সালামের উত্তর দিল।",
     "speak": "আমিনা খুশি হয়ে সালামের উত্তর দিল।"
+  },
+  "wudu-drop/bismillah": {
+    "fingerprint": "d028e4c2d6ab8fcd",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بِسْمِ اللَّهِ",
+    "speak": "بِسْمِ اللَّهِ",
+    "source": "generated",
+    "reviewed": false
   },
   "wudu-drop/day-1/intro": {
     "fingerprint": "96e5013ba1a59fab",
