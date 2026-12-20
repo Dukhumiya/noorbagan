@@ -4,6 +4,8 @@
 - [x] Masjid as one growing garden object outside the 8 reward spots; tests and browser walkthroughs.
 
 # Waiting
+- [ ] User: scholar/qari review of the 14 Arabic and Quran reading lessons (harakat, joining, sukun-shadda, first-words, makhraj, quran-words, arabic-numbers): Bangla pronunciation spellings, the three makhraj groups, the surah and ayah numbers of the 8 Quran words, and the Arabic text; all stay `verified: false` until then.
+- [ ] User: human recordings for those lessons as `public/audio/voice/arabic-prep/<lesson-id>/<step>.mp3`; none exist yet, so the lessons are silent with text on screen.
 - [ ] User: fill the boys'/girls' posture differences in `src/content/salah-postures.json`; scholar review of `duas.json` and the masjid lessons; human recordings for them.
 - [ ] User: human recordings of the wudu narration and break line; scholar review of Islamic content.
 - [ ] Real parent accounts/devices: live multi-device sync and two-parent RLS verification (mocked-account checks are not live verification).

@@ -1,0 +1,104 @@
+{
+  "id": "harakat-3",
+  "game": "harakat",
+  "title_bn": "সা-এর হরকত",
+  "age_bands": [
+    "4-5",
+    "6-8"
+  ],
+  "day_order": 103,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "noor",
+      "pose": "idle",
+      "voice": "arabic-prep/harakat-3/intro",
+      "subtitle_bn": "আজ ‘সা’ হরফে তিনটি হরকত দেখি।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "ثَ",
+      "pronunciation_bn": "সা",
+      "meaning_bn": "যবর দিলে ‘সা’ হয়।",
+      "voice": "arabic-prep/harakat-3/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "ثِ",
+      "pronunciation_bn": "সি",
+      "meaning_bn": "যের দিলে ‘সি’ হয়।",
+      "voice": "arabic-prep/harakat-3/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "ثُ",
+      "pronunciation_bn": "সু",
+      "meaning_bn": "পেশ দিলে ‘সু’ হয়।",
+      "note_bn": "এই হরফের ঠিক আওয়াজ শিক্ষকের কাছে শুনে শিখব।",
+      "voice": "arabic-prep/harakat-3/card-3",
+      "verified": false
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "‘সা’ কোনটি?",
+      "hint_bn": "‘সা’-তে যবর থাকে। যবর থাকে উপরে।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "ثُ"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "ثِ"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "ثَ"
+        }
+      ],
+      "answer": "third",
+      "voice": "arabic-prep/harakat-3/choose-1"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "কোনটিতে পেশ আছে?",
+      "hint_bn": "পেশ দিলে ‘উ’ ধ্বনি হয়। ‘বু’ কোনটি, ভাবো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "بِ"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "بُ"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "تَ"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/harakat-3/choose-2"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। বাড়ির কাউকে বলো, যবর, যের আর পেশ কোথায় বসে।",
+      "voice": "arabic-prep/harakat-3/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "birds"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "first-words-1",
+  "game": "first-words",
+  "title_bn": "গাছ, নদী, চাঁদ",
+  "age_bands": [
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 108,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "amina",
+      "pose": "wave",
+      "voice": "arabic-prep/first-words-1/intro",
+      "subtitle_bn": "আমি আমিনা। আজ তিনটি ছোট শব্দ পড়ি। শেষ হরফে থেমে পড়ব।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "شَجَر",
+      "pronunciation_bn": "শাজার",
+      "meaning_bn": "গাছ",
+      "voice": "arabic-prep/first-words-1/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "نَهَر",
+      "pronunciation_bn": "নাহার",
+      "meaning_bn": "নদী",
+      "voice": "arabic-prep/first-words-1/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "قَمَر",
+      "pronunciation_bn": "ক্বামার",
+      "meaning_bn": "চাঁদ",
+      "voice": "arabic-prep/first-words-1/card-3",
+      "verified": false
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "কোনটি ‘গাছ’?",
+      "hint_bn": "‘গাছ’ হলো শাজার।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "شَجَر"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "نَهَر"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "قَمَر"
+        }
+      ],
+      "answer": "first",
+      "voice": "arabic-prep/first-words-1/choose-1"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "কোনটি ‘নদী’?",
+      "hint_bn": "‘নদী’ হলো নাহার।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "قَمَر"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "نَهَر"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "شَجَر"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/first-words-1/choose-2"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। বাইরে তাকাও। গাছ দেখলে বলো ‘শাজার’, চাঁদ দেখলে বলো ‘ক্বামার’।",
+      "voice": "arabic-prep/first-words-1/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "birds"
+    }
+  ]
+}

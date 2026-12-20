@@ -1,0 +1,105 @@
+{
+  "id": "joining-2",
+  "game": "joining",
+  "title_bn": "যে হরফ জোড়া লাগে না",
+  "age_bands": [
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 105,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "noor",
+      "pose": "idle",
+      "voice": "arabic-prep/joining-2/intro",
+      "subtitle_bn": "ছয়টি হরফ সামনের হরফের সাথে জোড়া লাগে না। চলো ওদের চিনি।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "ا د ذ ر ز و",
+      "pronunciation_bn": "আলিফ, দাল, যাল, রা, যা, ওয়াও",
+      "meaning_bn": "এই ছয়টি হরফ সামনের হরফের সাথে জোড়া লাগে না।",
+      "note_bn": "এই ছয়টি হরফের পরে নতুন করে শুরু হয়।",
+      "voice": "arabic-prep/joining-2/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "بيت",
+      "pronunciation_bn": "বাইত",
+      "meaning_bn": "ঘর",
+      "note_bn": "তিনটি হরফ জোড়া লেগে একটি শব্দ হয়েছে।",
+      "voice": "arabic-prep/joining-2/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "قلم",
+      "pronunciation_bn": "ক্বালাম",
+      "meaning_bn": "কলম",
+      "voice": "arabic-prep/joining-2/card-3",
+      "verified": false
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "কোনটি সামনের হরফের সাথে জোড়া লাগে না?",
+      "hint_bn": "ছয়টি হরফের কার্ডটি মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "ب"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "د"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "م"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/joining-2/choose-1"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "‘বাইত’ কোনটি?",
+      "hint_bn": "‘বাইত’ মানে ঘর। কার্ডটি মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "قلم"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "بيت"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "نور"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/joining-2/choose-2"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। বাড়ির কাউকে বলো: ছয়টি হরফ সামনের হরফের সাথে জোড়া লাগে না।",
+      "voice": "arabic-prep/joining-2/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "mango_tree"
+    }
+  ]
+}

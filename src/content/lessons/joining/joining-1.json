@@ -1,0 +1,111 @@
+{
+  "id": "joining-1",
+  "game": "joining",
+  "title_bn": "ব-এর চার রূপ",
+  "age_bands": [
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 104,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "amina",
+      "pose": "wave",
+      "voice": "arabic-prep/joining-1/intro",
+      "subtitle_bn": "আমি আমিনা। আরবি হরফ শব্দে জোড়া লাগে। তখন তার রূপ বদলায়।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "ب",
+      "pronunciation_bn": "বা",
+      "meaning_bn": "একা থাকলে এই রূপ।",
+      "voice": "arabic-prep/joining-1/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "بـ",
+      "pronunciation_bn": "বা",
+      "meaning_bn": "শব্দের শুরুতে এই রূপ।",
+      "voice": "arabic-prep/joining-1/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "ـبـ",
+      "pronunciation_bn": "বা",
+      "meaning_bn": "শব্দের মাঝে এই রূপ।",
+      "voice": "arabic-prep/joining-1/card-3",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "ـب",
+      "pronunciation_bn": "বা",
+      "meaning_bn": "শব্দের শেষে এই রূপ।",
+      "voice": "arabic-prep/joining-1/card-4",
+      "verified": false
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "ব-এর শুরুর রূপ কোনটি?",
+      "hint_bn": "শুরুর রূপ শুধু পরের হরফের সাথে জোড়া লাগে।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "ـب"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "بـ"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "ـبـ"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/joining-1/choose-1"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "ব-এর মাঝের রূপ কোনটি?",
+      "hint_bn": "মাঝের রূপ দুই পাশেই জোড়া লাগে।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "بـ"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "ـبـ"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "ـب"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/joining-1/choose-2"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। খাতায় ব-এর চারটি রূপ লিখে আব্বু বা আম্মুকে দেখাও।",
+      "voice": "arabic-prep/joining-1/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "fountain"
+    }
+  ]
+}

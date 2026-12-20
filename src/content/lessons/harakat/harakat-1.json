@@ -1,0 +1,104 @@
+{
+  "id": "harakat-1",
+  "game": "harakat",
+  "title_bn": "যবর, যের, পেশ",
+  "age_bands": [
+    "4-5",
+    "6-8"
+  ],
+  "day_order": 101,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "noor",
+      "pose": "wave",
+      "voice": "arabic-prep/harakat-1/intro",
+      "subtitle_bn": "আমি নূর। হরফের ছোট চিহ্নকে হরকত বলে। চলো তিনটি চিনি।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "بَ",
+      "pronunciation_bn": "বা",
+      "meaning_bn": "যবর। হরফের উপরে থাকে। ছোট ‘আ’ ধ্বনি হয়।",
+      "voice": "arabic-prep/harakat-1/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "بِ",
+      "pronunciation_bn": "বি",
+      "meaning_bn": "যের। হরফের নিচে থাকে। ছোট ‘ই’ ধ্বনি হয়।",
+      "voice": "arabic-prep/harakat-1/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "بُ",
+      "pronunciation_bn": "বু",
+      "meaning_bn": "পেশ। হরফের উপরে থাকে। ছোট ‘উ’ ধ্বনি হয়।",
+      "note_bn": "ঠিক উচ্চারণ আমরা শিক্ষকের কাছে শিখব।",
+      "voice": "arabic-prep/harakat-1/card-3",
+      "verified": false
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "যের কোনটি?",
+      "hint_bn": "যের থাকে হরফের নিচে।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "بَ"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "بِ"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "بُ"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/harakat-1/choose-1"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "‘বু’ কোনটি?",
+      "hint_bn": "‘বু’-তে পেশ থাকে। কার্ডগুলো মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "بِ"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "بُ"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "بَ"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/harakat-1/choose-2"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। আব্বু বা আম্মুকে বলো: যবর উপরে, যের নিচে, পেশ উপরে।",
+      "voice": "arabic-prep/harakat-1/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "flower_bed"
+    }
+  ]
+}

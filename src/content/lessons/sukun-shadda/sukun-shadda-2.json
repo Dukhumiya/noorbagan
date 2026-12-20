@@ -1,0 +1,108 @@
+{
+  "id": "sukun-shadda-2",
+  "game": "sukun-shadda",
+  "title_bn": "তাশদীদ",
+  "age_bands": [
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 107,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "noor",
+      "pose": "idle",
+      "voice": "arabic-prep/sukun-shadda-2/intro",
+      "subtitle_bn": "আজ তাশদীদ চিনি। তাশদীদ থাকলে হরফ দুবার পড়ি।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "بّ",
+      "pronunciation_bn": "তাশদীদ",
+      "meaning_bn": "হরফটি দুবার পড়া হয়।",
+      "voice": "arabic-prep/sukun-shadda-2/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "رَبّ",
+      "pronunciation_bn": "রব্ব",
+      "meaning_bn": "শেষের হরফে তাশদীদ আছে। তাই দুবার পড়ি।",
+      "voice": "arabic-prep/sukun-shadda-2/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "حَجّ",
+      "pronunciation_bn": "হজ্জ",
+      "meaning_bn": "শেষের হরফে তাশদীদ আছে। তাই দুবার পড়ি।",
+      "voice": "arabic-prep/sukun-shadda-2/card-3",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "أُمّ",
+      "pronunciation_bn": "উম্ম",
+      "meaning_bn": "মা",
+      "voice": "arabic-prep/sukun-shadda-2/card-4",
+      "verified": false
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "কোনটিতে তাশদীদ আছে?",
+      "hint_bn": "তাশদীদের কার্ডের চিহ্নটি মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "حَجّ"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "شَمْس"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "بَحْر"
+        }
+      ],
+      "answer": "first",
+      "voice": "arabic-prep/sukun-shadda-2/choose-1"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "তাশদীদ থাকলে হরফ কয়বার পড়ি?",
+      "hint_bn": "তাশদীদের প্রথম কার্ডটি মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "একবার"
+        },
+        {
+          "id": "second",
+          "label_bn": "দুবার"
+        },
+        {
+          "id": "third",
+          "label_bn": "তিনবার"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/sukun-shadda-2/choose-2"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। বাড়ির কাউকে বলো: তাশদীদ থাকলে হরফ দুবার পড়ি।",
+      "voice": "arabic-prep/sukun-shadda-2/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "lantern"
+    }
+  ]
+}

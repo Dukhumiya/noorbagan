@@ -1,8 +1,26 @@
 {
-  "active_games": ["sample", "wudu-drop", "little-masjid"],
+  "active_games": [
+    "sample",
+    "wudu-drop",
+    "little-masjid",
+    "harakat",
+    "joining",
+    "sukun-shadda",
+    "first-words",
+    "makhraj",
+    "quran-words",
+    "arabic-numbers"
+  ],
   "titles": {
     "sample": "নমুনা পাঠ",
     "wudu-drop": "পানির ফোঁটার অজু",
-    "little-masjid": "আমার ছোট্ট মসজিদ"
+    "little-masjid": "আমার ছোট্ট মসজিদ",
+    "harakat": "হরকতের বাগান",
+    "joining": "হরফ জোড়ার সেতু",
+    "sukun-shadda": "সুকুন ও তাশদীদের দরজা",
+    "first-words": "ছোট শব্দ পড়ি",
+    "makhraj": "আওয়াজ কোথা থেকে",
+    "quran-words": "কুরআনের চেনা শব্দ",
+    "arabic-numbers": "আরবি সংখ্যা"
   }
 }

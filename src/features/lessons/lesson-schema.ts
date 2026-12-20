@@ -113,10 +113,21 @@ const wuduSequenceStep = z.object({
 const chooseStep = z.object({
   type: z.literal("choose"),
   prompt_bn: text,
+  /** Large Arabic shown above the question. */
+  prompt_glyph: text.optional(),
   voice: voiceId.optional(),
   hint_bn: text,
   options: z
-    .array(z.object({ id: slug, label_bn: text, picture: slug.optional() }))
+    .array(
+      z.object({
+        id: slug,
+        /** With a glyph, this is only the spoken name ("প্রথমটি"); it is not shown. */
+        label_bn: text,
+        picture: slug.optional(),
+        /** A large Arabic letter or word shown instead of the label. */
+        glyph: text.optional(),
+      }),
+    )
     .min(2)
     .max(3),
   answer: slug,
@@ -138,6 +149,20 @@ const duaStep = z.object({
   meaning_bn: text,
   voice: voiceId,
   /** Stays false until a scholar has checked this text. */
+  verified: z.boolean(),
+});
+
+/** One Arabic letter, mark, word or number shown large, with how it is read and what it means. */
+const glyphCardStep = z.object({
+  type: z.literal("glyph_card"),
+  arabic: text,
+  pronunciation_bn: text,
+  meaning_bn: text,
+  voice: voiceId,
+  note_bn: text.optional(),
+  /** Where the word is found; shown small at the bottom. */
+  source_bn: text.optional(),
+  /** Stays false until a scholar or qari has checked this card. */
   verified: z.boolean(),
 });
 
@@ -182,6 +207,7 @@ export const stepSchema = z.discriminatedUnion("type", [
   cardOrderStep,
   reciteStep,
   duaStep,
+  glyphCardStep,
   missionStep,
   rewardStep,
   interactiveStep,

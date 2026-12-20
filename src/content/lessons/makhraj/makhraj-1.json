@@ -1,0 +1,124 @@
+{
+  "id": "makhraj-1",
+  "game": "makhraj",
+  "title_bn": "গলা, ঠোঁট, জিহ্বা",
+  "age_bands": [
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 110,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "amina",
+      "pose": "wave",
+      "voice": "arabic-prep/makhraj-1/intro",
+      "subtitle_bn": "আমি আমিনা। প্রতিটি হরফের আওয়াজ ওঠার জায়গা আছে। একে মাখরাজ বলে।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "ع",
+      "pronunciation_bn": "আইন",
+      "meaning_bn": "গলার হরফ। আওয়াজ গলা থেকে ওঠে।",
+      "note_bn": "গলার হরফ: ء ه ع ح غ خ",
+      "voice": "arabic-prep/makhraj-1/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "ب",
+      "pronunciation_bn": "বা",
+      "meaning_bn": "ঠোঁটের হরফ। আওয়াজ ঠোঁট থেকে ওঠে।",
+      "note_bn": "ঠোঁটের হরফ: ب م و",
+      "voice": "arabic-prep/makhraj-1/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "ت",
+      "pronunciation_bn": "তা",
+      "meaning_bn": "জিহ্বার হরফ। আওয়াজ জিহ্বা থেকে ওঠে।",
+      "note_bn": "জিহ্বার হরফ: ت د ر ل ن, আরও আছে।",
+      "voice": "arabic-prep/makhraj-1/card-3",
+      "verified": false
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "এর আওয়াজ কোথা থেকে ওঠে?",
+      "prompt_glyph": "ب",
+      "hint_bn": "ঠোঁটের হরফের কার্ডটি মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "গলা"
+        },
+        {
+          "id": "second",
+          "label_bn": "ঠোঁট"
+        },
+        {
+          "id": "third",
+          "label_bn": "জিহ্বা"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/makhraj-1/choose-1"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "এর আওয়াজ কোথা থেকে ওঠে?",
+      "prompt_glyph": "ع",
+      "hint_bn": "গলার হরফের কার্ডটি মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "গলা"
+        },
+        {
+          "id": "second",
+          "label_bn": "ঠোঁট"
+        },
+        {
+          "id": "third",
+          "label_bn": "জিহ্বা"
+        }
+      ],
+      "answer": "first",
+      "voice": "arabic-prep/makhraj-1/choose-2"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "এর আওয়াজ কোথা থেকে ওঠে?",
+      "prompt_glyph": "د",
+      "hint_bn": "জিহ্বার হরফের কার্ডটি মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "গলা"
+        },
+        {
+          "id": "second",
+          "label_bn": "ঠোঁট"
+        },
+        {
+          "id": "third",
+          "label_bn": "জিহ্বা"
+        }
+      ],
+      "answer": "third",
+      "voice": "arabic-prep/makhraj-1/choose-3"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। ক্বারী বা শিক্ষকের কাছে শুনে শুনে হরফগুলো পড়ো।",
+      "voice": "arabic-prep/makhraj-1/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "fountain"
+    }
+  ]
+}

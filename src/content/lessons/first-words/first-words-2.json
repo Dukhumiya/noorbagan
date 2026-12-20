@@ -1,0 +1,101 @@
+{
+  "id": "first-words-2",
+  "game": "first-words",
+  "title_bn": "কলম, সূর্য, তারা",
+  "age_bands": [
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 109,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "noor",
+      "pose": "idle",
+      "voice": "arabic-prep/first-words-2/intro",
+      "subtitle_bn": "আজ আরও তিনটি ছোট শব্দ পড়ি।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "قَلَم",
+      "pronunciation_bn": "ক্বালাম",
+      "meaning_bn": "কলম",
+      "voice": "arabic-prep/first-words-2/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "شَمْس",
+      "pronunciation_bn": "শামস",
+      "meaning_bn": "সূর্য",
+      "voice": "arabic-prep/first-words-2/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "نَجْم",
+      "pronunciation_bn": "নাজম",
+      "meaning_bn": "তারা",
+      "voice": "arabic-prep/first-words-2/card-3",
+      "verified": false
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "কোনটি ‘কলম’?",
+      "hint_bn": "‘কলম’ হলো ক্বালাম।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "شَمْس"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "قَلَم"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "نَجْم"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/first-words-2/choose-1"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "এর অর্থ কী?",
+      "prompt_glyph": "شَمْس",
+      "hint_bn": "শব্দটি ‘শামস’। কার্ডটি মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "সূর্য"
+        },
+        {
+          "id": "second",
+          "label_bn": "তারা"
+        },
+        {
+          "id": "third",
+          "label_bn": "গাছ"
+        }
+      ],
+      "answer": "first",
+      "voice": "arabic-prep/first-words-2/choose-2"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। একটি কলম হাতে নাও আর বলো ‘ক্বালাম’।",
+      "voice": "arabic-prep/first-words-2/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "mango_tree"
+    }
+  ]
+}

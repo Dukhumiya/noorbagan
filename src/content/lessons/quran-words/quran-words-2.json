@@ -1,0 +1,138 @@
+{
+  "id": "quran-words-2",
+  "game": "quran-words",
+  "title_bn": "সূর্য, চাঁদ, তারা, সাগর",
+  "age_bands": [
+    "4-5",
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 112,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "amina",
+      "pose": "idle",
+      "voice": "arabic-prep/quran-words-2/intro",
+      "subtitle_bn": "আজ আরও চারটি শব্দ চিনি। এগুলোও কুরআনে আছে।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "شَمْس",
+      "pronunciation_bn": "শামস",
+      "meaning_bn": "সূর্য",
+      "source_bn": "শব্দটি আছে: সূরা আশ-শামস ৯১:১",
+      "voice": "arabic-prep/quran-words-2/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "قَمَر",
+      "pronunciation_bn": "ক্বামার",
+      "meaning_bn": "চাঁদ",
+      "source_bn": "শব্দটি আছে: সূরা আশ-শামস ৯১:২",
+      "voice": "arabic-prep/quran-words-2/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "نَجْم",
+      "pronunciation_bn": "নাজম",
+      "meaning_bn": "তারা",
+      "source_bn": "শব্দটি আছে: সূরা আন-নাজম ৫৩:১",
+      "voice": "arabic-prep/quran-words-2/card-3",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "بَحْر",
+      "pronunciation_bn": "বাহর",
+      "meaning_bn": "সাগর",
+      "source_bn": "শব্দটি আছে: সূরা আল-বাকারা ২:১৬৪",
+      "voice": "arabic-prep/quran-words-2/card-4",
+      "verified": false
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "কোনটি ‘চাঁদ’?",
+      "hint_bn": "‘চাঁদ’ হলো ক্বামার।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "شَمْس"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "قَمَر"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "بَحْر"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/quran-words-2/choose-1"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "কোনটি ‘সাগর’?",
+      "hint_bn": "‘সাগর’ হলো বাহর।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "بَحْر"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "نَجْم"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "شَمْس"
+        }
+      ],
+      "answer": "first",
+      "voice": "arabic-prep/quran-words-2/choose-2"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "এর অর্থ কী?",
+      "prompt_glyph": "نَجْم",
+      "hint_bn": "শব্দটি ‘নাজম’। কার্ডটি মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "তারা"
+        },
+        {
+          "id": "second",
+          "label_bn": "সূর্য"
+        },
+        {
+          "id": "third",
+          "label_bn": "সাগর"
+        }
+      ],
+      "answer": "first",
+      "voice": "arabic-prep/quran-words-2/choose-3"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। আব্বু বা আম্মুকে চারটি শব্দ শোনাও: শামস, ক্বামার, নাজম, বাহর।",
+      "voice": "arabic-prep/quran-words-2/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "birds"
+    }
+  ]
+}

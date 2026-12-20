@@ -1,0 +1,103 @@
+{
+  "id": "harakat-2",
+  "game": "harakat",
+  "title_bn": "তা-এর হরকত",
+  "age_bands": [
+    "4-5",
+    "6-8"
+  ],
+  "day_order": 102,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "amina",
+      "pose": "idle",
+      "voice": "arabic-prep/harakat-2/intro",
+      "subtitle_bn": "আজ ‘তা’ হরফে তিনটি হরকত দেখি।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "تَ",
+      "pronunciation_bn": "তা",
+      "meaning_bn": "যবর দিলে ‘তা’ হয়।",
+      "voice": "arabic-prep/harakat-2/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "تِ",
+      "pronunciation_bn": "তি",
+      "meaning_bn": "যের দিলে ‘তি’ হয়।",
+      "voice": "arabic-prep/harakat-2/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "تُ",
+      "pronunciation_bn": "তু",
+      "meaning_bn": "পেশ দিলে ‘তু’ হয়।",
+      "voice": "arabic-prep/harakat-2/card-3",
+      "verified": false
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "‘তু’ কোনটি?",
+      "hint_bn": "‘তু’-তে পেশ থাকে।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "تَ"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "تِ"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "تُ"
+        }
+      ],
+      "answer": "third",
+      "voice": "arabic-prep/harakat-2/choose-1"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "‘তি’ কোনটি?",
+      "hint_bn": "‘তি’-তে যের থাকে। যের থাকে নিচে।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "تُ"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "تِ"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "تَ"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/harakat-2/choose-2"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। আঙুল দিয়ে বাতাসে যবর, যের আর পেশ এঁকে দেখাও।",
+      "voice": "arabic-prep/harakat-2/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "lantern"
+    }
+  ]
+}

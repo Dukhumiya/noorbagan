@@ -24,6 +24,7 @@ import { needsAction } from "./step-rules";
 import {
   ChooseStep,
   DuaStep,
+  GlyphCardStep,
   IntroStep,
   MissionStep,
   RewardStep,
@@ -45,6 +46,7 @@ function stepVoice(step: LessonStep, line: number): string | undefined {
     case "interactive_scene":
     case "mirror":
     case "card_order":
+    case "glyph_card":
       return step.voice;
     case "recite": {
       const part = step.parts[line];
@@ -281,6 +283,7 @@ export function LessonPlayer({
         {step.type === "dua" && (
           <DuaStep key={index} step={step} onReady={() => setReadyIndex(index)} />
         )}
+        {step.type === "glyph_card" && <GlyphCardStep step={step} />}
         {step.type === "mission" && <MissionStep step={step} />}
         {step.type === "interactive_scene" && (
           <InteractiveSceneStep

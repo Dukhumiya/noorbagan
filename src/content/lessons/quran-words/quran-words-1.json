@@ -1,0 +1,138 @@
+{
+  "id": "quran-words-1",
+  "game": "quran-words",
+  "title_bn": "নূর, পানি, ঘর, কলম",
+  "age_bands": [
+    "4-5",
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 111,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "noor",
+      "pose": "wave",
+      "voice": "arabic-prep/quran-words-1/intro",
+      "subtitle_bn": "আমি নূর। আজ চারটি শব্দ চিনি। এই শব্দগুলো কুরআনে আছে।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "نُور",
+      "pronunciation_bn": "নূর",
+      "meaning_bn": "আলো",
+      "source_bn": "শব্দটি আছে: সূরা আন-নূর ২৪:৩৫",
+      "voice": "arabic-prep/quran-words-1/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "مَاء",
+      "pronunciation_bn": "মা-উ",
+      "meaning_bn": "পানি",
+      "source_bn": "শব্দটি আছে: সূরা আল-আম্বিয়া ২১:৩০",
+      "voice": "arabic-prep/quran-words-1/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "بَيْت",
+      "pronunciation_bn": "বাইত",
+      "meaning_bn": "ঘর",
+      "source_bn": "শব্দটি আছে: সূরা কুরাইশ ১০৬:৩",
+      "voice": "arabic-prep/quran-words-1/card-3",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "قَلَم",
+      "pronunciation_bn": "ক্বালাম",
+      "meaning_bn": "কলম",
+      "source_bn": "শব্দটি আছে: সূরা আল-আলাক ৯৬:৪",
+      "voice": "arabic-prep/quran-words-1/card-4",
+      "verified": false
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "কোনটি ‘আলো’?",
+      "hint_bn": "‘আলো’ হলো নূর।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "نُور"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "مَاء"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "بَيْت"
+        }
+      ],
+      "answer": "first",
+      "voice": "arabic-prep/quran-words-1/choose-1"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "কোনটি ‘পানি’?",
+      "hint_bn": "‘পানি’ হলো মা-উ।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "قَلَم"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "مَاء"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "نُور"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/quran-words-1/choose-2"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "এর অর্থ কী?",
+      "prompt_glyph": "قَلَم",
+      "hint_bn": "শব্দটি ‘ক্বালাম’। কার্ডটি মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "কলম"
+        },
+        {
+          "id": "second",
+          "label_bn": "ঘর"
+        },
+        {
+          "id": "third",
+          "label_bn": "আলো"
+        }
+      ],
+      "answer": "first",
+      "voice": "arabic-prep/quran-words-1/choose-3"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। আব্বু বা আম্মুকে চারটি শব্দ শোনাও: নূর, মা-উ, বাইত, ক্বালাম।",
+      "voice": "arabic-prep/quran-words-1/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "lantern"
+    }
+  ]
+}

@@ -66,6 +66,9 @@ export function WatchStep({
 const optionClass =
   "press touch-target flex w-full items-center gap-4 rounded-3xl border-4 bg-card p-4 text-left text-2xl font-bold text-card-foreground shadow-soft focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden";
 
+/** A label written only in Arabic script (a letter, word or number) is drawn as Arabic. */
+const ARABIC_ONLY = /^[\u0600-\u06FF\s]+$/;
+
 export function TapSequenceStep({
   step,
   onReady,
@@ -91,39 +94,48 @@ export function TapSequenceStep({
   };
 
   return (
-    <div className="flex h-full flex-col justify-center gap-4 px-5">
-      <h1 className="text-center text-heading font-bold">{step.prompt_bn}</h1>
-      <ul className="flex flex-col gap-3">
-        {shown.map((item) => {
-          const place = step.items.findIndex((entry) => entry.id === item.id);
-          const tapped = place < done;
-          return (
-            <li key={item.id}>
-              <button
-                type="button"
-                disabled={tapped}
-                onClick={() => tap(item.id, item.voice)}
-                className={cn(
-                  optionClass,
-                  tapped ? "border-primary bg-accent" : "border-transparent",
-                )}
-              >
-                <span
+    // Five rows are taller than a small phone: the list scrolls instead of sliding under the header.
+    <div className="h-full overflow-y-auto px-5">
+      <div className="flex min-h-full flex-col justify-center gap-4 py-2">
+        <h1 className="text-center text-heading font-bold">{step.prompt_bn}</h1>
+        <ul className="flex flex-col gap-3">
+          {shown.map((item) => {
+            const place = step.items.findIndex((entry) => entry.id === item.id);
+            const tapped = place < done;
+            return (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  disabled={tapped}
+                  onClick={() => tap(item.id, item.voice)}
                   className={cn(
-                    "flex size-12 shrink-0 items-center justify-center rounded-full text-2xl transition-colors duration-300",
-                    tapped ? "bg-primary text-primary-foreground" : "bg-secondary",
+                    optionClass,
+                    tapped ? "border-primary bg-accent" : "border-transparent",
                   )}
-                  aria-hidden="true"
                 >
-                  {tapped ? toBanglaDigits(place + 1) : ""}
-                </span>
-                <span className="min-w-0">{item.label_bn}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      <RetryNote hint={hint ? step.hint_bn : null} />
+                  <span
+                    className={cn(
+                      "flex size-12 shrink-0 items-center justify-center rounded-full text-2xl transition-colors duration-300",
+                      tapped ? "bg-primary text-primary-foreground" : "bg-secondary",
+                    )}
+                    aria-hidden="true"
+                  >
+                    {tapped ? toBanglaDigits(place + 1) : ""}
+                  </span>
+                  {ARABIC_ONLY.test(item.label_bn) ? (
+                    <span lang="ar" dir="rtl" className="min-w-0 text-4xl leading-none">
+                      {item.label_bn}
+                    </span>
+                  ) : (
+                    <span className="min-w-0">{item.label_bn}</span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <RetryNote hint={hint ? step.hint_bn : null} />
+      </div>
     </div>
   );
 }
@@ -143,11 +155,44 @@ export function ChooseStep({ step, onReady }: { step: StepOf<"choose">; onReady:
 
   return (
     <div className="flex h-full flex-col justify-center gap-4 px-5">
+      {step.prompt_glyph !== undefined && (
+        <p
+          lang="ar"
+          dir="rtl"
+          data-testid="prompt-glyph"
+          className="text-center text-7xl leading-[1.6] font-bold"
+        >
+          {step.prompt_glyph}
+        </p>
+      )}
       <h1 className="text-center text-heading font-bold">{step.prompt_bn}</h1>
       <ul className="flex flex-col gap-3">
         {step.options.map((option) => {
           const Picture = getPicture(option.picture);
           const right = solved && option.id === step.answer;
+          // A glyph option shows only the Arabic: the label would give the answer away.
+          if (option.glyph !== undefined)
+            return (
+              <li key={option.id}>
+                <button
+                  type="button"
+                  disabled={solved}
+                  aria-pressed={right}
+                  aria-label={option.label_bn}
+                  onClick={() => pick(option.id)}
+                  className={cn(
+                    optionClass,
+                    "justify-center",
+                    right ? "border-primary bg-accent" : "border-transparent",
+                  )}
+                >
+                  <span lang="ar" dir="rtl" className="text-5xl leading-[1.6]" aria-hidden="true">
+                    {option.glyph}
+                  </span>
+                  {right && <Check className="size-9 shrink-0" aria-hidden="true" />}
+                </button>
+              </li>
+            );
           return (
             <li key={option.id}>
               <button
@@ -250,6 +295,40 @@ export function DuaStep({ step, onReady }: { step: StepOf<"dua">; onReady: () =>
         <Volume2 aria-hidden="true" />
         একসাথে বলি
       </Button>
+    </div>
+  );
+}
+
+/** One Arabic letter, mark, word or number, large. The child listens, then moves on. */
+export function GlyphCardStep({ step }: { step: StepOf<"glyph_card"> }) {
+  return (
+    <div className="flex h-full flex-col justify-center gap-5 overflow-y-auto px-5 py-4 text-center">
+      <Card className="rounded-[2rem] p-6">
+        <p lang="ar" dir="rtl" className="text-7xl leading-[1.8] font-bold" data-testid="glyph">
+          {step.arabic}
+        </p>
+        <p className="mt-3 text-3xl font-bold">{step.pronunciation_bn}</p>
+        <p className="mt-2 text-xl text-muted-foreground">{step.meaning_bn}</p>
+        {step.note_bn !== undefined && <p className="mt-3 text-xl">{step.note_bn}</p>}
+      </Card>
+      <Button
+        type="button"
+        variant="soft"
+        size="child"
+        onClick={() => {
+          audioManager.unlock();
+          void audioManager.playVoice(voiceSrc(step.voice));
+        }}
+        className="mx-auto gap-3 bg-accent text-2xl text-accent-foreground shadow-soft hover:bg-accent"
+      >
+        <Volume2 aria-hidden="true" />
+        আবার শুনি
+      </Button>
+      {step.source_bn !== undefined && (
+        <p className="text-sm text-muted-foreground" data-testid="glyph-source">
+          {step.source_bn}
+        </p>
+      )}
     </div>
   );
 }

@@ -1,0 +1,133 @@
+{
+  "id": "arabic-numbers-2",
+  "game": "arabic-numbers",
+  "title_bn": "ছয় থেকে দশ",
+  "age_bands": [
+    "4-5",
+    "6-8"
+  ],
+  "day_order": 114,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "amina",
+      "pose": "idle",
+      "voice": "arabic-prep/arabic-numbers-2/intro",
+      "subtitle_bn": "আজ আরও পাঁচটি আরবি সংখ্যা শিখি। ছয় থেকে দশ।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "٦",
+      "pronunciation_bn": "সিত্তা",
+      "meaning_bn": "ছয় (৬)",
+      "note_bn": "আরবি নাম: ستة",
+      "voice": "arabic-prep/arabic-numbers-2/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "٧",
+      "pronunciation_bn": "সাব‘আ",
+      "meaning_bn": "সাত (৭)",
+      "note_bn": "আরবি নাম: سبعة",
+      "voice": "arabic-prep/arabic-numbers-2/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "٨",
+      "pronunciation_bn": "সামানিয়া",
+      "meaning_bn": "আট (৮)",
+      "note_bn": "আরবি নাম: ثمانية",
+      "voice": "arabic-prep/arabic-numbers-2/card-3",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "٩",
+      "pronunciation_bn": "তিস‘আ",
+      "meaning_bn": "নয় (৯)",
+      "note_bn": "আরবি নাম: تسعة",
+      "voice": "arabic-prep/arabic-numbers-2/card-4",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "١٠",
+      "pronunciation_bn": "আশারা",
+      "meaning_bn": "দশ (১০)",
+      "note_bn": "আরবি নাম: عشرة",
+      "voice": "arabic-prep/arabic-numbers-2/card-5",
+      "verified": false
+    },
+    {
+      "type": "tap_sequence",
+      "prompt_bn": "ছোট থেকে বড় ক্রমে ছুঁয়ে দাও।",
+      "hint_bn": "সবচেয়ে ছোটটি আগে। কার্ডগুলো মনে করো।",
+      "items": [
+        {
+          "id": "item-1",
+          "label_bn": "٦",
+          "voice": "arabic-prep/arabic-numbers-2/item-1"
+        },
+        {
+          "id": "item-2",
+          "label_bn": "٧",
+          "voice": "arabic-prep/arabic-numbers-2/item-2"
+        },
+        {
+          "id": "item-3",
+          "label_bn": "٨",
+          "voice": "arabic-prep/arabic-numbers-2/item-3"
+        },
+        {
+          "id": "item-4",
+          "label_bn": "٩",
+          "voice": "arabic-prep/arabic-numbers-2/item-4"
+        },
+        {
+          "id": "item-5",
+          "label_bn": "١٠",
+          "voice": "arabic-prep/arabic-numbers-2/item-5"
+        }
+      ],
+      "voice": "arabic-prep/arabic-numbers-2/sequence"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "কোনটি ৭?",
+      "hint_bn": "৭ হলো সাব‘আ। কার্ডটি মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "٦"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "٧"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "٨"
+        }
+      ],
+      "answer": "second",
+      "voice": "arabic-prep/arabic-numbers-2/choose-1"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। আঙুলে ছয় থেকে দশ গোনো আর আরবি নামগুলো বলো।",
+      "voice": "arabic-prep/arabic-numbers-2/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "fountain"
+    }
+  ]
+}

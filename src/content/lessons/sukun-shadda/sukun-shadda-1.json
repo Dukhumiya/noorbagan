@@ -1,0 +1,100 @@
+{
+  "id": "sukun-shadda-1",
+  "game": "sukun-shadda",
+  "title_bn": "সুকুন",
+  "age_bands": [
+    "6-8",
+    "9-12"
+  ],
+  "day_order": 106,
+  "verified": false,
+  "mode": "daily",
+  "steps": [
+    {
+      "type": "intro",
+      "character": "amina",
+      "pose": "wave",
+      "voice": "arabic-prep/sukun-shadda-1/intro",
+      "subtitle_bn": "আমি আমিনা। আজ সুকুন চিনি। সুকুন থাকলে হরফে হরকত থাকে না।"
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "بْ",
+      "pronunciation_bn": "সুকুন",
+      "meaning_bn": "হরফে কোনো হরকত নেই। এখানে থেমে মিলে যায়।",
+      "voice": "arabic-prep/sukun-shadda-1/card-1",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "شَمْس",
+      "pronunciation_bn": "শামস",
+      "meaning_bn": "সূর্য",
+      "voice": "arabic-prep/sukun-shadda-1/card-2",
+      "verified": false
+    },
+    {
+      "type": "glyph_card",
+      "arabic": "نَجْم",
+      "pronunciation_bn": "নাজম",
+      "meaning_bn": "তারা",
+      "voice": "arabic-prep/sukun-shadda-1/card-3",
+      "verified": false
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "কোনটিতে সুকুন আছে?",
+      "hint_bn": "সুকুনের কার্ডের চিহ্নটি মনে করো।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "প্রথমটি",
+          "glyph": "نَجْم"
+        },
+        {
+          "id": "second",
+          "label_bn": "দ্বিতীয়টি",
+          "glyph": "رَبّ"
+        },
+        {
+          "id": "third",
+          "label_bn": "তৃতীয়টি",
+          "glyph": "أُمّ"
+        }
+      ],
+      "answer": "first",
+      "voice": "arabic-prep/sukun-shadda-1/choose-1"
+    },
+    {
+      "type": "choose",
+      "prompt_bn": "সুকুন থাকলে হরফে কী থাকে না?",
+      "hint_bn": "সুকুন থাকলে যবর, যের, পেশ থাকে না।",
+      "options": [
+        {
+          "id": "first",
+          "label_bn": "হরকত"
+        },
+        {
+          "id": "second",
+          "label_bn": "নোকতা"
+        },
+        {
+          "id": "third",
+          "label_bn": "হরফ"
+        }
+      ],
+      "answer": "first",
+      "voice": "arabic-prep/sukun-shadda-1/choose-2"
+    },
+    {
+      "type": "mission",
+      "task_bn": "এখন ফোন রাখো। আব্বু বা আম্মুকে বলো: সুকুন থাকলে হরফে হরকত থাকে না।",
+      "voice": "arabic-prep/sukun-shadda-1/mission"
+    },
+    {
+      "type": "reward",
+      "stars": 3,
+      "garden_item": "flower_bed"
+    }
+  ]
+}
