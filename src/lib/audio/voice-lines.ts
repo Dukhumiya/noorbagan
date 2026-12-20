@@ -1,23 +1,26 @@
 import type { Dua } from "../../features/lessons/duas";
 import type { Lesson } from "../../features/lessons/lesson-schema";
 
-import { SPEAK_AS, speakable } from "./pronunciation";
+import { arabicSpeakable, SPEAK_AS, speakable } from "./pronunciation";
 import { isVoiceRole, voiceRole, type VoiceUse } from "./voice-roles";
-import type { VoiceRole } from "./voices";
+import { ARABIC_VOICE, ARABIC_VOICE_STYLE, VOICE_STYLE, voiceFor, type VoiceRole } from "./voices";
 
 /**
  * Every voice id in the app with the exact text shown on screen for it.
- * "tts" lines may be generated; "human" lines are Arabic, duas, Qur'an words and salah
- * recitations, which only a qari or teacher records and which are never generated.
+ * "tts" lines are Bangla, spoken by the voice of their role. "arabic" lines are Arabic
+ * letters, words and numbers, duas, Qur'an words and salah recitations: only the Arabic voice
+ * reads them, and each stays unreviewed until a teacher or qari has checked its clip.
  */
 export interface VoiceLine {
   id: string;
   /** The text on screen for this clip. */
   text: string;
   role: VoiceRole;
-  /** What is sent to the voice; empty for a human line. */
+  /** What is sent to the voice. */
   speak: string;
-  kind: "tts" | "human";
+  kind: "tts" | "arabic";
+  /** An Arabic clip is generated and not yet checked by a teacher or qari. */
+  reviewed?: false;
   game?: string;
   lesson?: string;
   arabic?: string;
@@ -63,9 +66,9 @@ export function collectVoiceLines(input: {
     role?: VoiceRole,
   ) => {
     if (id === undefined || text === undefined || lines.has(id)) return;
-    // A label written in Arabic (a letter, a number) is reading practice: a teacher records it.
+    // A label written in Arabic (a letter, a number) is reading practice: the Arabic voice reads it.
     if (ARABIC.test(text)) {
-      human(id, { arabic: text, pronunciation_bn: "", reader: "teacher" }, where);
+      arabic(id, { arabic: text, pronunciation_bn: "", reader: "teacher" }, where);
       return;
     }
     lines.set(id, {
@@ -78,19 +81,20 @@ export function collectVoiceLines(input: {
     });
   };
 
-  const human = (
+  const arabic = (
     id: string,
     words: { arabic: string; pronunciation_bn: string; reader: "qari" | "teacher" },
     where: { game?: string; lesson?: string } = {},
   ) => {
     const known = lines.get(id);
-    if (known?.kind === "human") return;
+    if (known?.kind === "arabic") return;
     lines.set(id, {
       id,
       text: words.arabic,
       role: "noor",
-      speak: "",
-      kind: "human",
+      speak: arabicSpeakable(words.arabic),
+      kind: "arabic",
+      reviewed: false,
       ...where,
       ...words,
     });
@@ -139,16 +143,16 @@ export function collectVoiceLines(input: {
         case "recite":
           for (const part of step.parts) {
             const dua = input.duas.find((entry) => entry.id === part.dua);
-            if (dua) human(dua.voice, duaWords(dua), where);
+            if (dua) arabic(dua.voice, duaWords(dua), where);
             else say(part.voice, part.label_bn, other, where);
           }
           break;
         case "dua":
-          human(step.voice, words(step, "qari"), where);
-          if (step.reminder) human(step.reminder.voice, words(step.reminder, "qari"), where);
+          arabic(step.voice, words(step, "qari"), where);
+          if (step.reminder) arabic(step.reminder.voice, words(step.reminder, "qari"), where);
           break;
         case "glyph_card":
-          human(step.voice, words(step, "teacher"), where);
+          arabic(step.voice, words(step, "teacher"), where);
           break;
         case "mission":
           say(step.voice, step.task_bn, { step: "mission" }, where);
@@ -163,7 +167,7 @@ export function collectVoiceLines(input: {
     }
   }
 
-  for (const dua of input.duas) human(dua.voice, duaWords(dua));
+  for (const dua of input.duas) arabic(dua.voice, duaWords(dua));
 
   say(input.healthy.break_voice, input.healthy.break_bn, { step: "other" });
   for (const [prayer, name] of Object.entries(input.healthy.prayers))
@@ -185,4 +189,11 @@ export function collectVoiceLines(input: {
 /** The clips of step 1: home, greetings, feedback, healthy use and pronunciation samples. */
 export function isStepOneLine(line: VoiceLine): boolean {
   return /^(common\/|healthy-use-|dev\/)/.test(line.id);
+}
+
+/** The voice and speaking style a line is generated with. */
+export function lineVoice(line: VoiceLine): { voice: string; style: string; speaker: string } {
+  return line.kind === "arabic"
+    ? { voice: ARABIC_VOICE, style: ARABIC_VOICE_STYLE, speaker: "arabic" }
+    : { voice: voiceFor(line.role), style: VOICE_STYLE[line.role], speaker: line.role };
 }

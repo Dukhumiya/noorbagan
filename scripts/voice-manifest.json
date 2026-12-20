@@ -1,4 +1,13 @@
 {
+  "arabic-prep/arabic-numbers-1/card-1": {
+    "fingerprint": "fbdb3de97562257a",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "١",
+    "speak": "وَاحِد",
+    "source": "generated",
+    "reviewed": false
+  },
   "arabic-prep/arabic-numbers-1/choose-1": {
     "fingerprint": "960b5eb718e4c8b0",
     "voice": "Achird",
@@ -110,6 +119,15 @@
     "role": "amina",
     "text": "এখন ফোন রাখো। একটি কলম হাতে নাও আর বলো ‘ক্বালাম’।",
     "speak": "এখন ফোন রাখো। একটি কলম হাতে নাও আর বলো ‘ক্বালাম’।"
+  },
+  "arabic-prep/harakat-1/card-1": {
+    "fingerprint": "55a10453beac3757",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بَ",
+    "speak": "بَ",
+    "source": "generated",
+    "reviewed": false
   },
   "arabic-prep/harakat-1/choose-1": {
     "fingerprint": "e13220b269a2da18",
@@ -411,6 +429,15 @@
     "role": "amina",
     "text": "এখন ফোন রাখো। বাড়ির কাউকে বলো: তাশদীদ থাকলে হরফ দুবার পড়ি।",
     "speak": "এখন ফোন রাখো। বাড়ির কাউকে বলো: তাশদীদ থাকলে হরফ দুবার পড়ি।"
+  },
+  "bismillah-plate/bismillah": {
+    "fingerprint": "d028e4c2d6ab8fcd",
+    "voice": "ar-001-training-2",
+    "role": "arabic",
+    "text": "بِسْمِ اللَّهِ",
+    "speak": "بِسْمِ اللَّهِ",
+    "source": "generated",
+    "reviewed": false
   },
   "bismillah-plate/front-food": {
     "fingerprint": "c50245c22373eb0d",

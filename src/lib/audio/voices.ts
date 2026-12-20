@@ -25,6 +25,15 @@ export const VOICE_STYLE: Record<VoiceRole, string> = {
   story: "Calm storyteller, slow and soothing with small pauses, standard Bangladeshi Bangla.",
 };
 
+/**
+ * The one voice that reads Arabic: letters, words, numbers, duas, salah recitations and
+ * Qur'an words. The owner chose it; its clips stay unreviewed until a teacher or qari checks them.
+ * The four Bangla voices above never read Arabic, and this voice never reads Bangla.
+ */
+export const ARABIC_VOICE = "ar-001-training-2";
+export const ARABIC_VOICE_STYLE =
+  "Careful Arabic teacher reading to young children: slow, clear, every sound fully pronounced, plain speech with no singing or melody.";
+
 /** The voice that speaks a role in the active set. */
 export function voiceFor(role: VoiceRole): string {
   return VOICE_SETS[ACTIVE_SET][role];

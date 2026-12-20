@@ -144,3 +144,39 @@ export function speakable(text: string): string {
     .replace(/\s+/g, " ")
     .trim();
 }
+
+/**
+ * How an Arabic text on screen is sent to the Arabic voice when the glyph alone cannot be
+ * read aloud: a digit is said as its number word, a bare letter or joining form as the
+ * letter's name, a mark as the mark's name, an unvowelled word with its vowels.
+ * Every other Arabic text is sent exactly as written. A teacher reviews this table too.
+ */
+export const ARABIC_SPEAK_AS: Readonly<Record<string, string>> = {
+  "١": "وَاحِد",
+  "٢": "اِثْنَان",
+  "٣": "ثَلَاثَة",
+  "٤": "أَرْبَعَة",
+  "٥": "خَمْسَة",
+  "٦": "سِتَّة",
+  "٧": "سَبْعَة",
+  "٨": "ثَمَانِيَة",
+  "٩": "تِسْعَة",
+  "١٠": "عَشَرَة",
+  "ب": "بَاء",
+  "بـ": "بَاء",
+  "ـبـ": "بَاء",
+  "ـب": "بَاء",
+  "ت": "تَاء",
+  "ع": "عَيْن",
+  "ا د ذ ر ز و": "أَلِف، دَال، ذَال، رَاء، زَاي، وَاو",
+  "بْ": "سُكُون",
+  "بّ": "تَشْدِيد",
+  "بيت": "بَيْت",
+  "قلم": "قَلَم",
+};
+
+/** The text the Arabic voice is asked to say for an Arabic text shown on screen. */
+export function arabicSpeakable(text: string): string {
+  const shown = text.replace(/\s+/g, " ").trim();
+  return ARABIC_SPEAK_AS[shown] ?? shown;
+}

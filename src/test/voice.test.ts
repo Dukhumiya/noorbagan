@@ -10,20 +10,40 @@ import { allDuas } from "@/features/lessons/duas";
 import { allLessons } from "@/features/lessons/lesson-library";
 import { audioManager, MISSING_VOICE_WAIT_MS } from "@/lib/audio/audio-manager";
 import { feedbackLines, pickFeedback } from "@/lib/audio/feedback";
-import { SPEAK_AS, speakable } from "@/lib/audio/pronunciation";
-import { collectVoiceLines, isStepOneLine } from "@/lib/audio/voice-lines";
+import {
+  ARABIC_SPEAK_AS,
+  arabicSpeakable,
+  SPEAK_AS,
+  speakable,
+} from "@/lib/audio/pronunciation";
+import { collectVoiceLines, isStepOneLine, lineVoice } from "@/lib/audio/voice-lines";
 import { voiceRole } from "@/lib/audio/voice-roles";
-import { VOICE_ROLES, VOICE_SETS, VOICE_STYLE, voiceFor } from "@/lib/audio/voices";
+import {
+  ARABIC_VOICE,
+  VOICE_ROLES,
+  VOICE_SETS,
+  VOICE_STYLE,
+  voiceFor,
+} from "@/lib/audio/voices";
 
 const lines = collectVoiceLines({ lessons: allLessons, duas: allDuas, healthy, common });
 const byId = new Map(lines.map((line) => [line.id, line]));
 const ARABIC = /[\u0600-\u06FF]/;
+const BANGLA = /[\u0980-\u09FF]/;
 const file = (path: string) => resolve(process.cwd(), path);
 const manifest = JSON.parse(readFileSync(file("scripts/voice-manifest.json"), "utf8")) as Record<
   string,
-  { voice: string; role: string; speak: string; text: string; fingerprint: string }
+  {
+    voice: string;
+    role: string;
+    speak: string;
+    text: string;
+    fingerprint: string;
+    source?: string;
+    reviewed?: boolean;
+  }
 >;
-const humanNeeded = readFileSync(file("public/audio/voice/HUMAN-NEEDED.md"), "utf8");
+const arabicReview = readFileSync(file("public/audio/voice/ARABIC-REVIEW.md"), "utf8");
 
 describe("voices", () => {
   it("has a voice for every role in every set", () => {
@@ -92,32 +112,69 @@ describe("pronunciation", () => {
   });
 });
 
-describe("what the AI voice may speak", () => {
-  it("never sends Arabic script to the voice", () => {
-    for (const line of lines) expect(line.speak, line.id).not.toMatch(ARABIC);
+describe("who may read Arabic", () => {
+  const arabic = lines.filter((line) => line.kind === "arabic");
+
+  it("never sends Arabic script to a Bangla voice, or Bangla to the Arabic voice", () => {
+    for (const line of lines) {
+      if (line.kind === "tts") expect(line.speak, line.id).not.toMatch(ARABIC);
+      else {
+        expect(line.speak, line.id).toMatch(ARABIC);
+        expect(line.speak, line.id).not.toMatch(BANGLA);
+      }
+    }
+    for (const set of Object.values(VOICE_SETS))
+      for (const role of VOICE_ROLES) expect(set[role]).not.toBe(ARABIC_VOICE);
   });
 
-  it("keeps duas, salah recitations and Arabic reading cards for a person", () => {
-    const human = new Set(lines.filter((line) => line.kind === "human").map((line) => line.id));
-    for (const dua of allDuas) expect(human.has(dua.voice), dua.voice).toBe(true);
+  it("gives duas, salah recitations and Arabic reading cards to the Arabic voice", () => {
+    const ids = new Set(arabic.map((line) => line.id));
+    for (const dua of allDuas) expect(ids.has(dua.voice), dua.voice).toBe(true);
     for (const lesson of allLessons)
       for (const step of lesson.steps) {
         if (step.type === "dua" || step.type === "glyph_card")
-          expect(human.has(step.voice), step.voice).toBe(true);
+          expect(ids.has(step.voice), step.voice).toBe(true);
         if (step.type === "dua" && step.reminder)
-          expect(human.has(step.reminder.voice), step.reminder.voice).toBe(true);
+          expect(ids.has(step.reminder.voice), step.reminder.voice).toBe(true);
       }
-    expect(human.size).toBeGreaterThan(0);
+    expect(arabic).toHaveLength(72);
+    for (const line of arabic) expect(lineVoice(line).voice, line.id).toBe(ARABIC_VOICE);
   });
 
-  it("lists every human clip in HUMAN-NEEDED.md and never in the manifest", () => {
-    for (const line of lines.filter((entry) => entry.kind === "human")) {
-      expect(humanNeeded, line.id).toContain(`\`${line.id}\``);
-      expect(manifest[line.id], line.id).toBeUndefined();
-      expect(line.speak).toBe("");
+  it("says a digit, a bare letter or a mark by its name and every other text as written", () => {
+    expect(arabicSpeakable("١")).toBe("وَاحِد");
+    expect(arabicSpeakable("١٠")).toBe("عَشَرَة");
+    expect(arabicSpeakable("ع")).toBe("عَيْن");
+    expect(arabicSpeakable("بِسْمِ اللَّهِ")).toBe("بِسْمِ اللَّهِ");
+    for (const line of arabic)
+      if (!(line.text in ARABIC_SPEAK_AS)) expect(line.speak, line.id).toBe(line.text);
+  });
+
+  it("keeps every generated Arabic clip unreviewed, in the review list, with its file", () => {
+    for (const line of arabic) {
+      expect(line.reviewed, line.id).toBe(false);
+      expect(arabicReview, line.id).toContain(`\`${line.id}\``);
+      const entry = manifest[line.id];
+      // A clip without a manifest entry is a person's recording saved over the generated one.
+      if (entry) {
+        expect(entry.voice, line.id).toBe(ARABIC_VOICE);
+        expect(entry.source, line.id).toBe("generated");
+        expect(entry.reviewed, line.id).toBe(false);
+        expect(entry.speak, line.id).toBe(line.speak);
+      }
+      const path = file(`public/audio/voice/${line.id}.mp3`);
+      expect(existsSync(path), line.id).toBe(true);
+      expect(readFileSync(path).byteLength, line.id).toBeGreaterThan(1000);
     }
+    expect(arabicReview).not.toMatch(/\| reviewed/i);
   });
 
+  it("leaves the content's own verified flags untouched", () => {
+    expect(allDuas.every((dua) => dua.verified === false)).toBe(true);
+  });
+});
+
+describe("the Bangla clips", () => {
   it("has generated every step-one clip with the voice of its role", () => {
     const stepOne = lines.filter((line) => line.kind === "tts" && isStepOneLine(line));
     expect(stepOne).toHaveLength(29);

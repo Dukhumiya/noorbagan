@@ -3,7 +3,8 @@
  * public/audio/voice/<id>.mp3. The running app never calls a speech service.
  *
  *   bun scripts/voice-generate.ts step1          the home, feedback and healthy-use clips
- *   bun scripts/voice-generate.ts all            every clip an AI voice may speak
+ *   bun scripts/voice-generate.ts all            every clip
+ *   bun scripts/voice-generate.ts arabic         the Arabic clips (Arabic voice only, unreviewed)
  *   bun scripts/voice-generate.ts common/home-   only ids that start with this
  *
  * Resumable: scripts/voice-manifest.json keeps a fingerprint of (speak + voice + style)
@@ -14,8 +15,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-import { isStepOneLine, type VoiceLine } from "../src/lib/audio/voice-lines";
-import { VOICE_STYLE, voiceFor } from "../src/lib/audio/voices";
+import { isStepOneLine, lineVoice, type VoiceLine } from "../src/lib/audio/voice-lines";
 
 import { loadVoiceLines } from "./voice-lines";
 
@@ -32,6 +32,9 @@ interface ManifestEntry {
   role: string;
   text: string;
   speak: string;
+  /** Arabic clips only: made by the Arabic voice and not yet checked by a teacher. */
+  source?: "generated";
+  reviewed?: false;
 }
 type Manifest = Record<string, ManifestEntry>;
 
@@ -93,11 +96,15 @@ function toMp3(raw: string, out: string): string | undefined {
 }
 
 function render(line: VoiceLine): "kept" | "made" | "failed" {
-  // The rule that matters most: an AI voice never speaks Arabic, a dua or the Qur'an.
-  if (line.kind !== "tts" || /[\u0600-\u06FF]/.test(line.speak))
-    throw new Error(`${line.id} is a human recording and is never generated`);
-  const voice = voiceFor(line.role);
-  const style = VOICE_STYLE[line.role];
+  // The rule that matters most: a Bangla voice never reads Arabic, and the Arabic voice
+  // never reads Bangla.
+  const hasArabic = /[\u0600-\u06FF]/.test(line.speak);
+  const hasBangla = /[\u0980-\u09FF]/.test(line.speak);
+  if (line.kind === "tts" && hasArabic)
+    throw new Error(`${line.id}: a Bangla voice never reads Arabic`);
+  if (line.kind === "arabic" && (hasBangla || !hasArabic))
+    throw new Error(`${line.id}: the Arabic voice reads Arabic only`);
+  const { voice, style, speaker } = lineVoice(line);
   const print = fingerprint(line.speak, voice, style);
   const out = join(outputRoot, "public/audio/voice", `${line.id}.mp3`);
   const existing = join(root, "public/audio/voice", `${line.id}.mp3`);
@@ -105,6 +112,8 @@ function render(line: VoiceLine): "kept" | "made" | "failed" {
     readFileSync(join(root, "scripts/voice-manifest.json"), "utf8"),
   ) as Manifest;
   if (originalManifest[line.id]?.fingerprint === print && existsSync(existing)) return "kept";
+  // A clip that is on disk without a manifest entry is a person's recording: never replace it.
+  if (line.kind === "arabic" && existsSync(existing) && !originalManifest[line.id]) return "kept";
   if (manifest[line.id]?.fingerprint === print && existsSync(out)) return "kept";
 
   const raw = join(tmp, `${line.id.replace(/\//g, "__")}.wav`);
@@ -144,9 +153,10 @@ function render(line: VoiceLine): "kept" | "made" | "failed" {
   manifest[line.id] = {
     fingerprint: print,
     voice,
-    role: line.role,
+    role: speaker,
     text: line.text,
     speak: line.speak,
+    ...(line.kind === "arabic" ? { source: "generated" as const, reviewed: false as const } : {}),
   };
   saveManifest();
   return "made";
@@ -166,11 +176,11 @@ if (
 const wanted = loadVoiceLines()
   .filter(
     (line) =>
-      line.kind === "tts" &&
-      (which === "all"
-        ? true
+      which === "all" ||
+      (which === "arabic"
+        ? line.kind === "arabic"
         : which === "step1"
-          ? isStepOneLine(line)
+          ? line.kind === "tts" && isStepOneLine(line)
           : line.id.startsWith(which)),
   )
   .filter((_, index) => index % shards === shard);
@@ -179,7 +189,8 @@ const counts = { kept: 0, made: 0, failed: 0 };
 for (const line of wanted) {
   const result = render(line);
   counts[result] += 1;
-  console.log(`${result.padEnd(6)} ${line.id}  [${line.role}: ${voiceFor(line.role)}]`);
+  const { voice, speaker } = lineVoice(line);
+  console.log(`${result.padEnd(6)} ${line.id}  [${speaker}: ${voice}]`);
 }
 console.log(
   `${wanted.length} clips: ${counts.made} made, ${counts.kept} kept, ${counts.failed} failed`,
