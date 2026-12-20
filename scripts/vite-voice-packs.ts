@@ -26,7 +26,7 @@ export interface VoicePackList {
 }
 
 /** Folders that are not a game's pack: development clips, and core clips that are precached. */
-const NOT_A_PACK = new Set(["dev", "sample", "common"]);
+const NOT_A_PACK = new Set(["dev", "common"]);
 const short = (hash: ReturnType<typeof createHash>) => hash.digest("hex").slice(0, 12);
 
 function clipsUnder(dir: string, urlPath: string): VoicePackFile[] {

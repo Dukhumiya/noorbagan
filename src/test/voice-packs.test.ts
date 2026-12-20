@@ -42,23 +42,27 @@ describe("the pack list made at build time", () => {
 
   it("makes one pack per game folder and keeps the arabic-prep lessons together", () => {
     const list = buildVoicePacks(voiceFolder(files), title);
-    expect(list.packs.map((pack) => pack.id)).toEqual(["arabic-prep", "duas", "wudu-drop"]);
+    expect(list.packs.map((pack) => pack.id)).toEqual(["arabic-prep", "duas", "sample", "wudu-drop"]);
     expect(list.packs[0]?.files.map((file) => file.url)).toEqual([
       "/audio/voice/arabic-prep/harakat-1/card-1.mp3",
       "/audio/voice/arabic-prep/joining-1/card-1.mp3",
     ]);
-    expect(list.packs[2]).toMatchObject({ title: "নাম-wudu-drop" });
-    expect(list.packs[2]?.files.map((file) => [file.url, file.bytes])).toEqual([
+    expect(list.packs[2]).toMatchObject({
+      title: "নাম-sample",
+      files: [{ url: "/audio/voice/sample/hello.mp3", bytes: 1 }],
+    });
+    expect(list.packs[3]).toMatchObject({ title: "নাম-wudu-drop" });
+    expect(list.packs[3]?.files.map((file) => [file.url, file.bytes])).toEqual([
       ["/audio/voice/wudu-drop/a.mp3", 4],
       ["/audio/voice/wudu-drop/b.mp3", 2],
     ]);
   });
 
-  it("leaves out dev, sample, common, core clips and files that are not mp3", () => {
+  it("leaves out dev, common, core clips and files that are not mp3", () => {
     const urls = buildVoicePacks(voiceFolder(files), title).packs.flatMap((pack) =>
       pack.files.map((file) => file.url),
     );
-    expect(urls.some((url) => /\/(dev|sample|common)\/|healthy-use|\.md$/.test(url))).toBe(false);
+    expect(urls.some((url) => /\/(dev|common)\/|healthy-use|\.md$/.test(url))).toBe(false);
   });
 
   it("gives a re-recorded clip a new rev and the list a new version", () => {
@@ -85,6 +89,7 @@ const world = vi.hoisted(() => ({
 const A = "/audio/voice/wudu-drop/a.mp3";
 const B = "/audio/voice/wudu-drop/b.mp3";
 const T = "/audio/voice/duas/takbir.mp3";
+const S = "/audio/voice/sample/hello.mp3";
 const listOf = (revs: Record<string, string>, version: string): PackList => ({
   version,
   packs: [
@@ -97,6 +102,7 @@ const listOf = (revs: Record<string, string>, version: string): PackList => ({
       ],
     },
     { id: "duas", title: "দোয়া", files: [{ url: T, bytes: 10, rev: revs[T] ?? "t1" }] },
+    { id: "sample", title: "নমুনা পাঠ", files: [{ url: S, bytes: 5, rev: "s1" }] },
   ],
 });
 
@@ -187,6 +193,6 @@ describe("saving in the background", () => {
     const list = listOf({}, "v1");
     expect(packsForLesson(list, { steps: [{ voice: "wudu-drop/a" }] })).toEqual(["wudu-drop"]);
     expect(packsForLesson(list, { steps: [{ type: "recite", parts: [{ dua: "takbir" }] }] })).toEqual(["duas"]);
-    expect(packsForLesson(list, { steps: [{ voice: "sample/hello" }] })).toEqual([]);
+    expect(packsForLesson(list, { steps: [{ voice: "sample/hello" }] })).toEqual(["sample"]);
   });
 });

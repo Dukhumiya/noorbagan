@@ -13,7 +13,7 @@
 # Offline (three parts, 2026-12-20)
 - [x] Part A: offline page, page cache, waiting updates, game-file fallback. Checked on a local production build; the update button itself (needs a second deployed version) is not exercised.
 - [x] Part B: calm behaviour when Supabase is unreachable; sync line in the Parent Area. Not checked with a signed-in parent (child add/edit offline, pending count dropping after sync).
-- [x] Part C: voice packs saved gently; parent control "ফোনে রাখা কণ্ঠ". Not checked on an iPhone. Open: the "sample" game is active but its clips are in no pack (the brief excludes sample/).
+- [x] Part C: voice packs saved gently; parent control "ফোনে রাখা কণ্ঠ". The active sample lesson has its own pack too (owner's choice, 2026-12-20). Not checked on an iPhone.
 
 # Waiting
 - [ ] Scholar check of the ayah on public/offline.html (Al-Baqarah 2:153), verified:false.
